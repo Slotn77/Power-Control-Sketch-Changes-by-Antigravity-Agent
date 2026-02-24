@@ -39,7 +39,7 @@ public class AssetServiceTest {
     when(mongoDatabase.getCollection("assets")).thenReturn(collection);
 
     // Manual temp dir management to avoid permission issues in /var/folders/
-    testDir = new File("target_dist/test_assets_" + System.currentTimeMillis());
+    testDir = new File("target/test_assets_" + System.currentTimeMillis());
     testDir.mkdirs();
     assetsDir = testDir.getAbsolutePath();
 
@@ -87,6 +87,14 @@ public class AssetServiceTest {
 
     FindIterable<Document> findIterable = mock(FindIterable.class);
     when(collection.find()).thenReturn(findIterable);
+
+    // Support for-each loop which calls iterator()
+    com.mongodb.client.MongoCursor<Document> cursor = mock(com.mongodb.client.MongoCursor.class);
+    when(findIterable.iterator()).thenReturn(cursor);
+    when(cursor.hasNext()).thenReturn(true, false);
+    when(cursor.next()).thenReturn(doc1);
+
+    // Support into() as well if used elsewhere
     when(findIterable.into(any())).thenAnswer(invocation -> {
       List<Document> list = invocation.getArgument(0);
       list.add(doc1);
@@ -104,7 +112,9 @@ public class AssetServiceTest {
     Document doc = new Document("_id", id)
         .append("filename", "test.png");
 
-    when(collection.find(any(Bson.class))).thenReturn(mockFindIterable(doc));
+    FindIterable<Document> iterable = mock(FindIterable.class);
+    when(iterable.first()).thenReturn(doc);
+    when(collection.find(any(Bson.class))).thenReturn(iterable);
     when(collection.deleteOne(any(Bson.class))).thenReturn(mock(com.mongodb.client.result.DeleteResult.class));
 
     // Create a fake file
@@ -150,7 +160,9 @@ public class AssetServiceTest {
         .append("type", "image_set")
         .append("images", imageDocs);
 
-    when(collection.find(any(Bson.class))).thenReturn(mockFindIterable(setDoc));
+    FindIterable<Document> iterable = mock(FindIterable.class);
+    when(iterable.first()).thenReturn(setDoc);
+    when(collection.find(any(Bson.class))).thenReturn(iterable);
 
     // Create fake files
     new File(assetsDir, "img1.png").createNewFile();
@@ -163,9 +175,5 @@ public class AssetServiceTest {
     verify(collection).deleteOne(any(Bson.class));
   }
 
-  private FindIterable<Document> mockFindIterable(Document firstResult) {
-    FindIterable<Document> iterable = mock(FindIterable.class);
-    when(iterable.first()).thenReturn(firstResult);
-    return iterable;
-  }
+  // Helper removed to avoid nested stubbing issues
 }

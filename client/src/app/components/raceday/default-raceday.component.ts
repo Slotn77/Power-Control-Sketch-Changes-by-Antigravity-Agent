@@ -216,7 +216,7 @@ export class DefaultRacedayComponent implements OnInit, OnDestroy {
     }));
 
     this.subscriptions.push(this.dataService.getCarData().subscribe(carData => {
-      if (this.heat && this.heat.heatDrivers && carData.lane != null) {
+      if (this.heat && this.heat.heatDrivers && carData && carData.lane != null) {
         const driverData = this.heat.heatDrivers[carData.lane];
         if (driverData && carData.fuelLevel != null) {
           driverData.participant.fuelLevel = carData.fuelLevel as number;
@@ -240,7 +240,7 @@ export class DefaultRacedayComponent implements OnInit, OnDestroy {
     }));
 
     this.subscriptions.push(this.dataService.getStandingsUpdate().subscribe(update => {
-      if (this.heat && update.updates) {
+      if (this.heat && update && update.updates) {
         update.updates.forEach(u => {
           if (u.objectId) {
             this.driverRankings.set(u.objectId, u.rank || 0);
@@ -259,7 +259,7 @@ export class DefaultRacedayComponent implements OnInit, OnDestroy {
     }));
 
     this.subscriptions.push(this.dataService.getOverallStandingsUpdate().subscribe(update => {
-      if (update.participants) {
+      if (update && update.participants) {
         const participants = update.participants.map(p => RaceParticipantConverter.fromProto(p));
         this.raceService.setParticipants(participants);
         if (!this.isDestroyed) {

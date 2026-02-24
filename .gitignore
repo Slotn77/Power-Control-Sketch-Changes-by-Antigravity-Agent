@@ -76,3 +76,4 @@ server/protoc_local.exe
 server/target_test/
 client/.npmrc
 server/gen-proto/
+client/node_modules_backup/

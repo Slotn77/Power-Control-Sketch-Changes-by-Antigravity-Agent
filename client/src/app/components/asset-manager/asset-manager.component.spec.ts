@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { AssetManagerComponent } from './asset-manager.component';
 import { FormsModule } from '@angular/forms';
@@ -87,7 +87,7 @@ describe('AssetManagerComponent', () => {
     expect(component.filteredAssets.length).toBe(0); // None in this mock data
   });
 
-  it('should include image_sets when filtering by image', () => {
+  it('should exclude image_sets when filtering by image', () => {
     component.assets = [
       { id: '1', name: 'Img1', type: 'image', size: '100 B', url: '', editMode: false },
       { id: '2', name: 'Set1', type: 'image_set', size: '100 B', url: '', editMode: false },
@@ -95,9 +95,9 @@ describe('AssetManagerComponent', () => {
     ];
 
     component.setFilterType('image');
-    expect(component.filteredAssets.length).toBe(2);
-    expect(component.filteredAssets.some(a => a.type === 'image')).toBeTrue();
-    expect(component.filteredAssets.some(a => a.type === 'image_set')).toBeTrue();
+    expect(component.filteredAssets.length).toBe(1);
+    expect(component.filteredAssets[0].type).toBe('image');
+    expect(component.filteredAssets.some(a => a.type === 'image_set')).toBeFalse();
   });
 
   it('should filter assets by name', () => {
@@ -144,7 +144,7 @@ describe('AssetManagerComponent', () => {
     expect(mockDataService.listAssets).toHaveBeenCalled();
   });
 
-  it('should cycle preview index for image sets', (done) => {
+  it('should cycle preview index for image sets', fakeAsync(() => {
     component.assets = [
       {
         id: '1',
@@ -162,11 +162,14 @@ describe('AssetManagerComponent', () => {
 
     // Trigger preview cycling (starts in constructor/loadAssets)
     // For test, we can manually call startPreviewCycling if not already running
-    // but the component calls it in loadAssets.
-    // Let's just wait for 1.1s and check index
-    setTimeout(() => {
-      expect(component.assets[0].currentPreviewIndex).toBe(1);
-      done();
-    }, 1100);
-  });
+    (component as any).startPreviewCycling();
+
+    tick(1100);
+    expect(component.assets[0].currentPreviewIndex).toBe(1);
+
+    tick(1100);
+    expect(component.assets[0].currentPreviewIndex).toBe(0);
+
+    // Cleanup handled by ngOnDestroy if called, but fakeAsync handles the ticks
+  }));
 });

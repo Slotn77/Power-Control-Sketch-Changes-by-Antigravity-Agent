@@ -69,11 +69,17 @@ export class AssetManagerComponent implements OnInit {
   }
 
   ngOnDestroy() {
-    this.connectionMonitor.stopMonitoring(); // Or let service handle app lifecycle if global, but good to be safe
+    this.isDestroyed = true;
+    this.connectionMonitor.stopMonitoring();
     if (this.connectionSubscription) {
       this.connectionSubscription.unsubscribe();
     }
+    if (this.previewInterval) {
+      clearInterval(this.previewInterval);
+    }
   }
+
+  isDestroyed = false;
 
   // Connection Monitoring
   isConnectionLost = false;
@@ -143,12 +149,16 @@ export class AssetManagerComponent implements OnInit {
           this.assets = [];
         }
         this.isLoading = false;
-        this.cdr.detectChanges(); // Force update
+        if (!this.isDestroyed) {
+          this.cdr.detectChanges(); // Force update
+        }
       },
       error: (err) => {
         console.error('Failed to list assets', err);
         this.isLoading = false;
-        this.cdr.detectChanges(); // Force update
+        if (!this.isDestroyed) {
+          this.cdr.detectChanges(); // Force update
+        }
       }
     });
   }

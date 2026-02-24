@@ -84,7 +84,7 @@ describe('DefaultRacedayComponent', () => {
     mockDataService.getInterfaceEvents.and.returnValue(interfaceEventsSubject.asObservable());
     mockDataService.getRaceState.and.returnValue(of(com.antigravity.RaceState.NOT_STARTED));
     mockDataService.getDrivers.and.returnValue(of([]));
-    mockDataService.getCarData.and.returnValue(of(null));
+    mockDataService.getCarData.and.returnValue(of({}));
     mockDataService.serverUrl = 'http://localhost';
 
     const mockTranslationService = {
