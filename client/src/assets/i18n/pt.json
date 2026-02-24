@@ -37,6 +37,8 @@
     "AM_FILTER_IMAGES": "[IMAGENS]",
     "AM_FILTER_PLACEHOLDER": "Filtrar por nome...",
     "AM_FILTER_SOUNDS": "[SONS]",
+    "AM_FILTER_IMAGE_SETS": "Conjuntos de imagens",
+    "AM_TOTAL_SIZE": "Tamanho total",
     "AM_IMAGES_LABEL": "Imagens: {{count}}",
     "AM_LOADING": "CARREGANDO...",
     "AM_SOUNDS_LABEL": "Sons: {{count}}",

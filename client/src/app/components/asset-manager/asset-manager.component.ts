@@ -11,10 +11,12 @@ import { Subscription } from 'rxjs';
 export interface AssetView {
   id: string;
   name: string;
-  type: 'image' | 'sound';
+  type: 'image' | 'sound' | 'image_set';
   size: string;
   url: string;
   editMode?: boolean;
+  images?: com.antigravity.IImageSetEntry[];
+  currentPreviewIndex?: number;
 }
 
 @Component({
@@ -28,7 +30,7 @@ export class AssetManagerComponent implements OnInit {
   assets: AssetView[] = [];
 
   // Filtering
-  filterType: 'all' | 'image' | 'sound' = 'all';
+  filterType: 'all' | 'image' | 'sound' | 'image_set' = 'all';
   filterName: string = '';
   isUploading: boolean = false;
   isLoading: boolean = true;
@@ -128,12 +130,15 @@ export class AssetManagerComponent implements OnInit {
             return {
               id: a.model?.entityId || '',
               name: a.name || 'Unknown',
-              type: (a.type === 'image' || a.type === 'sound') ? a.type : 'image',
+              type: (a.type === 'image' || a.type === 'sound' || a.type === 'image_set') ? a.type as any : 'image',
               size: a.size || '0 B',
               url: this.getAssetUrl(a),
-              editMode: false
+              editMode: false,
+              images: a.images || [],
+              currentPreviewIndex: 0
             };
           });
+          this.startPreviewCycling();
         } else {
           this.assets = [];
         }
@@ -159,7 +164,14 @@ export class AssetManagerComponent implements OnInit {
 
   get filteredAssets(): AssetView[] {
     return this.assets.filter(asset => {
-      const typeMatch = this.filterType === 'all' || asset.type === this.filterType;
+      let typeMatch = false;
+      if (this.filterType === 'all') {
+        typeMatch = true;
+      } else if (this.filterType === 'image') {
+        typeMatch = asset.type === 'image';
+      } else {
+        typeMatch = asset.type === this.filterType;
+      }
       const nameMatch = !this.filterName || asset.name.toLowerCase().includes(this.filterName.toLowerCase());
       return typeMatch && nameMatch;
     });
@@ -232,8 +244,42 @@ export class AssetManagerComponent implements OnInit {
     return this.assets.filter(a => a.type === 'sound').length;
   }
 
-  setFilterType(type: 'all' | 'image' | 'sound') {
+  setFilterType(type: 'all' | 'image' | 'sound' | 'image_set') {
     this.filterType = type;
+  }
+
+  private previewInterval: any;
+  private startPreviewCycling() {
+    if (this.previewInterval) {
+      clearInterval(this.previewInterval);
+    }
+    this.previewInterval = setInterval(() => {
+      this.assets.forEach(asset => {
+        if (asset.type === 'image_set' && asset.images && asset.images.length > 0) {
+          // Cycle from 100% to 0%. 
+          // Assuming images are already sorted or we sort them now.
+          // Let's assume they are sorted by percentage descending (100 to 0).
+          const index = asset.currentPreviewIndex ?? 0;
+          asset.currentPreviewIndex = (index + 1) % asset.images.length;
+        }
+      });
+      this.cdr.detectChanges();
+    }, 1000); // 1 second per image
+  }
+
+  getAssetImageUrl(asset: AssetView): string {
+    if (asset.type === 'image_set' && asset.images && asset.images.length > 0) {
+      const entry = asset.images[asset.currentPreviewIndex ?? 0];
+      return this.getFullUrl(entry.url ?? '');
+    }
+    return asset.url;
+  }
+
+  private getFullUrl(url: string): string {
+    if (url && url.startsWith('/')) {
+      return `http://${this.dataService.serverUrl.split('//')[1].split(':')[0]}:${this.dataService.serverUrl.split(':')[2].split('/')[0]}${url}`;
+    }
+    return url;
   }
 
   onContainerDragOver(event: DragEvent) {

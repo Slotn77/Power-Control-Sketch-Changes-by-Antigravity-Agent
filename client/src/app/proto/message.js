@@ -818,6 +818,281 @@ export const com = $root.com = (() => {
             return AudioConfig;
         })();
 
+        antigravity.ImageSetEntry = (function() {
+
+            /**
+             * Properties of an ImageSetEntry.
+             * @memberof com.antigravity
+             * @interface IImageSetEntry
+             * @property {string|null} [url] ImageSetEntry url
+             * @property {number|null} [percentage] ImageSetEntry percentage
+             * @property {string|null} [name] ImageSetEntry name
+             * @property {string|null} [size] ImageSetEntry size
+             */
+
+            /**
+             * Constructs a new ImageSetEntry.
+             * @memberof com.antigravity
+             * @classdesc Represents an ImageSetEntry.
+             * @implements IImageSetEntry
+             * @constructor
+             * @param {com.antigravity.IImageSetEntry=} [properties] Properties to set
+             */
+            function ImageSetEntry(properties) {
+                if (properties)
+                    for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null)
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            /**
+             * ImageSetEntry url.
+             * @member {string} url
+             * @memberof com.antigravity.ImageSetEntry
+             * @instance
+             */
+            ImageSetEntry.prototype.url = "";
+
+            /**
+             * ImageSetEntry percentage.
+             * @member {number} percentage
+             * @memberof com.antigravity.ImageSetEntry
+             * @instance
+             */
+            ImageSetEntry.prototype.percentage = 0;
+
+            /**
+             * ImageSetEntry name.
+             * @member {string} name
+             * @memberof com.antigravity.ImageSetEntry
+             * @instance
+             */
+            ImageSetEntry.prototype.name = "";
+
+            /**
+             * ImageSetEntry size.
+             * @member {string} size
+             * @memberof com.antigravity.ImageSetEntry
+             * @instance
+             */
+            ImageSetEntry.prototype.size = "";
+
+            /**
+             * Creates a new ImageSetEntry instance using the specified properties.
+             * @function create
+             * @memberof com.antigravity.ImageSetEntry
+             * @static
+             * @param {com.antigravity.IImageSetEntry=} [properties] Properties to set
+             * @returns {com.antigravity.ImageSetEntry} ImageSetEntry instance
+             */
+            ImageSetEntry.create = function create(properties) {
+                return new ImageSetEntry(properties);
+            };
+
+            /**
+             * Encodes the specified ImageSetEntry message. Does not implicitly {@link com.antigravity.ImageSetEntry.verify|verify} messages.
+             * @function encode
+             * @memberof com.antigravity.ImageSetEntry
+             * @static
+             * @param {com.antigravity.IImageSetEntry} message ImageSetEntry message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            ImageSetEntry.encode = function encode(message, writer) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (message.url != null && Object.hasOwnProperty.call(message, "url"))
+                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.url);
+                if (message.percentage != null && Object.hasOwnProperty.call(message, "percentage"))
+                    writer.uint32(/* id 2, wireType 0 =*/16).int32(message.percentage);
+                if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                    writer.uint32(/* id 3, wireType 2 =*/26).string(message.name);
+                if (message.size != null && Object.hasOwnProperty.call(message, "size"))
+                    writer.uint32(/* id 4, wireType 2 =*/34).string(message.size);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified ImageSetEntry message, length delimited. Does not implicitly {@link com.antigravity.ImageSetEntry.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof com.antigravity.ImageSetEntry
+             * @static
+             * @param {com.antigravity.IImageSetEntry} message ImageSetEntry message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            ImageSetEntry.encodeDelimited = function encodeDelimited(message, writer) {
+                return this.encode(message, writer).ldelim();
+            };
+
+            /**
+             * Decodes an ImageSetEntry message from the specified reader or buffer.
+             * @function decode
+             * @memberof com.antigravity.ImageSetEntry
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {com.antigravity.ImageSetEntry} ImageSetEntry
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            ImageSetEntry.decode = function decode(reader, length, error) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                let end = length === undefined ? reader.len : reader.pos + length, message = new $root.com.antigravity.ImageSetEntry();
+                while (reader.pos < end) {
+                    let tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.url = reader.string();
+                            break;
+                        }
+                    case 2: {
+                            message.percentage = reader.int32();
+                            break;
+                        }
+                    case 3: {
+                            message.name = reader.string();
+                            break;
+                        }
+                    case 4: {
+                            message.size = reader.string();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7);
+                        break;
+                    }
+                }
+                return message;
+            };
+
+            /**
+             * Decodes an ImageSetEntry message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof com.antigravity.ImageSetEntry
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {com.antigravity.ImageSetEntry} ImageSetEntry
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            ImageSetEntry.decodeDelimited = function decodeDelimited(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.uint32());
+            };
+
+            /**
+             * Verifies an ImageSetEntry message.
+             * @function verify
+             * @memberof com.antigravity.ImageSetEntry
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            ImageSetEntry.verify = function verify(message) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (message.url != null && message.hasOwnProperty("url"))
+                    if (!$util.isString(message.url))
+                        return "url: string expected";
+                if (message.percentage != null && message.hasOwnProperty("percentage"))
+                    if (!$util.isInteger(message.percentage))
+                        return "percentage: integer expected";
+                if (message.name != null && message.hasOwnProperty("name"))
+                    if (!$util.isString(message.name))
+                        return "name: string expected";
+                if (message.size != null && message.hasOwnProperty("size"))
+                    if (!$util.isString(message.size))
+                        return "size: string expected";
+                return null;
+            };
+
+            /**
+             * Creates an ImageSetEntry message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof com.antigravity.ImageSetEntry
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {com.antigravity.ImageSetEntry} ImageSetEntry
+             */
+            ImageSetEntry.fromObject = function fromObject(object) {
+                if (object instanceof $root.com.antigravity.ImageSetEntry)
+                    return object;
+                let message = new $root.com.antigravity.ImageSetEntry();
+                if (object.url != null)
+                    message.url = String(object.url);
+                if (object.percentage != null)
+                    message.percentage = object.percentage | 0;
+                if (object.name != null)
+                    message.name = String(object.name);
+                if (object.size != null)
+                    message.size = String(object.size);
+                return message;
+            };
+
+            /**
+             * Creates a plain object from an ImageSetEntry message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof com.antigravity.ImageSetEntry
+             * @static
+             * @param {com.antigravity.ImageSetEntry} message ImageSetEntry
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            ImageSetEntry.toObject = function toObject(message, options) {
+                if (!options)
+                    options = {};
+                let object = {};
+                if (options.defaults) {
+                    object.url = "";
+                    object.percentage = 0;
+                    object.name = "";
+                    object.size = "";
+                }
+                if (message.url != null && message.hasOwnProperty("url"))
+                    object.url = message.url;
+                if (message.percentage != null && message.hasOwnProperty("percentage"))
+                    object.percentage = message.percentage;
+                if (message.name != null && message.hasOwnProperty("name"))
+                    object.name = message.name;
+                if (message.size != null && message.hasOwnProperty("size"))
+                    object.size = message.size;
+                return object;
+            };
+
+            /**
+             * Converts this ImageSetEntry to JSON.
+             * @function toJSON
+             * @memberof com.antigravity.ImageSetEntry
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            ImageSetEntry.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the default type url for ImageSetEntry
+             * @function getTypeUrl
+             * @memberof com.antigravity.ImageSetEntry
+             * @static
+             * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns {string} The default type url
+             */
+            ImageSetEntry.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/com.antigravity.ImageSetEntry";
+            };
+
+            return ImageSetEntry;
+        })();
+
         antigravity.AssetMessage = (function() {
 
             /**
@@ -829,6 +1104,7 @@ export const com = $root.com = (() => {
              * @property {string|null} [type] AssetMessage type
              * @property {string|null} [size] AssetMessage size
              * @property {string|null} [url] AssetMessage url
+             * @property {Array.<com.antigravity.IImageSetEntry>|null} [images] AssetMessage images
              */
 
             /**
@@ -840,6 +1116,7 @@ export const com = $root.com = (() => {
              * @param {com.antigravity.IAssetMessage=} [properties] Properties to set
              */
             function AssetMessage(properties) {
+                this.images = [];
                 if (properties)
                     for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                         if (properties[keys[i]] != null)
@@ -887,6 +1164,14 @@ export const com = $root.com = (() => {
             AssetMessage.prototype.url = "";
 
             /**
+             * AssetMessage images.
+             * @member {Array.<com.antigravity.IImageSetEntry>} images
+             * @memberof com.antigravity.AssetMessage
+             * @instance
+             */
+            AssetMessage.prototype.images = $util.emptyArray;
+
+            /**
              * Creates a new AssetMessage instance using the specified properties.
              * @function create
              * @memberof com.antigravity.AssetMessage
@@ -920,6 +1205,9 @@ export const com = $root.com = (() => {
                     writer.uint32(/* id 4, wireType 2 =*/34).string(message.size);
                 if (message.url != null && Object.hasOwnProperty.call(message, "url"))
                     writer.uint32(/* id 5, wireType 2 =*/42).string(message.url);
+                if (message.images != null && message.images.length)
+                    for (let i = 0; i < message.images.length; ++i)
+                        $root.com.antigravity.ImageSetEntry.encode(message.images[i], writer.uint32(/* id 6, wireType 2 =*/50).fork()).ldelim();
                 return writer;
             };
 
@@ -976,6 +1264,12 @@ export const com = $root.com = (() => {
                             message.url = reader.string();
                             break;
                         }
+                    case 6: {
+                            if (!(message.images && message.images.length))
+                                message.images = [];
+                            message.images.push($root.com.antigravity.ImageSetEntry.decode(reader, reader.uint32()));
+                            break;
+                        }
                     default:
                         reader.skipType(tag & 7);
                         break;
@@ -1028,6 +1322,15 @@ export const com = $root.com = (() => {
                 if (message.url != null && message.hasOwnProperty("url"))
                     if (!$util.isString(message.url))
                         return "url: string expected";
+                if (message.images != null && message.hasOwnProperty("images")) {
+                    if (!Array.isArray(message.images))
+                        return "images: array expected";
+                    for (let i = 0; i < message.images.length; ++i) {
+                        let error = $root.com.antigravity.ImageSetEntry.verify(message.images[i]);
+                        if (error)
+                            return "images." + error;
+                    }
+                }
                 return null;
             };
 
@@ -1056,6 +1359,16 @@ export const com = $root.com = (() => {
                     message.size = String(object.size);
                 if (object.url != null)
                     message.url = String(object.url);
+                if (object.images) {
+                    if (!Array.isArray(object.images))
+                        throw TypeError(".com.antigravity.AssetMessage.images: array expected");
+                    message.images = [];
+                    for (let i = 0; i < object.images.length; ++i) {
+                        if (typeof object.images[i] !== "object")
+                            throw TypeError(".com.antigravity.AssetMessage.images: object expected");
+                        message.images[i] = $root.com.antigravity.ImageSetEntry.fromObject(object.images[i]);
+                    }
+                }
                 return message;
             };
 
@@ -1072,6 +1385,8 @@ export const com = $root.com = (() => {
                 if (!options)
                     options = {};
                 let object = {};
+                if (options.arrays || options.defaults)
+                    object.images = [];
                 if (options.defaults) {
                     object.model = null;
                     object.name = "";
@@ -1089,6 +1404,11 @@ export const com = $root.com = (() => {
                     object.size = message.size;
                 if (message.url != null && message.hasOwnProperty("url"))
                     object.url = message.url;
+                if (message.images && message.images.length) {
+                    object.images = [];
+                    for (let j = 0; j < message.images.length; ++j)
+                        object.images[j] = $root.com.antigravity.ImageSetEntry.toObject(message.images[j], options);
+                }
                 return object;
             };
 

@@ -37,6 +37,8 @@
     "AM_FILTER_IMAGES": "[BILDER]",
     "AM_FILTER_PLACEHOLDER": "Nach Namen filtern...",
     "AM_FILTER_SOUNDS": "[TÖNE]",
+    "AM_FILTER_IMAGE_SETS": "Bildersets",
+    "AM_TOTAL_SIZE": "Gesamtgröße",
     "AM_IMAGES_LABEL": "Bilder: {{count}}",
     "AM_LOADING": "LADE ASSETS...",
     "AM_SOUNDS_LABEL": "Töne: {{count}}",

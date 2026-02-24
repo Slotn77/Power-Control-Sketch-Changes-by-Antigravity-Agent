@@ -81,10 +81,12 @@
         <!-- Filter Controls -->
         <div class="library-controls">
           <div class="filter-tabs">
-            <div class="tab" [class.active]="filterType === 'all'" (click)="setFilterType('all')">{{ 'AM_FILTER_ALL' |
-              translate }}</div>
+            <div class="tab" [class.active]="filterType === 'all'" (click)="setFilterType('all')">{{ 'AM_FILTER_ALL'
+              | translate }}</div>
             <div class="tab" [class.active]="filterType === 'image'" (click)="setFilterType('image')">{{
               'AM_FILTER_IMAGES' | translate }}</div>
+            <div class="tab" [class.active]="filterType === 'image_set'" (click)="setFilterType('image_set')">{{
+              'AM_FILTER_IMAGE_SETS' | translate }}</div>
             <div class="tab" [class.active]="filterType === 'sound'" (click)="setFilterType('sound')">{{
               'AM_FILTER_SOUNDS' | translate }}</div>
           </div>
@@ -102,8 +104,9 @@
         <div class="asset-card" *ngFor="let asset of filteredAssets">
           <!-- Preview Area -->
           <div class="asset-preview">
-            <ng-container *ngIf="asset.type === 'image'">
-              <img [src]="asset.url || 'assets/images/am_icon_image_placeholder.png'" class="preview-img" alt="preview">
+            <ng-container *ngIf="asset.type === 'image' || asset.type === 'image_set'">
+              <img [src]="getAssetImageUrl(asset) || 'assets/images/am_icon_image_placeholder.png'" class="preview-img"
+                alt="preview" [class.image-set]="asset.type === 'image_set'">
             </ng-container>
             <ng-container *ngIf="asset.type === 'sound'">
               <img src="assets/images/default_audio_icon.png" class="preview-icon" alt="sound">

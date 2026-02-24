@@ -402,6 +402,11 @@
   /* or contain, depending on preference */
 }
 
+.preview-img.image-set {
+  border: 1px solid;
+  box-shadow: 0 0 5px;
+}
+
 .preview-icon {
   width: 100%;
   height: 100%;

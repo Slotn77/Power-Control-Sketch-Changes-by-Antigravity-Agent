@@ -339,6 +339,121 @@ export namespace com {
             public static getTypeUrl(typeUrlPrefix?: string): string;
         }
 
+        /** Properties of an ImageSetEntry. */
+        interface IImageSetEntry {
+
+            /** ImageSetEntry url */
+            url?: (string|null);
+
+            /** ImageSetEntry percentage */
+            percentage?: (number|null);
+
+            /** ImageSetEntry name */
+            name?: (string|null);
+
+            /** ImageSetEntry size */
+            size?: (string|null);
+        }
+
+        /** Represents an ImageSetEntry. */
+        class ImageSetEntry implements IImageSetEntry {
+
+            /**
+             * Constructs a new ImageSetEntry.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: com.antigravity.IImageSetEntry);
+
+            /** ImageSetEntry url. */
+            public url: string;
+
+            /** ImageSetEntry percentage. */
+            public percentage: number;
+
+            /** ImageSetEntry name. */
+            public name: string;
+
+            /** ImageSetEntry size. */
+            public size: string;
+
+            /**
+             * Creates a new ImageSetEntry instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns ImageSetEntry instance
+             */
+            public static create(properties?: com.antigravity.IImageSetEntry): com.antigravity.ImageSetEntry;
+
+            /**
+             * Encodes the specified ImageSetEntry message. Does not implicitly {@link com.antigravity.ImageSetEntry.verify|verify} messages.
+             * @param message ImageSetEntry message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: com.antigravity.IImageSetEntry, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified ImageSetEntry message, length delimited. Does not implicitly {@link com.antigravity.ImageSetEntry.verify|verify} messages.
+             * @param message ImageSetEntry message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: com.antigravity.IImageSetEntry, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes an ImageSetEntry message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns ImageSetEntry
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): com.antigravity.ImageSetEntry;
+
+            /**
+             * Decodes an ImageSetEntry message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns ImageSetEntry
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): com.antigravity.ImageSetEntry;
+
+            /**
+             * Verifies an ImageSetEntry message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates an ImageSetEntry message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns ImageSetEntry
+             */
+            public static fromObject(object: { [k: string]: any }): com.antigravity.ImageSetEntry;
+
+            /**
+             * Creates a plain object from an ImageSetEntry message. Also converts values to other types if specified.
+             * @param message ImageSetEntry
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: com.antigravity.ImageSetEntry, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this ImageSetEntry to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for ImageSetEntry
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
         /** Properties of an AssetMessage. */
         interface IAssetMessage {
 
@@ -356,6 +471,9 @@ export namespace com {
 
             /** AssetMessage url */
             url?: (string|null);
+
+            /** AssetMessage images */
+            images?: (com.antigravity.IImageSetEntry[]|null);
         }
 
         /** Represents an AssetMessage. */
@@ -381,6 +499,9 @@ export namespace com {
 
             /** AssetMessage url. */
             public url: string;
+
+            /** AssetMessage images. */
+            public images: com.antigravity.IImageSetEntry[];
 
             /**
              * Creates a new AssetMessage instance using the specified properties.

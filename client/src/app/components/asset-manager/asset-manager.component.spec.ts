@@ -81,6 +81,23 @@ describe('AssetManagerComponent', () => {
     expect(component.filterType).toBe('sound');
     expect(component.filteredAssets.length).toBe(1);
     expect(component.filteredAssets[0].type).toBe('sound');
+
+    component.setFilterType('image_set');
+    expect(component.filterType).toBe('image_set');
+    expect(component.filteredAssets.length).toBe(0); // None in this mock data
+  });
+
+  it('should include image_sets when filtering by image', () => {
+    component.assets = [
+      { id: '1', name: 'Img1', type: 'image', size: '100 B', url: '', editMode: false },
+      { id: '2', name: 'Set1', type: 'image_set', size: '100 B', url: '', editMode: false },
+      { id: '3', name: 'Snd1', type: 'sound', size: '100 B', url: '', editMode: false }
+    ];
+
+    component.setFilterType('image');
+    expect(component.filteredAssets.length).toBe(2);
+    expect(component.filteredAssets.some(a => a.type === 'image')).toBeTrue();
+    expect(component.filteredAssets.some(a => a.type === 'image_set')).toBeTrue();
   });
 
   it('should filter assets by name', () => {
@@ -125,5 +142,31 @@ describe('AssetManagerComponent', () => {
     // verification of name change depends on mock behavior or manual update in component
     // current component implementation calls loadAssets() on success.
     expect(mockDataService.listAssets).toHaveBeenCalled();
+  });
+
+  it('should cycle preview index for image sets', (done) => {
+    component.assets = [
+      {
+        id: '1',
+        name: 'Fuel',
+        type: 'image_set',
+        size: '100 B',
+        url: '',
+        images: [
+          { url: 'img1', percentage: 100 },
+          { url: 'img2', percentage: 90 }
+        ],
+        currentPreviewIndex: 0
+      }
+    ];
+
+    // Trigger preview cycling (starts in constructor/loadAssets)
+    // For test, we can manually call startPreviewCycling if not already running
+    // but the component calls it in loadAssets.
+    // Let's just wait for 1.1s and check index
+    setTimeout(() => {
+      expect(component.assets[0].currentPreviewIndex).toBe(1);
+      done();
+    }, 1100);
   });
 });

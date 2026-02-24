@@ -37,6 +37,8 @@
   "AM_FILTER_IMAGES": "[AFBEELDINGEN]",
   "AM_FILTER_PLACEHOLDER": "Filteren op naam...",
   "AM_FILTER_SOUNDS": "[GELUIDEN]",
+  "AM_FILTER_IMAGE_SETS": "[BEELDSETS]",
+  "AM_TOTAL_SIZE": "Totale grootte",
   "AM_IMAGES_LABEL": "Afbeeldingen: {{count}}",
   "AM_LOADING": "ASSETS LADEN...",
   "AM_SOUNDS_LABEL": "Geluiden: {{count}}",

@@ -1,6 +1,8 @@
 package com.antigravity.service;
 
 import com.antigravity.proto.AssetMessage;
+import com.antigravity.proto.ImageSetEntry;
+import com.antigravity.proto.Model;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.model.Filters;
@@ -59,6 +61,17 @@ public class AssetService {
     DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("flag_black.png", "Black Flag"));
     DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("flag_white.png", "White Flag"));
     DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("flag_checkered.png", "Checkered Flag"));
+    DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("fuel_0.png", "Fuel Gauge 0%"));
+    DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("fuel_10.png", "Fuel Gauge 10%"));
+    DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("fuel_20.png", "Fuel Gauge 20%"));
+    DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("fuel_30.png", "Fuel Gauge 30%"));
+    DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("fuel_40.png", "Fuel Gauge 40%"));
+    DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("fuel_50.png", "Fuel Gauge 50%"));
+    DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("fuel_60.png", "Fuel Gauge 60%"));
+    DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("fuel_70.png", "Fuel Gauge 70%"));
+    DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("fuel_80.png", "Fuel Gauge 80%"));
+    DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("fuel_90.png", "Fuel Gauge 90%"));
+    DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("fuel_100.png", "Fuel Gauge 100%"));
   }
 
   private static final List<DefaultAsset> DEFAULT_AUDIO_ASSETS = new ArrayList<>();
@@ -127,19 +140,35 @@ public class AssetService {
     if (doc == null)
       return false;
 
+    // Delete single file if present
     String filename = doc.getString("filename");
     if (filename != null) {
-      File file = new File(assetDir, filename);
-      if (file.exists()) {
-        if (!file.delete()) {
-          System.err.println("Failed to delete file: " + file.getAbsolutePath());
-          // Continue to delete metadata? Yes.
+      deletePhysicalFile(filename);
+    }
+
+    // Delete images in set if present
+    List<Document> imagesList = (List<Document>) doc.get("images");
+    if (imagesList != null) {
+      for (Document imageDoc : imagesList) {
+        String url = imageDoc.getString("url");
+        if (url != null && url.startsWith("/assets/")) {
+          String setFilename = url.substring("/assets/".length());
+          deletePhysicalFile(setFilename);
         }
       }
     }
 
     collection.deleteOne(Filters.eq("_id", id));
     return true;
+  }
+
+  private void deletePhysicalFile(String filename) {
+    File file = new File(assetDir, filename);
+    if (file.exists()) {
+      if (!file.delete()) {
+        System.err.println("Failed to delete file: " + file.getAbsolutePath());
+      }
+    }
   }
 
   public boolean renameAsset(String id, String newName) {
@@ -150,13 +179,26 @@ public class AssetService {
   }
 
   private AssetMessage documentToAsset(Document doc) {
-    return AssetMessage.newBuilder()
+    AssetMessage.Builder builder = AssetMessage.newBuilder()
         .setModel(com.antigravity.proto.Model.newBuilder().setEntityId(doc.getString("_id")).build())
         .setName(doc.getString("name"))
         .setType(doc.getString("type"))
         .setSize(doc.getString("size"))
-        .setUrl(doc.getString("url"))
-        .build();
+        .setUrl(doc.getString("url") != null ? doc.getString("url") : "");
+
+    List<Document> imagesList = (List<Document>) doc.get("images");
+    if (imagesList != null) {
+      for (Document imageDoc : imagesList) {
+        builder.addImages(ImageSetEntry.newBuilder()
+            .setUrl(imageDoc.getString("url"))
+            .setPercentage(imageDoc.getInteger("percentage"))
+            .setName(imageDoc.getString("name"))
+            .setSize(imageDoc.getString("size"))
+            .build());
+      }
+    }
+
+    return builder.build();
   }
 
   private byte[] readResource(String path) throws IOException {
@@ -208,13 +250,65 @@ public class AssetService {
     collection.drop();
 
     // 3. Restore defaults
+    List<ImageSetEntry> fuelImages = new ArrayList<>();
+    long fuelTotalSize = 0;
+
     for (DefaultAsset asset : DEFAULT_IMAGE_ASSETS) {
       try {
-        saveAsset(asset.displayName, "image", readResource("/defaults/" + asset.filename));
-      } catch (IOException e) {
+        byte[] data = readResource("/defaults/" + asset.filename);
+        if (asset.filename.startsWith("fuel_")) {
+          // It's a fuel gauge, part of the set
+          String id = UUID.randomUUID().toString();
+          String safeName = asset.displayName.replaceAll("[^a-zA-Z0-9.-]", "_");
+          String internalFilename = id + "_" + safeName;
+          Path path = Paths.get(assetDir, internalFilename);
+          try (FileOutputStream fos = new FileOutputStream(path.toFile())) {
+            fos.write(data);
+          }
+          String url = "/assets/" + internalFilename;
+          int percentage = Integer.parseInt(asset.filename.replace("fuel_", "").replace(".png", ""));
+          String sizeStr = humanReadableByteCountBin(data.length);
+
+          fuelImages.add(ImageSetEntry.newBuilder()
+              .setUrl(url)
+              .setPercentage(percentage)
+              .setName(asset.displayName)
+              .setSize(sizeStr)
+              .build());
+          fuelTotalSize += data.length;
+        } else {
+          saveAsset(asset.displayName, "image", data);
+        }
+      } catch (IOException | NumberFormatException e) {
         System.err.println("Failed to restore default asset " + asset.filename + ": " + e.getMessage());
       }
     }
+
+    // Save the FuelGuage image set
+    if (!fuelImages.isEmpty()) {
+      // Sort by percentage descending (100 to 0) for the UI animation
+      java.util.Collections.reverse(fuelImages);
+
+      String id = UUID.randomUUID().toString();
+      List<Document> imageDocs = new ArrayList<>();
+      for (ImageSetEntry entry : fuelImages) {
+        imageDocs.add(new Document()
+            .append("url", entry.getUrl())
+            .append("percentage", entry.getPercentage())
+            .append("name", entry.getName())
+            .append("size", entry.getSize()));
+      }
+
+      Document doc = new Document("_id", id)
+          .append("name", "FuelGuage")
+          .append("type", "image_set")
+          .append("size", humanReadableByteCountBin(fuelTotalSize))
+          .append("url", fuelImages.get(0).getUrl()) // Use 100% (now at index 0) as thumbnail
+          .append("images", imageDocs);
+
+      collection.insertOne(doc);
+    }
+
     for (DefaultAsset asset : DEFAULT_AUDIO_ASSETS) {
       try {
         saveAsset(asset.displayName, "sound", readResource("/defaults/" + asset.filename));
