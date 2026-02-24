@@ -1115,6 +1115,7 @@ export class DefaultRacedayComponent implements OnInit, OnDestroy {
       'gapPosition': 275,
       'driver.name': 400,
       'driver.nickname': 400,
+      'driver.avatarUrl': 100,
       'participant.team.name': 275,
       'participant.fuelLevel': 180,
       'fuelCapacity': 180,
@@ -1208,6 +1209,8 @@ export class DefaultRacedayComponent implements OnInit, OnDestroy {
         return percentage + '%';
       }
       return '--%';
+    } else if (baseKey === 'driver.avatarUrl') {
+      return this.getFullUrl(value);
     }
     return value?.toString() ?? '';
   }
@@ -1235,9 +1238,10 @@ export class DefaultRacedayComponent implements OnInit, OnDestroy {
       'driver.nickname': 'RD_COL_NICKNAME',
       'participant.fuelLevel': 'RD_COL_FUEL_LEVEL',
       'fuelCapacity': 'RD_COL_FUEL_CAPACITY',
-      'fuelPercentage': 'RD_COL_FUEL_PERCENTAGE'
+      'fuelPercentage': 'RD_COL_FUEL_PERCENTAGE',
+      'driver.avatarUrl': ''
     };
-    return labels[baseKey] || 'UNKNOWN';
+    return labels[baseKey] ?? 'UNKNOWN';
   }
 
 
