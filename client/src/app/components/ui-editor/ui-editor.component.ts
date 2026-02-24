@@ -36,7 +36,7 @@ export class UIEditorComponent implements OnInit, OnDestroy, DirtyComponent {
   availableColumns = [
     { key: 'driver.name', label: 'RD_COL_NAME' },
     { key: 'driver.nickname', label: 'RD_COL_NICKNAME' },
-    { key: 'driver.avatarUrl', label: '' },
+    { key: 'driver.avatarUrl', label: 'RD_COL_AVATAR' },
     { key: 'lapCount', label: 'RD_COL_LAP' },
     { key: 'reactionTime', label: 'UI_EDITOR_COL_REACTION_TIME' },
     { key: 'lastLapTime', label: 'RD_COL_LAP_TIME' },
