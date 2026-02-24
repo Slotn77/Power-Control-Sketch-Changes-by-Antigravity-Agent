@@ -97,7 +97,8 @@ export class DefaultRacedayComponent implements OnInit, OnDestroy {
     LaneConverter.clearCache();
 
     this.subscriptions.push(this.dataService.listAssets().subscribe(assets => {
-      this.assets = assets?.filter((a: any) => a.type === 'image') || [];
+      this.assets = assets || [];
+      this.loadColumns(); // Refresh column definitions to pick up asset names and update formatters
       if (!this.isDestroyed) {
         this.cdr.detectChanges();
       }
@@ -621,9 +622,12 @@ export class DefaultRacedayComponent implements OnInit, OnDestroy {
     return value;
   }
 
-  // Helper method to format column value for display
   formatColumnValue(heatDriver: DriverHeatData, column: ColumnDefinition, propertyName?: string): string {
     const prop = propertyName || column.propertyName;
+    // Use column formatter if it's the main property for this column
+    if (prop === column.propertyName && column.formatter) {
+      return column.formatter(this.getPropertyValue(heatDriver, prop), heatDriver);
+    }
     const value = this.getPropertyValue(heatDriver, prop);
     return this.formatValue(prop, value, heatDriver);
   }
@@ -1167,6 +1171,19 @@ export class DefaultRacedayComponent implements OnInit, OnDestroy {
         return this.formatValue(baseKey, v, hd);
       };
 
+      if (key.startsWith('imageset_')) {
+        const assetId = key.replace('imageset_', '');
+        const asset = this.assets.find(a => a.model?.entityId === assetId);
+        const label = asset?.name || 'Unknown';
+        const width = 180; // Default width for image set columns
+
+        const renderer = (v: any, hd: DriverHeatData) => {
+          return this.getSelectedImageFromSet(asset, hd);
+        };
+
+        return new ColumnDefinition(label, key, width, false, 'middle', 0, anchor, renderer, layout);
+      }
+
       if (isResizing) {
         return new ColumnDefinition(labelKey, key, width, true, 'start', 30, anchor, renderer, layout);
       }
@@ -1175,7 +1192,44 @@ export class DefaultRacedayComponent implements OnInit, OnDestroy {
     });
   }
 
+  // Helper method to get the selected image URL from an image set based on fuel percentage
+  private getSelectedImageFromSet(asset: com.antigravity.IAssetMessage | undefined, hd: DriverHeatData): string {
+    if (!asset || asset.type !== 'image_set' || !asset.images || asset.images.length === 0) {
+      return '';
+    }
 
+    const level = hd.participant?.fuelLevel;
+    const capacity = this.raceService.getRace()?.fuel_options?.capacity;
+    if (level === undefined || capacity === undefined || capacity <= 0) {
+      return '';
+    }
+
+    const fuelPercentage = (level / capacity) * 100;
+
+    // Special case: 0 percent should only be used if it is exactly 0
+    if (fuelPercentage === 0) {
+      const zeroImage = asset.images.find(img => img.percentage === 0);
+      return zeroImage ? this.getFullUrl(zeroImage.url || '') : '';
+    }
+
+    // Filter out 0 from candidates for non-zero percentages
+    const candidates = asset.images.filter(img => img.percentage !== 0);
+    if (candidates.length === 0) return '';
+
+    // Find the image with percentage closest to current fuelPercentage
+    let bestMatch = candidates[0];
+    let minDiff = Math.abs((bestMatch.percentage || 0) - fuelPercentage);
+
+    for (const img of candidates) {
+      const diff = Math.abs((img.percentage || 0) - fuelPercentage);
+      if (diff < minDiff) {
+        minDiff = diff;
+        bestMatch = img;
+      }
+    }
+
+    return this.getFullUrl(bestMatch.url || '');
+  }
 
   // Format any value based on property name
   formatValue(propertyName: string, value: any, hd: DriverHeatData): string {
@@ -1211,6 +1265,10 @@ export class DefaultRacedayComponent implements OnInit, OnDestroy {
       return '--%';
     } else if (baseKey === 'driver.avatarUrl') {
       return this.getFullUrl(value);
+    } else if (propertyName.startsWith('imageset_')) {
+      const assetId = propertyName.replace('imageset_', '');
+      const asset = this.assets.find(a => a.model?.entityId === assetId);
+      return this.getSelectedImageFromSet(asset, hd);
     }
     return value?.toString() ?? '';
   }

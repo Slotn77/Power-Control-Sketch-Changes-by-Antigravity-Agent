@@ -2,7 +2,6 @@ package com.antigravity.service;
 
 import com.antigravity.proto.AssetMessage;
 import com.antigravity.proto.ImageSetEntry;
-import com.antigravity.proto.Model;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.model.Filters;
@@ -35,6 +34,15 @@ public class AssetService {
     }
   }
 
+  private static class FuelDefaultAsset extends DefaultAsset {
+    final int percentage;
+
+    FuelDefaultAsset(String filename, String displayName, int percentage) {
+      super(filename, displayName);
+      this.percentage = percentage;
+    }
+  }
+
   private static final List<DefaultAsset> DEFAULT_IMAGE_ASSETS = new ArrayList<>();
   static {
     DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("default_avatar_helmet_4.png", "Helmet Futuristic 1"));
@@ -61,17 +69,23 @@ public class AssetService {
     DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("flag_black.png", "Black Flag"));
     DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("flag_white.png", "White Flag"));
     DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("flag_checkered.png", "Checkered Flag"));
-    DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("fuel_0.png", "Fuel Gauge 0%"));
-    DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("fuel_10.png", "Fuel Gauge 10%"));
-    DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("fuel_20.png", "Fuel Gauge 20%"));
-    DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("fuel_30.png", "Fuel Gauge 30%"));
-    DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("fuel_40.png", "Fuel Gauge 40%"));
-    DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("fuel_50.png", "Fuel Gauge 50%"));
-    DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("fuel_60.png", "Fuel Gauge 60%"));
-    DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("fuel_70.png", "Fuel Gauge 70%"));
-    DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("fuel_80.png", "Fuel Gauge 80%"));
-    DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("fuel_90.png", "Fuel Gauge 90%"));
-    DEFAULT_IMAGE_ASSETS.add(new DefaultAsset("fuel_100.png", "Fuel Gauge 100%"));
+  }
+
+  private static final List<FuelDefaultAsset> DEFAULT_FUEL_IMAGE_ASSETS = new ArrayList<>();
+  static {
+    // TODO(aufderheide): For now the order here controls how it animates
+    // in the asset editor. The order shouldn't matter.
+    DEFAULT_FUEL_IMAGE_ASSETS.add(new FuelDefaultAsset("fuel_100.png", "Fuel Gauge 100%", 100));
+    DEFAULT_FUEL_IMAGE_ASSETS.add(new FuelDefaultAsset("fuel_90.png", "Fuel Gauge 90%", 90));
+    DEFAULT_FUEL_IMAGE_ASSETS.add(new FuelDefaultAsset("fuel_80.png", "Fuel Gauge 80%", 80));
+    DEFAULT_FUEL_IMAGE_ASSETS.add(new FuelDefaultAsset("fuel_70.png", "Fuel Gauge 70%", 70));
+    DEFAULT_FUEL_IMAGE_ASSETS.add(new FuelDefaultAsset("fuel_60.png", "Fuel Gauge 60%", 60));
+    DEFAULT_FUEL_IMAGE_ASSETS.add(new FuelDefaultAsset("fuel_50.png", "Fuel Gauge 50%", 50));
+    DEFAULT_FUEL_IMAGE_ASSETS.add(new FuelDefaultAsset("fuel_40.png", "Fuel Gauge 40%", 40));
+    DEFAULT_FUEL_IMAGE_ASSETS.add(new FuelDefaultAsset("fuel_30.png", "Fuel Gauge 30%", 30));
+    DEFAULT_FUEL_IMAGE_ASSETS.add(new FuelDefaultAsset("fuel_20.png", "Fuel Gauge 20%", 20));
+    DEFAULT_FUEL_IMAGE_ASSETS.add(new FuelDefaultAsset("fuel_10.png", "Fuel Gauge 10%", 10));
+    DEFAULT_FUEL_IMAGE_ASSETS.add(new FuelDefaultAsset("fuel_0.png", "Fuel Gauge 0%", 0));
   }
 
   private static final List<DefaultAsset> DEFAULT_AUDIO_ASSETS = new ArrayList<>();
@@ -256,29 +270,33 @@ public class AssetService {
     for (DefaultAsset asset : DEFAULT_IMAGE_ASSETS) {
       try {
         byte[] data = readResource("/defaults/" + asset.filename);
-        if (asset.filename.startsWith("fuel_")) {
-          // It's a fuel gauge, part of the set
-          String id = UUID.randomUUID().toString();
-          String safeName = asset.displayName.replaceAll("[^a-zA-Z0-9.-]", "_");
-          String internalFilename = id + "_" + safeName;
-          Path path = Paths.get(assetDir, internalFilename);
-          try (FileOutputStream fos = new FileOutputStream(path.toFile())) {
-            fos.write(data);
-          }
-          String url = "/assets/" + internalFilename;
-          int percentage = Integer.parseInt(asset.filename.replace("fuel_", "").replace(".png", ""));
-          String sizeStr = humanReadableByteCountBin(data.length);
+        saveAsset(asset.displayName, "image", data);
+      } catch (IOException | NumberFormatException e) {
+        System.err.println("Failed to restore default asset " + asset.filename + ": " + e.getMessage());
+      }
+    }
 
-          fuelImages.add(ImageSetEntry.newBuilder()
-              .setUrl(url)
-              .setPercentage(percentage)
-              .setName(asset.displayName)
-              .setSize(sizeStr)
-              .build());
-          fuelTotalSize += data.length;
-        } else {
-          saveAsset(asset.displayName, "image", data);
+    for (FuelDefaultAsset asset : DEFAULT_FUEL_IMAGE_ASSETS) {
+      try {
+        byte[] data = readResource("/defaults/" + asset.filename);
+        // It's a fuel gauge, part of the set
+        String id = UUID.randomUUID().toString();
+        String safeName = asset.displayName.replaceAll("[^a-zA-Z0-9.-]", "_");
+        String internalFilename = id + "_" + safeName;
+        Path path = Paths.get(assetDir, internalFilename);
+        try (FileOutputStream fos = new FileOutputStream(path.toFile())) {
+          fos.write(data);
         }
+        String url = "/assets/" + internalFilename;
+        String sizeStr = humanReadableByteCountBin(data.length);
+
+        fuelImages.add(ImageSetEntry.newBuilder()
+            .setUrl(url)
+            .setPercentage(asset.percentage)
+            .setName(asset.displayName)
+            .setSize(sizeStr)
+            .build());
+        fuelTotalSize += data.length;
       } catch (IOException | NumberFormatException e) {
         System.err.println("Failed to restore default asset " + asset.filename + ": " + e.getMessage());
       }
@@ -286,8 +304,8 @@ public class AssetService {
 
     // Save the FuelGuage image set
     if (!fuelImages.isEmpty()) {
-      // Sort by percentage descending (100 to 0) for the UI animation
-      java.util.Collections.reverse(fuelImages);
+      // Images are already in descending order (100 to 0) from
+      // DEFAULT_FUEL_IMAGE_ASSETS
 
       String id = UUID.randomUUID().toString();
       List<Document> imageDocs = new ArrayList<>();
@@ -300,7 +318,7 @@ public class AssetService {
       }
 
       Document doc = new Document("_id", id)
-          .append("name", "FuelGuage")
+          .append("name", "Fuel Guage")
           .append("type", "image_set")
           .append("size", humanReadableByteCountBin(fuelTotalSize))
           .append("url", fuelImages.get(0).getUrl()) // Use 100% (now at index 0) as thumbnail
