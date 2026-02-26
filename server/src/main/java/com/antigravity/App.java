@@ -363,6 +363,7 @@ public class App {
 
       // Check for Bundled MongoDB (Offline Support)
       String osName = System.getProperty("os.name");
+      String osArch = System.getProperty("os.arch");
       String lowerOs = osName != null ? osName.toLowerCase() : "";
       String mongoBinName = lowerOs.contains("win") ? "mongod.exe" : "mongod";
 
@@ -378,6 +379,21 @@ public class App {
         command.add(String.valueOf(MONGO_PORT));
         command.add("--bind_ip");
         command.add("localhost");
+
+        if (osName != null) {
+          String lowerOsName = osName.toLowerCase();
+          String lowerArch = (osArch != null) ? osArch.toLowerCase() : "";
+          boolean isLegacyWindows = lowerOsName.contains("windows")
+              && (lowerOsName.contains("xp") || lowerOsName.contains("2003") || lowerOsName.contains("vista")
+                  || lowerOsName.contains("windows 7") || lowerOsName.contains("windows 8"));
+          boolean is32Bit = !(lowerArch.contains("64") || lowerArch.contains("amd64") || lowerArch.contains("aarch64"));
+
+          if (isLegacyWindows || is32Bit) {
+            System.out.println("Legacy/32-bit Windows detected. Adding --storageEngine mmapv1 for bundled MongoDB.");
+            command.add("--storageEngine");
+            command.add("mmapv1");
+          }
+        }
 
         ProcessBuilder pb = new ProcessBuilder(command);
         pb.redirectErrorStream(true); // Merge stdout and stderr
@@ -408,7 +424,6 @@ public class App {
       System.out.println("Using MongoDB data directory: " + dataDir);
 
       de.flapdoodle.embed.mongo.distribution.IFeatureAwareVersion mongoVersion = Version.Main.V4_4;
-      String osArch = System.getProperty("os.arch");
 
       ImmutableMongod mongod = Mongod.instance();
       if (osName != null) {
@@ -416,7 +431,8 @@ public class App {
         String lowerArch = (osArch != null) ? osArch.toLowerCase() : "";
 
         boolean isLegacyWindows = lowerOs.contains("windows")
-            && (lowerOs.contains("xp") || lowerOs.contains("2003") || lowerOs.contains("vista"));
+            && (lowerOs.contains("xp") || lowerOs.contains("2003") || lowerOs.contains("vista")
+                || lowerOs.contains("windows 7") || lowerOs.contains("windows 8"));
         boolean is64Bit = lowerArch.contains("64") || lowerArch.contains("amd64")
             || lowerArch.contains("aarch64");
         boolean is32Bit = !is64Bit;
