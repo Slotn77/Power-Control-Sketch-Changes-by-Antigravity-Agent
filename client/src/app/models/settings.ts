@@ -31,6 +31,9 @@ export class Settings {
       [AnchorPoint.CenterCenter]: 'driver.nickname',
       [AnchorPoint.BottomCenter]: 'participant.team.name'
     },
+    'imageset_fuel-gauge-builtin': {
+      [AnchorPoint.CenterCenter]: 'imageset_fuel-gauge-builtin'
+    },
     'lapCount': {
       [AnchorPoint.CenterCenter]: 'lapCount'
     },
@@ -42,9 +45,6 @@ export class Settings {
     'gapLeader': {
       [AnchorPoint.CenterCenter]: 'gapLeader',
       [AnchorPoint.BottomRight]: 'gapPosition'
-    },
-    'imageset_fuel-gauge-builtin': {
-      [AnchorPoint.CenterCenter]: 'imageset_fuel-gauge-builtin'
     }
   };
   columnVisibility: { [columnKey: string]: ColumnVisibility } = {
