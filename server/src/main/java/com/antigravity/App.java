@@ -109,6 +109,11 @@ public class App {
         mongodProcess.close();
         logger.info("Embedded MongoDB stopped.");
       }
+      if (manualMongoProcess != null) {
+        logger.info("Stopping manual MongoDB process...");
+        manualMongoProcess.destroy();
+        logger.info("Manual MongoDB process stopped.");
+      }
       logger.info("Server stopped.");
     }));
 
@@ -316,33 +321,57 @@ public class App {
     }
   }
 
+  private static Process manualMongoProcess;
+
   private static void startEmbeddedMongo() {
     try {
-      System.out.println("Starting embedded MongoDB 4.x...");
+      System.out.println("Starting MongoDB...");
 
-      // Use a writable location for database storage
-      // Use a writable location for database storage
-      String appDataDir = System.getProperty("app.data.dir",
-          Paths.get(System.getProperty("user.dir"), "app_data").toString());
+      String appDir = System.getProperty("user.dir");
+      String appDataDir = System.getProperty("app.data.dir", Paths.get(appDir, "app_data").toString());
       String dataDir = Paths.get(appDataDir, "mongodb_data").toString();
-
-      // Set temp directory for flapdoodle extraction
-      System.setProperty("de.flapdoodle.embed.io.tmpdir", appDataDir);
-
-      System.out.println("Using MongoDB data directory: " + dataDir);
 
       if (!Files.exists(Paths.get(dataDir))) {
         Files.createDirectories(Paths.get(dataDir));
       }
 
-      de.flapdoodle.embed.mongo.distribution.IFeatureAwareVersion mongoVersion = Version.Main.V4_4;
+      // Check for Bundled MongoDB (Offline Support)
       String osName = System.getProperty("os.name");
+      String lowerOs = osName != null ? osName.toLowerCase() : "";
+      String mongoBinName = lowerOs.contains("win") ? "mongod.exe" : "mongod";
+
+      // Look for bundled mongo in ./mongodb/bin/
+      java.io.File bundledMongo = new java.io.File(appDir, "mongodb/bin/" + mongoBinName);
+      if (bundledMongo.exists()) {
+        System.out.println("Found bundled MongoDB: " + bundledMongo.getAbsolutePath());
+        List<String> command = new java.util.ArrayList<>();
+        command.add(bundledMongo.getAbsolutePath());
+        command.add("--dbpath");
+        command.add(dataDir);
+        command.add("--port");
+        command.add(String.valueOf(MONGO_PORT));
+        command.add("--bind_ip");
+        command.add("localhost");
+
+        ProcessBuilder pb = new ProcessBuilder(command);
+        pb.inheritIO(); // Or redirect to logger
+        manualMongoProcess = pb.start();
+        System.out.println("Bundled MongoDB started with PID: " + manualMongoProcess.toString());
+        return;
+      }
+
+      System.out.println("Bundled MongoDB not found. Starting embedded MongoDB via Flapdoodle...");
+
+      // Set temp directory for flapdoodle extraction
+      System.setProperty("de.flapdoodle.embed.io.tmpdir", appDataDir);
+      System.out.println("Using MongoDB data directory: " + dataDir);
+
+      de.flapdoodle.embed.mongo.distribution.IFeatureAwareVersion mongoVersion = Version.Main.V4_4;
       String osArch = System.getProperty("os.arch");
 
       ImmutableMongod mongod = Mongod.instance();
       if (osName != null) {
         System.out.println("Detected OS: " + osName + " (" + osArch + ")");
-        String lowerOs = osName.toLowerCase();
         String lowerArch = (osArch != null) ? osArch.toLowerCase() : "";
 
         boolean isLegacyWindows = lowerOs.contains("windows")
@@ -374,7 +403,7 @@ public class App {
 
       System.out.println("Embedded MongoDB started with storage at " + dataDir);
     } catch (IOException e) {
-      System.err.println("Error starting embedded MongoDB: " + e.getMessage());
+      System.err.println("Error starting MongoDB: " + e.getMessage());
       e.printStackTrace();
       System.exit(1);
     }
