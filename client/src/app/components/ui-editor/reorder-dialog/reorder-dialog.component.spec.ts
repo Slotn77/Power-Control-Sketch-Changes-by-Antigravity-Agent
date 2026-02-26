@@ -5,7 +5,7 @@ import { TranslationService } from '../../../services/translation.service';
 import { ChangeDetectorRef, Pipe, PipeTransform, Component, Input } from '@angular/core';
 import { DragDropModule, CdkDragDrop } from '@angular/cdk/drag-drop';
 import { AnchorPoint } from '../../raceday/column_definition';
-import { ColumnVisibility } from '../../../models/settings';
+import { ColumnVisibility, Settings } from '../../../models/settings';
 import { of } from 'rxjs';
 
 @Pipe({ name: 'translate', standalone: false })
@@ -213,7 +213,8 @@ describe('ReorderDialogComponent', () => {
     // 3. Verify it matches DEFAULT_COLUMNS and Settings defaults
     expect(component.columnSlots.length).toBe(Settings.DEFAULT_COLUMNS.length);
     expect(component.columnSlots[0].key).toBe('driver.nickname');
-    expect(component.columnSlots[1].key).toBe('lapCount');
+    expect(component.columnSlots[1].key).toBe('imageset_fuel-gauge-builtin');
+    expect(component.columnSlots[2].key).toBe('lapCount');
 
     // Verify layout reset (from new Settings())
     expect(component.columnLayouts['driver.nickname']).toEqual({

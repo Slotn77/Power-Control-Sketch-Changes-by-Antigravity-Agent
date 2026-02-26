@@ -88,8 +88,8 @@ test.describe('Reorder Dialog Visuals', () => {
     // Note: UE_BTN_RESET_DEFAULTS translates to "RESET DEFAULTS" in English
     await modal.locator('.btn-reset-defaults').click();
 
-    // 3. Verify it's back to initial count
-    await expect(removeButtons).toHaveCount(initialCount);
+    // 3. Verify it's back to default count (5 columns in Settings.DEFAULT_COLUMNS)
+    await expect(removeButtons).toHaveCount(5);
 
     // 4. Final verification screenshot
     await expect(modal).toHaveScreenshot('reorder-dialog-reset.png', { maxDiffPixelRatio: 0.05 });
