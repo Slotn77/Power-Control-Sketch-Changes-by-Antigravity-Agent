@@ -457,9 +457,9 @@ describe('DefaultRacedayComponent', () => {
       expect(component['columns'].some(c => c.propertyName === 'lapCount')).toBeFalse();
     });
 
-    it('should return empty string for driver.avatarUrl', () => {
+    it('should return correct label key for driver.avatarUrl', () => {
       const result = (component as any).getLabelKeyForColumn('driver.avatarUrl');
-      expect(result).toBe('');
+      expect(result).toBe('RD_COL_AVATAR');
     });
   });
 

@@ -1,6 +1,8 @@
 package com.antigravity.service;
 
 import com.antigravity.proto.AssetMessage;
+import com.antigravity.proto.SaveImageSetEntry;
+import com.google.protobuf.ByteString;
 import com.mongodb.client.FindIterable;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
@@ -139,11 +141,11 @@ public class AssetServiceTest {
 
     List<Document> insertedDocs = captor.getAllValues();
     Document fuelSet = insertedDocs.stream()
-        .filter(d -> "FuelGuage".equals(d.getString("name")))
+        .filter(d -> "Fuel Gauge".equals(d.getString("name")))
         .findFirst()
         .orElse(null);
 
-    assertNotNull("FuelGuage image set should be created", fuelSet);
+    assertNotNull("Fuel Gauge image set should be created", fuelSet);
     assertEquals("image_set", fuelSet.getString("type"));
     List<Document> images = (List<Document>) fuelSet.get("images");
     assertNotNull(images);
@@ -173,6 +175,61 @@ public class AssetServiceTest {
     assertFalse("img1.png should be deleted", new File(assetsDir, "img1.png").exists());
     assertFalse("img2.png should be deleted", new File(assetsDir, "img2.png").exists());
     verify(collection).deleteOne(any(Bson.class));
+  }
+
+  @Test
+  public void testSaveImageSet() throws IOException {
+    String name = "New Image Set";
+
+    // Entry 1: New image data
+    SaveImageSetEntry entry1 = SaveImageSetEntry.newBuilder()
+        .setName("image1.png")
+        .setPercentage(50)
+        .setData(ByteString.copyFrom("fake_image_1".getBytes()))
+        .build();
+
+    // Entry 2: Existing image reference
+    SaveImageSetEntry entry2 = SaveImageSetEntry.newBuilder()
+        .setName("existing.png")
+        .setPercentage(100)
+        .setUrl("/assets/existing_123.png")
+        .build();
+
+    // Create the existing file physically
+    new File(assetsDir, "existing_123.png").createNewFile();
+
+    AssetMessage result = assetService.saveImageSet(null, name, Arrays.asList(entry1, entry2));
+
+    assertNotNull(result);
+    assertEquals(name, result.getName());
+    assertEquals("image_set", result.getType());
+
+    // Verify database interaction
+    ArgumentCaptor<Document> captor = ArgumentCaptor.forClass(Document.class);
+    verify(collection).insertOne(captor.capture());
+    Document doc = captor.getValue();
+
+    assertEquals(name, doc.getString("name"));
+    List<Document> images = (List<Document>) doc.get("images");
+    assertEquals(2, images.size());
+
+    // Check Entry 1 (New) - should have generated a new URL
+    assertTrue(images.get(0).getString("url").startsWith("/assets/"));
+    assertTrue(images.get(0).getString("url").contains("image1.png"));
+
+    // Check Entry 2 (Existing) - should have preserved the URL
+    assertEquals("/assets/existing_123.png", images.get(1).getString("url"));
+
+    // Verify physical file was created for Entry 1
+    File[] files = testDir.listFiles();
+    boolean foundNewFile = false;
+    for (File f : files) {
+      if (f.getName().contains("image1.png")) {
+        foundNewFile = true;
+        break;
+      }
+    }
+    assertTrue("A new physical file should have been created for image1", foundNewFile);
   }
 
   // Helper removed to avoid nested stubbing issues

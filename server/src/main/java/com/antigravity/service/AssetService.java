@@ -2,6 +2,8 @@ package com.antigravity.service;
 
 import com.antigravity.proto.AssetMessage;
 import com.antigravity.proto.ImageSetEntry;
+import com.antigravity.proto.SaveImageSetEntry;
+
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.model.Filters;
@@ -192,6 +194,70 @@ public class AssetService {
     return modifiedCount > 0;
   }
 
+  public AssetMessage saveImageSet(String id, String name, List<SaveImageSetEntry> entries) throws IOException {
+    boolean isNew = (id == null || id.isEmpty());
+    if (isNew) {
+      id = UUID.randomUUID().toString();
+    }
+
+    List<Document> imageDocs = new ArrayList<>();
+    long totalSize = 0;
+
+    for (SaveImageSetEntry entry : entries) {
+      String url = entry.getUrl();
+      String entryName = entry.getName();
+      int percentage = entry.getPercentage();
+      String sizeStr = "";
+
+      if (entry.getData() != null && !entry.getData().isEmpty()) {
+        // New image data uploaded as part of the set
+        String entryId = UUID.randomUUID().toString();
+        String safeName = entryName.replaceAll("[^a-zA-Z0-9.-]", "_");
+        String filename = entryId + "_" + safeName;
+        Path path = Paths.get(assetDir, filename);
+
+        try (FileOutputStream fos = new FileOutputStream(path.toFile())) {
+          fos.write(entry.getData().toByteArray());
+        }
+
+        url = "/assets/" + filename;
+        sizeStr = humanReadableByteCountBin(entry.getData().size());
+        totalSize += entry.getData().size();
+      } else if (url != null && !url.isEmpty()) {
+        // Existing image reference
+        if (url.startsWith("/assets/")) {
+          String filename = url.substring("/assets/".length());
+          File file = new File(assetDir, filename);
+          if (file.exists()) {
+            totalSize += file.length();
+            sizeStr = humanReadableByteCountBin(file.length());
+          }
+        }
+      }
+
+      imageDocs.add(new Document()
+          .append("url", url)
+          .append("percentage", percentage)
+          .append("name", entryName)
+          .append("size", sizeStr));
+    }
+
+    Document doc = new Document("_id", id)
+        .append("name", name)
+        .append("type", "image_set")
+        .append("size", humanReadableByteCountBin(totalSize))
+        .append("url", imageDocs.isEmpty() ? "" : imageDocs.get(0).getString("url"))
+        .append("images", imageDocs);
+
+    if (isNew) {
+      collection.insertOne(doc);
+    } else {
+      collection.replaceOne(Filters.eq("_id", id), doc);
+    }
+
+    return documentToAsset(doc);
+  }
+
   private AssetMessage documentToAsset(Document doc) {
     AssetMessage.Builder builder = AssetMessage.newBuilder()
         .setModel(com.antigravity.proto.Model.newBuilder().setEntityId(doc.getString("_id")).build())
@@ -302,12 +368,12 @@ public class AssetService {
       }
     }
 
-    // Save the FuelGuage image set
+    // Save the Fuel Gauge image set
     if (!fuelImages.isEmpty()) {
       // Images are already in descending order (100 to 0) from
       // DEFAULT_FUEL_IMAGE_ASSETS
 
-      String id = UUID.randomUUID().toString();
+      String id = "fuel-gauge-builtin";
       List<Document> imageDocs = new ArrayList<>();
       for (ImageSetEntry entry : fuelImages) {
         imageDocs.add(new Document()
@@ -318,7 +384,7 @@ public class AssetService {
       }
 
       Document doc = new Document("_id", id)
-          .append("name", "Fuel Guage")
+          .append("name", "Fuel Gauge")
           .append("type", "image_set")
           .append("size", humanReadableByteCountBin(fuelTotalSize))
           .append("url", fuelImages.get(0).getUrl()) // Use 100% (now at index 0) as thumbnail

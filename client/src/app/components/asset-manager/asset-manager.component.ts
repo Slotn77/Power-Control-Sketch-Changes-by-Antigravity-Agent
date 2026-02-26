@@ -36,6 +36,16 @@ export class AssetManagerComponent implements OnInit {
   isLoading: boolean = true;
   isDragOver: boolean = false;
 
+  // Image Set Editor
+  showImageSetEditor: boolean = false;
+  editingAssetId?: string;
+  editingAssetName: string = '';
+  editingAssetEntries: com.antigravity.ISaveImageSetEntry[] = [];
+
+  // Delete Confirmation
+  showDeleteConfirm: boolean = false;
+  assetToDeleteId: string | null = null;
+
   constructor(
     private dataService: DataService,
     private cdr: ChangeDetectorRef,
@@ -187,6 +197,10 @@ export class AssetManagerComponent implements OnInit {
     });
   }
 
+  get allImages(): AssetView[] {
+    return this.assets.filter(a => a.type === 'image');
+  }
+
   get totalSize(): string {
     let totalBytes = 0;
     for (const asset of this.assets) {
@@ -285,6 +299,13 @@ export class AssetManagerComponent implements OnInit {
     return asset.url;
   }
 
+  onAssetDragStart(event: DragEvent, asset: AssetView) {
+    if (asset.type === 'image') {
+      event.dataTransfer?.setData('text/plain', asset.url);
+      // Optional: hide the drag image or customize it
+    }
+  }
+
   private getFullUrl(url: string): string {
     if (url && url.startsWith('/')) {
       return `http://${this.dataService.serverUrl.split('//')[1].split(':')[0]}:${this.dataService.serverUrl.split(':')[2].split('/')[0]}${url}`;
@@ -294,29 +315,24 @@ export class AssetManagerComponent implements OnInit {
 
   onContainerDragOver(event: DragEvent) {
     event.preventDefault();
-    event.stopPropagation();
   }
 
   onContainerDrop(event: DragEvent) {
     event.preventDefault();
-    event.stopPropagation();
   }
 
   onDragOver(event: DragEvent) {
     event.preventDefault();
-    event.stopPropagation();
     this.isDragOver = true;
   }
 
   onDragLeave(event: DragEvent) {
     event.preventDefault();
-    event.stopPropagation();
     this.isDragOver = false;
   }
 
   onDrop(event: DragEvent) {
     event.preventDefault();
-    event.stopPropagation();
     this.isDragOver = false;
 
     const files = event.dataTransfer?.files;
@@ -376,15 +392,28 @@ export class AssetManagerComponent implements OnInit {
   }
 
   onDelete(id: string) {
-    const msg = this.translationService.translate('AM_CONFIRM_DELETE');
-    if (confirm(msg)) {
-      this.dataService.deleteAsset(id).subscribe({
+    this.assetToDeleteId = id;
+    this.showDeleteConfirm = true;
+  }
+
+  onConfirmDelete() {
+    if (this.assetToDeleteId) {
+      this.dataService.deleteAsset(this.assetToDeleteId).subscribe({
         next: () => {
           this.loadAssets();
+          this.onCancelDelete();
         },
-        error: (err) => console.error('Delete failed', err)
+        error: (err) => {
+          console.error('Delete failed', err);
+          this.onCancelDelete();
+        }
       });
     }
+  }
+
+  onCancelDelete() {
+    this.showDeleteConfirm = false;
+    this.assetToDeleteId = null;
   }
 
   startEditing(id: string) {
@@ -414,5 +443,29 @@ export class AssetManagerComponent implements OnInit {
         error: (err) => console.error('Rename failed', err)
       });
     }
+  }
+
+  // Image Set Editor Methods
+  openNewImageSetEditor() {
+    this.editingAssetId = undefined;
+    this.editingAssetName = '';
+    this.editingAssetEntries = [];
+    this.showImageSetEditor = true;
+  }
+
+  openEditImageSetEditor(asset: AssetView) {
+    this.editingAssetId = asset.id;
+    this.editingAssetName = asset.name;
+    this.editingAssetEntries = (asset.images || []).map(img => ({
+      percentage: img.percentage,
+      url: img.url,
+      name: img.name,
+      data: new Uint8Array()
+    }));
+    this.showImageSetEditor = true;
+  }
+
+  onImageSetSaved(asset: com.antigravity.IAssetMessage) {
+    this.loadAssets();
   }
 }

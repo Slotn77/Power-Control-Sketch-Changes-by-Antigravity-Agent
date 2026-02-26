@@ -111,16 +111,33 @@ describe('AssetManagerComponent', () => {
     expect(component.filteredAssets[0].name).toBe('RaceTrack');
   });
 
-  it('should delete an asset', () => {
-    spyOn(window, 'confirm').and.returnValue(true);
-    component.assets = [
-      { id: '1', name: 'ToDelete', type: 'image', size: '100 B', url: '', editMode: false }
-    ];
-
+  it('should open delete confirmation modal', () => {
     component.onDelete('1');
+    expect(component.assetToDeleteId).toBe('1');
+    expect(component.showDeleteConfirm).toBeTrue();
+  });
+
+  it('should delete asset on confirmation', () => {
+    component.assetToDeleteId = '1';
+    component.showDeleteConfirm = true;
+
+    component.onConfirmDelete();
 
     expect(mockDataService.deleteAsset).toHaveBeenCalledWith('1');
     expect(mockDataService.listAssets).toHaveBeenCalled();
+    expect(component.showDeleteConfirm).toBeFalse();
+    expect(component.assetToDeleteId).toBeNull();
+  });
+
+  it('should close modal on cancel', () => {
+    component.assetToDeleteId = '1';
+    component.showDeleteConfirm = true;
+
+    component.onCancelDelete();
+
+    expect(mockDataService.deleteAsset).not.toHaveBeenCalled();
+    expect(component.showDeleteConfirm).toBeFalse();
+    expect(component.assetToDeleteId).toBeNull();
   });
 
   it('should rename an asset', () => {

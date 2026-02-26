@@ -312,6 +312,14 @@ export class DefaultRacedayComponent implements OnInit, OnDestroy {
 
     // Start watchdog
     this.resetWatchdog();
+
+    // Test hooks for screendiff tests
+    (window as any).mockRaceData = (data: com.antigravity.IRaceData) => {
+      if (data.race) {
+        this.processRaceUpdate(data.race);
+        this.cdr.detectChanges();
+      }
+    };
   }
 
   private processRaceUpdate(update: com.antigravity.IRace) {
@@ -1123,7 +1131,8 @@ export class DefaultRacedayComponent implements OnInit, OnDestroy {
       'participant.team.name': 275,
       'participant.fuelLevel': 180,
       'fuelCapacity': 180,
-      'fuelPercentage': 180
+      'fuelPercentage': 180,
+      'imageset': 180
     };
 
     let totalFixedWithoutResizingColumn = 0;
@@ -1173,9 +1182,8 @@ export class DefaultRacedayComponent implements OnInit, OnDestroy {
 
       if (key.startsWith('imageset_')) {
         const assetId = key.replace('imageset_', '');
-        const asset = this.assets.find(a => a.model?.entityId === assetId);
-        const label = asset?.name || 'Unknown';
-        const width = 180; // Default width for image set columns
+        const asset = this.findAssetById(assetId);
+        const label = ''; // Hide label for image set columns on raceday
 
         const renderer = (v: any, hd: DriverHeatData) => {
           return this.getSelectedImageFromSet(asset, hd);
@@ -1231,6 +1239,17 @@ export class DefaultRacedayComponent implements OnInit, OnDestroy {
     return this.getFullUrl(bestMatch.url || '');
   }
 
+  private findAssetById(assetId: string): com.antigravity.IAssetMessage | undefined {
+    let asset = this.assets.find(a => a.model?.entityId === assetId);
+
+    // Robustness: fallback for builtin fuel gauge if ID doesn't match
+    if (!asset && assetId === 'fuel-gauge-builtin') {
+      asset = this.assets.find(a => a.type === 'image_set' && a.name === 'Fuel Gauge');
+    }
+
+    return asset;
+  }
+
   // Format any value based on property name
   formatValue(propertyName: string, value: any, hd: DriverHeatData): string {
     const baseKey = propertyName.split('_')[0];
@@ -1267,7 +1286,7 @@ export class DefaultRacedayComponent implements OnInit, OnDestroy {
       return this.getFullUrl(value);
     } else if (propertyName.startsWith('imageset_')) {
       const assetId = propertyName.replace('imageset_', '');
-      const asset = this.assets.find(a => a.model?.entityId === assetId);
+      const asset = this.findAssetById(assetId);
       return this.getSelectedImageFromSet(asset, hd);
     }
     return value?.toString() ?? '';
@@ -1297,7 +1316,7 @@ export class DefaultRacedayComponent implements OnInit, OnDestroy {
       'participant.fuelLevel': 'RD_COL_FUEL_LEVEL',
       'fuelCapacity': 'RD_COL_FUEL_CAPACITY',
       'fuelPercentage': 'RD_COL_FUEL_PERCENTAGE',
-      'driver.avatarUrl': ''
+      'driver.avatarUrl': 'RD_COL_AVATAR'
     };
     return labels[baseKey] ?? 'UNKNOWN';
   }

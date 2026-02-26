@@ -981,6 +981,230 @@ export namespace com {
             public static getTypeUrl(typeUrlPrefix?: string): string;
         }
 
+        /** Properties of a SaveImageSetRequest. */
+        interface ISaveImageSetRequest {
+
+            /** SaveImageSetRequest id */
+            id?: (string|null);
+
+            /** SaveImageSetRequest name */
+            name?: (string|null);
+
+            /** SaveImageSetRequest entries */
+            entries?: (com.antigravity.ISaveImageSetEntry[]|null);
+        }
+
+        /** Represents a SaveImageSetRequest. */
+        class SaveImageSetRequest implements ISaveImageSetRequest {
+
+            /**
+             * Constructs a new SaveImageSetRequest.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: com.antigravity.ISaveImageSetRequest);
+
+            /** SaveImageSetRequest id. */
+            public id: string;
+
+            /** SaveImageSetRequest name. */
+            public name: string;
+
+            /** SaveImageSetRequest entries. */
+            public entries: com.antigravity.ISaveImageSetEntry[];
+
+            /**
+             * Creates a new SaveImageSetRequest instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns SaveImageSetRequest instance
+             */
+            public static create(properties?: com.antigravity.ISaveImageSetRequest): com.antigravity.SaveImageSetRequest;
+
+            /**
+             * Encodes the specified SaveImageSetRequest message. Does not implicitly {@link com.antigravity.SaveImageSetRequest.verify|verify} messages.
+             * @param message SaveImageSetRequest message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: com.antigravity.ISaveImageSetRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified SaveImageSetRequest message, length delimited. Does not implicitly {@link com.antigravity.SaveImageSetRequest.verify|verify} messages.
+             * @param message SaveImageSetRequest message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: com.antigravity.ISaveImageSetRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a SaveImageSetRequest message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns SaveImageSetRequest
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): com.antigravity.SaveImageSetRequest;
+
+            /**
+             * Decodes a SaveImageSetRequest message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns SaveImageSetRequest
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): com.antigravity.SaveImageSetRequest;
+
+            /**
+             * Verifies a SaveImageSetRequest message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a SaveImageSetRequest message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns SaveImageSetRequest
+             */
+            public static fromObject(object: { [k: string]: any }): com.antigravity.SaveImageSetRequest;
+
+            /**
+             * Creates a plain object from a SaveImageSetRequest message. Also converts values to other types if specified.
+             * @param message SaveImageSetRequest
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: com.antigravity.SaveImageSetRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this SaveImageSetRequest to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for SaveImageSetRequest
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of a SaveImageSetEntry. */
+        interface ISaveImageSetEntry {
+
+            /** SaveImageSetEntry name */
+            name?: (string|null);
+
+            /** SaveImageSetEntry percentage */
+            percentage?: (number|null);
+
+            /** SaveImageSetEntry url */
+            url?: (string|null);
+
+            /** SaveImageSetEntry data */
+            data?: (Uint8Array|null);
+        }
+
+        /** Represents a SaveImageSetEntry. */
+        class SaveImageSetEntry implements ISaveImageSetEntry {
+
+            /**
+             * Constructs a new SaveImageSetEntry.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: com.antigravity.ISaveImageSetEntry);
+
+            /** SaveImageSetEntry name. */
+            public name: string;
+
+            /** SaveImageSetEntry percentage. */
+            public percentage: number;
+
+            /** SaveImageSetEntry url. */
+            public url: string;
+
+            /** SaveImageSetEntry data. */
+            public data: Uint8Array;
+
+            /**
+             * Creates a new SaveImageSetEntry instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns SaveImageSetEntry instance
+             */
+            public static create(properties?: com.antigravity.ISaveImageSetEntry): com.antigravity.SaveImageSetEntry;
+
+            /**
+             * Encodes the specified SaveImageSetEntry message. Does not implicitly {@link com.antigravity.SaveImageSetEntry.verify|verify} messages.
+             * @param message SaveImageSetEntry message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: com.antigravity.ISaveImageSetEntry, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified SaveImageSetEntry message, length delimited. Does not implicitly {@link com.antigravity.SaveImageSetEntry.verify|verify} messages.
+             * @param message SaveImageSetEntry message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: com.antigravity.ISaveImageSetEntry, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a SaveImageSetEntry message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns SaveImageSetEntry
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): com.antigravity.SaveImageSetEntry;
+
+            /**
+             * Decodes a SaveImageSetEntry message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns SaveImageSetEntry
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): com.antigravity.SaveImageSetEntry;
+
+            /**
+             * Verifies a SaveImageSetEntry message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a SaveImageSetEntry message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns SaveImageSetEntry
+             */
+            public static fromObject(object: { [k: string]: any }): com.antigravity.SaveImageSetEntry;
+
+            /**
+             * Creates a plain object from a SaveImageSetEntry message. Also converts values to other types if specified.
+             * @param message SaveImageSetEntry
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: com.antigravity.SaveImageSetEntry, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this SaveImageSetEntry to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for SaveImageSetEntry
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
         /** Properties of an InitializeRaceRequest. */
         interface IInitializeRaceRequest {
 
@@ -4217,6 +4441,115 @@ export namespace com {
 
             /**
              * Gets the default type url for RenameAssetResponse
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of a SaveImageSetResponse. */
+        interface ISaveImageSetResponse {
+
+            /** SaveImageSetResponse success */
+            success?: (boolean|null);
+
+            /** SaveImageSetResponse message */
+            message?: (string|null);
+
+            /** SaveImageSetResponse asset */
+            asset?: (com.antigravity.IAssetMessage|null);
+        }
+
+        /** Represents a SaveImageSetResponse. */
+        class SaveImageSetResponse implements ISaveImageSetResponse {
+
+            /**
+             * Constructs a new SaveImageSetResponse.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: com.antigravity.ISaveImageSetResponse);
+
+            /** SaveImageSetResponse success. */
+            public success: boolean;
+
+            /** SaveImageSetResponse message. */
+            public message: string;
+
+            /** SaveImageSetResponse asset. */
+            public asset?: (com.antigravity.IAssetMessage|null);
+
+            /**
+             * Creates a new SaveImageSetResponse instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns SaveImageSetResponse instance
+             */
+            public static create(properties?: com.antigravity.ISaveImageSetResponse): com.antigravity.SaveImageSetResponse;
+
+            /**
+             * Encodes the specified SaveImageSetResponse message. Does not implicitly {@link com.antigravity.SaveImageSetResponse.verify|verify} messages.
+             * @param message SaveImageSetResponse message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: com.antigravity.ISaveImageSetResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified SaveImageSetResponse message, length delimited. Does not implicitly {@link com.antigravity.SaveImageSetResponse.verify|verify} messages.
+             * @param message SaveImageSetResponse message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: com.antigravity.ISaveImageSetResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a SaveImageSetResponse message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns SaveImageSetResponse
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): com.antigravity.SaveImageSetResponse;
+
+            /**
+             * Decodes a SaveImageSetResponse message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns SaveImageSetResponse
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): com.antigravity.SaveImageSetResponse;
+
+            /**
+             * Verifies a SaveImageSetResponse message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a SaveImageSetResponse message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns SaveImageSetResponse
+             */
+            public static fromObject(object: { [k: string]: any }): com.antigravity.SaveImageSetResponse;
+
+            /**
+             * Creates a plain object from a SaveImageSetResponse message. Also converts values to other types if specified.
+             * @param message SaveImageSetResponse
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: com.antigravity.SaveImageSetResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this SaveImageSetResponse to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for SaveImageSetResponse
              * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
              * @returns The default type url
              */
