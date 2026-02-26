@@ -124,10 +124,36 @@ public class App {
     MongoClientSettings settings = MongoClientSettings.builder()
         .applyConnectionString(new ConnectionString("mongodb://localhost:" + MONGO_PORT))
         .codecRegistry(pojoCodecRegistry)
-        .applyToClusterSettings(b -> b.serverSelectionTimeout(2000, java.util.concurrent.TimeUnit.MILLISECONDS))
+        .applyToClusterSettings(b -> b.serverSelectionTimeout(30000, java.util.concurrent.TimeUnit.MILLISECONDS))
         .build();
 
     mongoClient = MongoClients.create(settings);
+
+    // Wait for MongoDB to be ready
+    boolean mongoReady = false;
+    for (int i = 0; i < 30; i++) {
+      try {
+        mongoClient.listDatabaseNames().first();
+        mongoReady = true;
+        System.out.println("MongoDB is ready.");
+        break;
+      } catch (Exception e) {
+        System.out.println("Waiting for MongoDB... (" + (i + 1) + "/30)");
+        if (manualMongoProcess != null && !manualMongoProcess.isAlive()) {
+          System.err.println("Bundled MongoDB process has stopped unexpectedly!");
+          break;
+        }
+        try {
+          Thread.sleep(1000);
+        } catch (InterruptedException ie) {
+        }
+      }
+    }
+
+    if (!mongoReady) {
+      System.err.println("Fatal: MongoDB failed to start correctly within 30 seconds.");
+      System.exit(1);
+    }
     // Initialize Database
 
     // Migration: Move legacy assets if they exist
@@ -354,9 +380,24 @@ public class App {
         command.add("localhost");
 
         ProcessBuilder pb = new ProcessBuilder(command);
-        pb.inheritIO(); // Or redirect to logger
+        pb.redirectErrorStream(true); // Merge stdout and stderr
         manualMongoProcess = pb.start();
-        System.out.println("Bundled MongoDB started with PID: " + manualMongoProcess.toString());
+
+        // Print output in a separate thread so it doesn't block the server but stays
+        // visible
+        new Thread(() -> {
+          try (java.io.BufferedReader reader = new java.io.BufferedReader(
+              new java.io.InputStreamReader(manualMongoProcess.getInputStream()))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+              System.out.println("[MongoDB] " + line);
+            }
+          } catch (IOException e) {
+            // Ignore
+          }
+        }).start();
+
+        System.out.println("Bundled MongoDB started. Waiting for initialization...");
         return;
       }
 

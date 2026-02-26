@@ -199,5 +199,6 @@ This installer will:
 
 ### System Requirements for Installers
 - **macOS**: 10.15 (Catalina) or newer recommended.
-- **Windows**: Windows XP SP3 or newer. 32-bit and 64-bit supported (requires Java 8 for legacy systems).
+- **Windows**: Windows XP SP3 or newer. 32-bit and 64-bit supported.
+  - **Windows 7/8/XP Note**: Requires the [Microsoft Visual C++ 2013 Redistributable (x86)](https://www.microsoft.com/en-us/download/details.aspx?id=40784) to be installed for MongoDB 3.2 to run.
 - **Linux / Raspberry Pi**: Any modern distribution with Java 8 or newer.
