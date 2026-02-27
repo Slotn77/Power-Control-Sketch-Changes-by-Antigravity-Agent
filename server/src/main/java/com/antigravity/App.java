@@ -112,7 +112,26 @@ public class App {
       if (manualMongoProcess != null) {
         logger.info("Stopping manual MongoDB process...");
         manualMongoProcess.destroy();
-        logger.info("Manual MongoDB process stopped.");
+        try {
+          if (!manualMongoProcess.waitFor(5, java.util.concurrent.TimeUnit.SECONDS)) {
+            logger.warn("MongoDB did not shut down gracefully. Forcing termination...");
+            manualMongoProcess.destroyForcibly();
+          }
+        } catch (InterruptedException e) {
+          manualMongoProcess.destroyForcibly();
+        }
+
+        // Fallback for Windows if process is still alive (often happens on Win7)
+        if (manualMongoProcess.isAlive() && System.getProperty("os.name").toLowerCase().contains("win")) {
+          logger.info("MongoDB still alive on Windows. Using taskkill fallback...");
+          try {
+            // Kill by image name to be sure, targeting the one we started
+            Runtime.getRuntime().exec("taskkill /F /IM mongod.exe /T");
+          } catch (IOException e) {
+            logger.error("Failed to run taskkill: " + e.getMessage());
+          }
+        }
+        logger.info("Manual MongoDB process handling complete.");
       }
       logger.info("Server stopped.");
     }));

@@ -325,12 +325,16 @@ fi
 if command -v iscc &> /dev/null; then
     echo "Creating Windows Installer (.exe) using Inno Setup..."
     iscc installer.iss
+    iscc installer_offline.iss
+    iscc installer_offline_legacy.iss
 elif [[ -f "/c/Program Files (x86)/Inno Setup 6/iscc.exe" ]]; then
     echo "Creating Windows Installer (.exe) using Inno Setup (found in default path)..."
     "/c/Program Files (x86)/Inno Setup 6/iscc.exe" installer.iss
+    "/c/Program Files (x86)/Inno Setup 6/iscc.exe" installer_offline.iss
+    "/c/Program Files (x86)/Inno Setup 6/iscc.exe" installer_offline_legacy.iss
 else
     echo "Warning: Inno Setup (iscc) not found. Skipping .exe installer creation."
-    echo "To build the .exe installer, install Inno Setup and run: iscc installer.iss"
+    echo "To build the .exe installer, install Inno Setup and run: iscc installer.iss, installer_offline.iss, etc."
 fi
 
 echo "Build Complete!"
