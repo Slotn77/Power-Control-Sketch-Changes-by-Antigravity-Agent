@@ -46,7 +46,7 @@ test.describe('UI Editor Visuals', () => {
     await expect(modal.locator('.modal-title')).toContainText('SELECT IMAGE');
 
     // Screenshot the modal overlay
-    const itemSelector = page.locator('app-item-selector .ue-container').last();
+    const itemSelector = page.locator('app-item-selector .modal-content').last();
     await expect(itemSelector).toHaveScreenshot('ui-editor-image-selector-modal.png', { maxDiffPixelRatio: 0.05, threshold: 0.2 });
   });
 
