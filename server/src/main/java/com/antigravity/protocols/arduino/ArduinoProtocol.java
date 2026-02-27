@@ -109,7 +109,7 @@ public class ArduinoProtocol extends DefaultProtocol {
     startStatusScheduler();
 
     if (config.commPort == null || config.commPort.isEmpty()) {
-      logger.info("No COM port specified, status will be DISCONNECTED");
+      logger.info("No COM port specified for ArduinoProtocol on lanes {}, status will be DISCONNECTED", numLanes);
       return true;
     }
 
@@ -142,7 +142,7 @@ public class ArduinoProtocol extends DefaultProtocol {
 
       return true;
     } catch (IOException e) {
-      logger.error("Failed to connect to {}: {}", config.commPort, e.getMessage());
+      logger.error("Failed to connect to {} on {} lanes: {}", config.commPort, numLanes, e.getMessage());
       return true; // Still return true so the status loop can report DISCONNECTED to the client
     }
   }

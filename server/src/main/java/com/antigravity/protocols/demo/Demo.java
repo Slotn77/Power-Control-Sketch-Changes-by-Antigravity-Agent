@@ -86,6 +86,7 @@ public class Demo extends DefaultProtocol {
 
   @Override
   public boolean open() {
+    System.out.println("DEBUG: Opening Demo Protocol for " + getNumLanes() + " lanes");
     startStatusScheduler();
     return true;
   }

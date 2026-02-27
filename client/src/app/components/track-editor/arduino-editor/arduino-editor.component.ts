@@ -100,6 +100,8 @@ export class ArduinoEditorComponent implements OnInit, OnDestroy {
     this.translationService.getCurrentLanguage().subscribe(() => {
       this.updatePinActions();
     });
+
+    this.updateArduinoConfig();
   }
 
   ngOnDestroy() {
@@ -119,7 +121,7 @@ export class ArduinoEditorComponent implements OnInit, OnDestroy {
   updateArduinoConfig() {
     this.configChange.emit();
 
-    if (this.config && this.config.commPort) {
+    if (this.config) {
       this.dataService.initializeInterface(this.config, this.lanes.length).subscribe({
         next: (response) => {
           if (!response.success) {

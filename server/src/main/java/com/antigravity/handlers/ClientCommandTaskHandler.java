@@ -167,7 +167,16 @@ public class ClientCommandTaskHandler {
         databaseContext.getDatabase(), raceModel,
         participants,
         request.getIsDemoMode());
-    ClientSubscriptionManager.getInstance().setRace(race);
+
+    try {
+      ClientSubscriptionManager.getInstance().setRace(race);
+      race.init();
+    } catch (Exception e) {
+      System.err.println("Failed to set or initialize race: " + e.getMessage());
+      race.stop(); // Ensure protocols are closed
+      return TaskResult.error(409, e.getMessage());
+    }
+
     System.out.println("Initialized race: " + race.getRaceModel().getName());
 
     // com.antigravity.models.Track track = race.getTrack();

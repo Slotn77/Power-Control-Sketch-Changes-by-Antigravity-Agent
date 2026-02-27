@@ -602,6 +602,7 @@ export class TestSetupHelper {
           animation: none !important;
           transition-duration: 0s !important;
           animation-duration: 0s !important;
+          scroll-behavior: auto !important;
           caret-color: transparent !important;
         }
       `
