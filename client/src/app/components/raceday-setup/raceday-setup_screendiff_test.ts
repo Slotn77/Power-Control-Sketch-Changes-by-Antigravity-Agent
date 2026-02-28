@@ -21,6 +21,11 @@ test.describe('Splash Screen Visuals', () => {
       racedaySetupWalkthroughSeen: true
     });
 
+    // 5. Hang the connection so the splash screen never disappears
+    await page.route('**/api/drivers', async () => {
+      // Do nothing to simulate a hanging connection
+    });
+
     // Navigate to the app
     await page.goto('/');
 
