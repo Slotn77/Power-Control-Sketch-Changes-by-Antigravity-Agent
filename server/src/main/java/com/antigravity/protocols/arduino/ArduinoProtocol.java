@@ -17,6 +17,8 @@ import com.antigravity.protocols.PartialTime;
 import com.antigravity.protocols.interfaces.SerialConnection;
 import com.antigravity.util.CircularBuffer;
 import java.io.IOException;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -44,6 +46,7 @@ public class ArduinoProtocol extends DefaultProtocol {
   // Lane specific
   private boolean[] laneInPits;
   private long[] lastRefuelTimeMs;
+  private Map<Integer, Integer> lastCallButtonState = new HashMap<>();
 
   // Data sent from PC to Arduino
   private static final byte[] RESET_COMMAND = { 0x52, 0x45, 0x53, 0x45, 0x54, 0x3B };
@@ -92,6 +95,12 @@ public class ArduinoProtocol extends DefaultProtocol {
     }
   }
 
+  private static final DateTimeFormatter LOG_TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm:ss.SSS");
+
+  private String getLogTime() {
+    return LocalTime.now().format(LOG_TIME_FORMATTER);
+  }
+
   protected SerialConnection createSerialConnection() {
     return new SerialConnection();
   }
@@ -105,17 +114,23 @@ public class ArduinoProtocol extends DefaultProtocol {
   }
 
   @Override
-  public boolean open() {
+  public synchronized boolean open() {
+    if (serialConnection.isOpen()) {
+      logger.info("[{}] ArduinoProtocol already open", getLogTime());
+      return true;
+    }
+
     // Moving status scheduler start to after COM port validation
     // startStatusScheduler();
 
     if (config.commPort == null || config.commPort.isEmpty()) {
-      logger.info("No COM port specified for ArduinoProtocol on lanes {}, status will be DISCONNECTED", numLanes);
+      logger.info("[{}] No COM port specified for ArduinoProtocol on lanes {}, status will be DISCONNECTED",
+          getLogTime(), numLanes);
       return true;
     }
 
     try {
-      logger.info("Attempting to connect to {} at {} baud", config.commPort, config.baudRate);
+      logger.info("[{}] Attempting to connect to {} at {} baud", getLogTime(), config.commPort, config.baudRate);
       serialConnection.connect(config.commPort, config.baudRate);
 
       serialConnection.addListener(new com.fazecast.jSerialComm.SerialPortDataListener() {
@@ -131,7 +146,7 @@ public class ArduinoProtocol extends DefaultProtocol {
 
           byte[] data = event.getReceivedData();
           if (data != null && data.length > 0) {
-            logger.info("Received: {}", bytesToHex(data));
+            logger.info("[{}] Received: {}", getLogTime(), bytesToHex(data));
             rxBuffer.write(data);
             processData();
           }
@@ -139,19 +154,20 @@ public class ArduinoProtocol extends DefaultProtocol {
       });
 
       serialConnection.writeData(RESET_COMMAND);
-      logger.info("Connected to {}. Sent RESET command.", config.commPort);
+      logger.info("[{}] Connected to {}. Sent RESET command.", getLogTime(), config.commPort);
       startStatusScheduler();
 
       return true;
     } catch (IOException e) {
-      logger.error("Failed to connect to {} on {} lanes: {}", config.commPort, numLanes, e.getMessage());
-      return true; // Still return true so the status loop can report DISCONNECTED to the client
+      logger.error("[{}] Failed to connect to {} on {} lanes: {}", getLogTime(), config.commPort, numLanes,
+          e.getMessage());
+      return false;
     }
   }
 
   @Override
   public void close() {
-    logger.info("Closing ArduinoProtocol");
+    logger.info("[{}] Closing ArduinoProtocol", getLogTime());
     if (statusFuture != null) {
       statusFuture.cancel(true);
     }
@@ -464,7 +480,7 @@ public class ArduinoProtocol extends DefaultProtocol {
 
     try {
       serialConnection.writeData(message);
-      logger.info("Sent PIN_MODE {}", (isRead ? "READ" : "WRITE"));
+      logger.info("[{}] Sent PIN_MODE {}", getLogTime(), (isRead ? "READ" : "WRITE"));
     } catch (IOException e) {
       logger.error("Failed to send PIN_MODE {}", (isRead ? "READ" : "WRITE"), e);
     }
@@ -483,7 +499,7 @@ public class ArduinoProtocol extends DefaultProtocol {
 
     try {
       serialConnection.writeData(message);
-      logger.info("Sent DEBOUNCE");
+      logger.info("[{}] Sent DEBOUNCE", getLogTime());
     } catch (IOException e) {
       logger.error("Failed to send DEBOUNCE", e);
     }
@@ -492,7 +508,7 @@ public class ArduinoProtocol extends DefaultProtocol {
   private void sendTimeReset() {
     try {
       serialConnection.writeData(TIME_RESET_COMMAND);
-      logger.info("Sent TIME_RESET");
+      logger.info("[{}] Sent TIME_RESET", getLogTime());
     } catch (IOException e) {
       logger.error("Failed to send TIME_RESET", e);
     }
@@ -503,7 +519,7 @@ public class ArduinoProtocol extends DefaultProtocol {
     PinConfig pinConfig = pinLookup.get(key);
 
     if (pinConfig != null) {
-      logger.info("Received Input - Behavior: {}, Lane: {}, Pin: {}, State: {}", pinConfig.behavior,
+      logger.info("[{}] Received Input - Behavior: {}, Lane: {}, Pin: {}, State: {}", getLogTime(), pinConfig.behavior,
           pinConfig.laneIndex, pin, state);
 
       int interfaceId = (isDigital ? PinId.PIN_ID_DIGITAL_BASE_VALUE : PinId.PIN_ID_ANALOG_BASE_VALUE) + pin;
@@ -516,7 +532,7 @@ public class ArduinoProtocol extends DefaultProtocol {
           onSegmentCounter(pinConfig.laneIndex, state, interfaceId);
           break;
         case CALL_BUTTON:
-          onCallButton(pinConfig.laneIndex, state);
+          onCallButton(pinConfig.laneIndex, state, interfaceId);
           break;
         case PIT_IN:
           onPitIn(pinConfig.laneIndex, state);
@@ -528,17 +544,19 @@ public class ArduinoProtocol extends DefaultProtocol {
           // Ignore
           break;
         default:
-          logger.warn("Received Unknown Input - Behavior: {}, Lane: {}, Pin: {}, State: {}", pinConfig.behavior,
+          logger.warn("[{}] Received Unknown Input - Behavior: {}, Lane: {}, Pin: {}, State: {}", getLogTime(),
+              pinConfig.behavior,
               pinConfig.laneIndex, pin, state);
           break;
       }
     } else {
-      logger.info("Received Input - Type: {}, Pin: {}, State: {}", (isDigital ? "Digital" : "Analog"), pin, state);
+      logger.info("[{}] Received Input - Type: {}, Pin: {}, State: {}", getLogTime(),
+          (isDigital ? "Digital" : "Analog"), pin, state);
     }
   }
 
   private void onLapCounter(int laneIndex, int state, int interfaceId) {
-    logger.debug("Received Lap Counter - Lane: {}, State: {}", laneIndex, state);
+    logger.debug("[{}] Received Lap Counter - Lane: {}, State: {}", getLogTime(), laneIndex, state);
 
     if (laneIndex < hwLapTime.length) {
       byte wantState = 1;
@@ -553,7 +571,7 @@ public class ArduinoProtocol extends DefaultProtocol {
         // Subtract the hw debounce time from our time
         time -= (config.debounceUs / (1000.0 * 1000.0));
 
-        logger.info("Handling Lap - Lane: {}, Time: {}", laneIndex, time);
+        logger.info("[{}] Handling Lap - Lane: {}, Time: {}", getLogTime(), laneIndex, time);
         if (listener != null) {
           listener.onLap(laneIndex, time, interfaceId);
 
@@ -575,22 +593,36 @@ public class ArduinoProtocol extends DefaultProtocol {
         }
       }
     } else {
-      logger.warn("Bad lane for lap data: {}", (laneIndex + 1));
+      logger.warn("[{}] Bad lane for lap data: {}", getLogTime(), (laneIndex + 1));
     }
   }
 
   private void onSegmentCounter(int laneIndex, int state, int interfaceId) {
-    logger.info("Received Segment Counter - Lane: {}, State: {}", laneIndex, state);
-    if (listener != null) {
-      listener.onSegment(laneIndex, 0.0, interfaceId);
+    logger.info("[{}] Received Segment Counter - Lane: {}, State: {}", getLogTime(), laneIndex, state);
+
+    int wantState = 1;
+    if (config.globalInvertLanes != 0) {
+      wantState = 0;
+    }
+
+    if (state == wantState) {
+      if (listener != null) {
+        listener.onSegment(laneIndex, 0.0, interfaceId);
+      }
     }
   }
 
-  private void onCallButton(int laneIndex, int state) {
-    logger.info("Received Call Button - Lane: {}, State: {}", laneIndex, state);
-    if (listener != null) {
-      listener.onCallbutton(laneIndex);
+  private void onCallButton(int laneIndex, int state, int interfaceId) {
+    logger.info("[{}] Received Call Button - Lane: {}, State: {}, InterfaceId: {}", getLogTime(), laneIndex, state,
+        interfaceId);
+
+    Integer prevState = lastCallButtonState.get(interfaceId);
+    if (state == 0 && prevState != null && prevState == 1) {
+      if (listener != null) {
+        listener.onCallbutton(laneIndex);
+      }
     }
+    lastCallButtonState.put(interfaceId, state);
   }
 
   private boolean hasPitInConfigured(int laneIndex) {
@@ -643,7 +675,7 @@ public class ArduinoProtocol extends DefaultProtocol {
   private void updatePitState(int laneIndex, boolean inPits) {
     if (laneInPits[laneIndex] != inPits) {
       laneInPits[laneIndex] = inPits;
-      logger.info("Lane {} {} pits", laneIndex, inPits ? "entered" : "exited");
+      logger.info("[{}] Lane {} {} pits", getLogTime(), laneIndex, inPits ? "entered" : "exited");
 
       if (inPits) {
         lastRefuelTimeMs[laneIndex] = now();
