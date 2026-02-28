@@ -106,6 +106,10 @@ export class ArduinoEditorComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.interfaceEventsSubscription?.unsubscribe();
+    this.dataService.closeInterface().subscribe({
+      next: () => console.log('Interface closed successfully'),
+      error: (err) => console.error('Error closing interface', err)
+    });
   }
 
   fetchPorts() {

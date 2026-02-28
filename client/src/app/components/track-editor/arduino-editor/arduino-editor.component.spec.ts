@@ -23,6 +23,9 @@ class MockDataService {
   updateInterfaceConfig(config: any) {
     return of({ success: true });
   }
+  closeInterface() {
+    return of({ success: true });
+  }
 }
 
 describe('ArduinoEditorComponent', () => {

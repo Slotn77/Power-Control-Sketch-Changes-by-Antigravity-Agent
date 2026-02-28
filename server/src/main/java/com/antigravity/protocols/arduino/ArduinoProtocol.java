@@ -106,7 +106,8 @@ public class ArduinoProtocol extends DefaultProtocol {
 
   @Override
   public boolean open() {
-    startStatusScheduler();
+    // Moving status scheduler start to after COM port validation
+    // startStatusScheduler();
 
     if (config.commPort == null || config.commPort.isEmpty()) {
       logger.info("No COM port specified for ArduinoProtocol on lanes {}, status will be DISCONNECTED", numLanes);
@@ -139,6 +140,7 @@ public class ArduinoProtocol extends DefaultProtocol {
 
       serialConnection.writeData(RESET_COMMAND);
       logger.info("Connected to {}. Sent RESET command.", config.commPort);
+      startStatusScheduler();
 
       return true;
     } catch (IOException e) {
