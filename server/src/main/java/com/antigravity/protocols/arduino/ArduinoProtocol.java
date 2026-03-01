@@ -147,7 +147,7 @@ public class ArduinoProtocol extends DefaultProtocol {
 
           byte[] data = event.getReceivedData();
           if (data != null && data.length > 0) {
-            logger.info("[{}] Received: {}", getLogTime(), bytesToHex(data));
+            logger.debug("[{}] Received: {}", getLogTime(), bytesToHex(data));
             rxBuffer.write(data);
             processData();
           }
@@ -266,6 +266,7 @@ public class ArduinoProtocol extends DefaultProtocol {
       if (digitalPinsChanged || analogPinsChanged) {
         sendPinModeRead();
         sendPinModeWrite();
+        sendPinModeAnalogRead();
       }
       if (debounceChanged) {
         sendDebounce();
@@ -475,11 +476,17 @@ public class ArduinoProtocol extends DefaultProtocol {
     }
 
     int totalPins = digitalCount + analogCount;
-    // P + I/O + Count + (Type + Pin) * totalPins + Terminator
-    byte[] message = new byte[3 + (totalPins * 2) + 1];
-
+    byte[] message;
     int idx = 0;
-    message[idx++] = 0x50; // 'P'
+    if (mode == ArduinoConfig.PinMode.READ_ANALOG) {
+      // opcode + Count + (Type + Pin) * totalPins + Terminator
+      message = new byte[2 + (totalPins * 2) + 1];
+    } else {
+      // P + opcode + Count + (Type + Pin) * totalPins + Terminator
+      message = new byte[3 + (totalPins * 2) + 1];
+      message[idx++] = 0x50; // 'P'
+    }
+
     message[idx++] = opcode;
     message[idx++] = (byte) totalPins;
 
