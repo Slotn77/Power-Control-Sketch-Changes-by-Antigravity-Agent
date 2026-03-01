@@ -66,7 +66,8 @@ describe('ArduinoEditorComponent', () => {
       useLapsForPitEnd: 0,
       usePitsAsLaps: 0,
       useLapsForSegments: 0,
-      ledStrings: null, ledLaneColorOverrides: null
+      ledStrings: null, ledLaneColorOverrides: null,
+      voltageConfigs: {}
     };
     component.lanes = [
       new Lane('l1', '#fff', '#000', 10),
@@ -119,5 +120,22 @@ describe('ArduinoEditorComponent', () => {
     expect(voltage0).toBeTruthy();
     expect(voltage1).toBeTruthy();
     expect(voltage2).toBeTruthy();
+  });
+
+  it('should update voltage max value', () => {
+    spyOn(component, 'updateArduinoConfig');
+    component.setVoltageMax(0, '512');
+    expect(component.getVoltageMax(0)).toBe(512);
+    expect(component.updateArduinoConfig).toHaveBeenCalled();
+  });
+
+  it('should find lanes with voltage pins', () => {
+    // BEHAVIOR_VOLTAGE_LEVEL_BASE = 6000
+    component.config!.analogIds[1] = 7000; // Lane 0
+    component.config!.analogIds[2] = 7001; // Lane 1
+    const lanes = component.getVoltageLanes();
+    expect(lanes).toContain(0);
+    expect(lanes).toContain(1);
+    expect(lanes.length).toBe(2);
   });
 });

@@ -256,6 +256,21 @@ export class TrackEditorComponent implements OnInit, OnDestroy {
             return false;
           }
         }
+      } else if (key === 'voltageConfigs') {
+        const vc1 = (v1 || {}) as { [lane: number]: number };
+        const vc2 = (v2 || {}) as { [lane: number]: number };
+        const entries1 = Object.entries(vc1);
+        const entries2 = Object.entries(vc2);
+        if (entries1.length !== entries2.length) {
+          console.log(`Dirty Check Mismatch: Config voltageConfigs length differ`, entries1.length, entries2.length);
+          return false;
+        }
+        for (const [lane, val] of entries1) {
+          if (vc2[lane as any] !== val) {
+            console.log(`Dirty Check Mismatch: Config voltageConfigs lane ${lane} differ`, val, vc2[lane as any]);
+            return false;
+          }
+        }
       } else if (v1 !== v2) {
         console.log(`Dirty Check Mismatch: Config ${key} differ`, v1, v2);
         return false;

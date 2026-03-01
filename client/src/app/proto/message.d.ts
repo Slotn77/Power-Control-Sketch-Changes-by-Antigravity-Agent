@@ -1690,6 +1690,9 @@ export namespace com {
 
             /** ArduinoConfig lapPinPitBehavior */
             lapPinPitBehavior?: (com.antigravity.LapPinPitBehavior|null);
+
+            /** ArduinoConfig voltageConfigs */
+            voltageConfigs?: (com.antigravity.IVoltageConfig[]|null);
         }
 
         /** Represents an ArduinoConfig. */
@@ -1742,6 +1745,9 @@ export namespace com {
 
             /** ArduinoConfig lapPinPitBehavior. */
             public lapPinPitBehavior: com.antigravity.LapPinPitBehavior;
+
+            /** ArduinoConfig voltageConfigs. */
+            public voltageConfigs: com.antigravity.IVoltageConfig[];
 
             /**
              * Creates a new ArduinoConfig instance using the specified properties.
@@ -1815,6 +1821,109 @@ export namespace com {
 
             /**
              * Gets the default type url for ArduinoConfig
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of a VoltageConfig. */
+        interface IVoltageConfig {
+
+            /** VoltageConfig lane */
+            lane?: (number|null);
+
+            /** VoltageConfig maxVoltage */
+            maxVoltage?: (number|null);
+        }
+
+        /** Represents a VoltageConfig. */
+        class VoltageConfig implements IVoltageConfig {
+
+            /**
+             * Constructs a new VoltageConfig.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: com.antigravity.IVoltageConfig);
+
+            /** VoltageConfig lane. */
+            public lane: number;
+
+            /** VoltageConfig maxVoltage. */
+            public maxVoltage: number;
+
+            /**
+             * Creates a new VoltageConfig instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns VoltageConfig instance
+             */
+            public static create(properties?: com.antigravity.IVoltageConfig): com.antigravity.VoltageConfig;
+
+            /**
+             * Encodes the specified VoltageConfig message. Does not implicitly {@link com.antigravity.VoltageConfig.verify|verify} messages.
+             * @param message VoltageConfig message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: com.antigravity.IVoltageConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified VoltageConfig message, length delimited. Does not implicitly {@link com.antigravity.VoltageConfig.verify|verify} messages.
+             * @param message VoltageConfig message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: com.antigravity.IVoltageConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a VoltageConfig message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns VoltageConfig
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): com.antigravity.VoltageConfig;
+
+            /**
+             * Decodes a VoltageConfig message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns VoltageConfig
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): com.antigravity.VoltageConfig;
+
+            /**
+             * Verifies a VoltageConfig message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a VoltageConfig message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns VoltageConfig
+             */
+            public static fromObject(object: { [k: string]: any }): com.antigravity.VoltageConfig;
+
+            /**
+             * Creates a plain object from a VoltageConfig message. Also converts values to other types if specified.
+             * @param message VoltageConfig
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: com.antigravity.VoltageConfig, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this VoltageConfig to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for VoltageConfig
              * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
              * @returns The default type url
              */

@@ -32,7 +32,7 @@ export class ArduinoSummaryComponent {
     return digitalCount + analogCount;
   }
 
-  hasBehavior(behaviorType: 'lap' | 'segment' | 'call' | 'relay'): boolean {
+  hasBehavior(behaviorType: 'lap' | 'segment' | 'call' | 'relay' | 'voltage'): boolean {
     if (!this.track || !this.track.arduino_config) return false;
     const digitalIds = this.track.arduino_config.digitalIds || [];
     const analogIds = this.track.arduino_config.analogIds || [];
@@ -49,6 +49,8 @@ export class ArduinoSummaryComponent {
         return allPins.some(id => id === PB.BEHAVIOR_CALL_BUTTON || (id >= PB.BEHAVIOR_CALL_BUTTON_BASE && id < PB.BEHAVIOR_RELAY_BASE));
       case 'relay':
         return allPins.some(id => id === PB.BEHAVIOR_RELAY || (id >= PB.BEHAVIOR_RELAY_BASE && id < PB.BEHAVIOR_RELAY_BASE + 1000));
+      case 'voltage':
+        return allPins.some(id => id >= PB.BEHAVIOR_VOLTAGE_LEVEL_BASE && id < PB.BEHAVIOR_VOLTAGE_LEVEL_BASE + 1000);
       default:
         return false;
     }

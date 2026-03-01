@@ -3892,6 +3892,7 @@ export const com = $root.com = (() => {
              * @property {Array.<number>|null} [analogIds] ArduinoConfig analogIds
              * @property {Array.<string>|null} [ledLaneColorOverrides] ArduinoConfig ledLaneColorOverrides
              * @property {com.antigravity.LapPinPitBehavior|null} [lapPinPitBehavior] ArduinoConfig lapPinPitBehavior
+             * @property {Array.<com.antigravity.IVoltageConfig>|null} [voltageConfigs] ArduinoConfig voltageConfigs
              */
 
             /**
@@ -3906,6 +3907,7 @@ export const com = $root.com = (() => {
                 this.digitalIds = [];
                 this.analogIds = [];
                 this.ledLaneColorOverrides = [];
+                this.voltageConfigs = [];
                 if (properties)
                     for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                         if (properties[keys[i]] != null)
@@ -4025,6 +4027,14 @@ export const com = $root.com = (() => {
             ArduinoConfig.prototype.lapPinPitBehavior = 0;
 
             /**
+             * ArduinoConfig voltageConfigs.
+             * @member {Array.<com.antigravity.IVoltageConfig>} voltageConfigs
+             * @memberof com.antigravity.ArduinoConfig
+             * @instance
+             */
+            ArduinoConfig.prototype.voltageConfigs = $util.emptyArray;
+
+            /**
              * Creates a new ArduinoConfig instance using the specified properties.
              * @function create
              * @memberof com.antigravity.ArduinoConfig
@@ -4085,6 +4095,9 @@ export const com = $root.com = (() => {
                         writer.uint32(/* id 15, wireType 2 =*/122).string(message.ledLaneColorOverrides[i]);
                 if (message.lapPinPitBehavior != null && Object.hasOwnProperty.call(message, "lapPinPitBehavior"))
                     writer.uint32(/* id 16, wireType 0 =*/128).int32(message.lapPinPitBehavior);
+                if (message.voltageConfigs != null && message.voltageConfigs.length)
+                    for (let i = 0; i < message.voltageConfigs.length; ++i)
+                        $root.com.antigravity.VoltageConfig.encode(message.voltageConfigs[i], writer.uint32(/* id 17, wireType 2 =*/138).fork()).ldelim();
                 return writer;
             };
 
@@ -4193,6 +4206,12 @@ export const com = $root.com = (() => {
                             message.lapPinPitBehavior = reader.int32();
                             break;
                         }
+                    case 17: {
+                            if (!(message.voltageConfigs && message.voltageConfigs.length))
+                                message.voltageConfigs = [];
+                            message.voltageConfigs.push($root.com.antigravity.VoltageConfig.decode(reader, reader.uint32()));
+                            break;
+                        }
                     default:
                         reader.skipType(tag & 7);
                         break;
@@ -4288,6 +4307,15 @@ export const com = $root.com = (() => {
                     case 2:
                         break;
                     }
+                if (message.voltageConfigs != null && message.hasOwnProperty("voltageConfigs")) {
+                    if (!Array.isArray(message.voltageConfigs))
+                        return "voltageConfigs: array expected";
+                    for (let i = 0; i < message.voltageConfigs.length; ++i) {
+                        let error = $root.com.antigravity.VoltageConfig.verify(message.voltageConfigs[i]);
+                        if (error)
+                            return "voltageConfigs." + error;
+                    }
+                }
                 return null;
             };
 
@@ -4364,6 +4392,16 @@ export const com = $root.com = (() => {
                     message.lapPinPitBehavior = 2;
                     break;
                 }
+                if (object.voltageConfigs) {
+                    if (!Array.isArray(object.voltageConfigs))
+                        throw TypeError(".com.antigravity.ArduinoConfig.voltageConfigs: array expected");
+                    message.voltageConfigs = [];
+                    for (let i = 0; i < object.voltageConfigs.length; ++i) {
+                        if (typeof object.voltageConfigs[i] !== "object")
+                            throw TypeError(".com.antigravity.ArduinoConfig.voltageConfigs: object expected");
+                        message.voltageConfigs[i] = $root.com.antigravity.VoltageConfig.fromObject(object.voltageConfigs[i]);
+                    }
+                }
                 return message;
             };
 
@@ -4384,6 +4422,7 @@ export const com = $root.com = (() => {
                     object.digitalIds = [];
                     object.analogIds = [];
                     object.ledLaneColorOverrides = [];
+                    object.voltageConfigs = [];
                 }
                 if (options.defaults) {
                     object.name = "";
@@ -4435,6 +4474,11 @@ export const com = $root.com = (() => {
                 }
                 if (message.lapPinPitBehavior != null && message.hasOwnProperty("lapPinPitBehavior"))
                     object.lapPinPitBehavior = options.enums === String ? $root.com.antigravity.LapPinPitBehavior[message.lapPinPitBehavior] === undefined ? message.lapPinPitBehavior : $root.com.antigravity.LapPinPitBehavior[message.lapPinPitBehavior] : message.lapPinPitBehavior;
+                if (message.voltageConfigs && message.voltageConfigs.length) {
+                    object.voltageConfigs = [];
+                    for (let j = 0; j < message.voltageConfigs.length; ++j)
+                        object.voltageConfigs[j] = $root.com.antigravity.VoltageConfig.toObject(message.voltageConfigs[j], options);
+                }
                 return object;
             };
 
@@ -4465,6 +4509,235 @@ export const com = $root.com = (() => {
             };
 
             return ArduinoConfig;
+        })();
+
+        antigravity.VoltageConfig = (function() {
+
+            /**
+             * Properties of a VoltageConfig.
+             * @memberof com.antigravity
+             * @interface IVoltageConfig
+             * @property {number|null} [lane] VoltageConfig lane
+             * @property {number|null} [maxVoltage] VoltageConfig maxVoltage
+             */
+
+            /**
+             * Constructs a new VoltageConfig.
+             * @memberof com.antigravity
+             * @classdesc Represents a VoltageConfig.
+             * @implements IVoltageConfig
+             * @constructor
+             * @param {com.antigravity.IVoltageConfig=} [properties] Properties to set
+             */
+            function VoltageConfig(properties) {
+                if (properties)
+                    for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null)
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            /**
+             * VoltageConfig lane.
+             * @member {number} lane
+             * @memberof com.antigravity.VoltageConfig
+             * @instance
+             */
+            VoltageConfig.prototype.lane = 0;
+
+            /**
+             * VoltageConfig maxVoltage.
+             * @member {number} maxVoltage
+             * @memberof com.antigravity.VoltageConfig
+             * @instance
+             */
+            VoltageConfig.prototype.maxVoltage = 0;
+
+            /**
+             * Creates a new VoltageConfig instance using the specified properties.
+             * @function create
+             * @memberof com.antigravity.VoltageConfig
+             * @static
+             * @param {com.antigravity.IVoltageConfig=} [properties] Properties to set
+             * @returns {com.antigravity.VoltageConfig} VoltageConfig instance
+             */
+            VoltageConfig.create = function create(properties) {
+                return new VoltageConfig(properties);
+            };
+
+            /**
+             * Encodes the specified VoltageConfig message. Does not implicitly {@link com.antigravity.VoltageConfig.verify|verify} messages.
+             * @function encode
+             * @memberof com.antigravity.VoltageConfig
+             * @static
+             * @param {com.antigravity.IVoltageConfig} message VoltageConfig message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            VoltageConfig.encode = function encode(message, writer) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (message.lane != null && Object.hasOwnProperty.call(message, "lane"))
+                    writer.uint32(/* id 1, wireType 0 =*/8).int32(message.lane);
+                if (message.maxVoltage != null && Object.hasOwnProperty.call(message, "maxVoltage"))
+                    writer.uint32(/* id 2, wireType 0 =*/16).int32(message.maxVoltage);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified VoltageConfig message, length delimited. Does not implicitly {@link com.antigravity.VoltageConfig.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof com.antigravity.VoltageConfig
+             * @static
+             * @param {com.antigravity.IVoltageConfig} message VoltageConfig message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            VoltageConfig.encodeDelimited = function encodeDelimited(message, writer) {
+                return this.encode(message, writer).ldelim();
+            };
+
+            /**
+             * Decodes a VoltageConfig message from the specified reader or buffer.
+             * @function decode
+             * @memberof com.antigravity.VoltageConfig
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {com.antigravity.VoltageConfig} VoltageConfig
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            VoltageConfig.decode = function decode(reader, length, error) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                let end = length === undefined ? reader.len : reader.pos + length, message = new $root.com.antigravity.VoltageConfig();
+                while (reader.pos < end) {
+                    let tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.lane = reader.int32();
+                            break;
+                        }
+                    case 2: {
+                            message.maxVoltage = reader.int32();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7);
+                        break;
+                    }
+                }
+                return message;
+            };
+
+            /**
+             * Decodes a VoltageConfig message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof com.antigravity.VoltageConfig
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {com.antigravity.VoltageConfig} VoltageConfig
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            VoltageConfig.decodeDelimited = function decodeDelimited(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.uint32());
+            };
+
+            /**
+             * Verifies a VoltageConfig message.
+             * @function verify
+             * @memberof com.antigravity.VoltageConfig
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            VoltageConfig.verify = function verify(message) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (message.lane != null && message.hasOwnProperty("lane"))
+                    if (!$util.isInteger(message.lane))
+                        return "lane: integer expected";
+                if (message.maxVoltage != null && message.hasOwnProperty("maxVoltage"))
+                    if (!$util.isInteger(message.maxVoltage))
+                        return "maxVoltage: integer expected";
+                return null;
+            };
+
+            /**
+             * Creates a VoltageConfig message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof com.antigravity.VoltageConfig
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {com.antigravity.VoltageConfig} VoltageConfig
+             */
+            VoltageConfig.fromObject = function fromObject(object) {
+                if (object instanceof $root.com.antigravity.VoltageConfig)
+                    return object;
+                let message = new $root.com.antigravity.VoltageConfig();
+                if (object.lane != null)
+                    message.lane = object.lane | 0;
+                if (object.maxVoltage != null)
+                    message.maxVoltage = object.maxVoltage | 0;
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a VoltageConfig message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof com.antigravity.VoltageConfig
+             * @static
+             * @param {com.antigravity.VoltageConfig} message VoltageConfig
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            VoltageConfig.toObject = function toObject(message, options) {
+                if (!options)
+                    options = {};
+                let object = {};
+                if (options.defaults) {
+                    object.lane = 0;
+                    object.maxVoltage = 0;
+                }
+                if (message.lane != null && message.hasOwnProperty("lane"))
+                    object.lane = message.lane;
+                if (message.maxVoltage != null && message.hasOwnProperty("maxVoltage"))
+                    object.maxVoltage = message.maxVoltage;
+                return object;
+            };
+
+            /**
+             * Converts this VoltageConfig to JSON.
+             * @function toJSON
+             * @memberof com.antigravity.VoltageConfig
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            VoltageConfig.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the default type url for VoltageConfig
+             * @function getTypeUrl
+             * @memberof com.antigravity.VoltageConfig
+             * @static
+             * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns {string} The default type url
+             */
+            VoltageConfig.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/com.antigravity.VoltageConfig";
+            };
+
+            return VoltageConfig;
         })();
 
         antigravity.UpdateInterfaceConfigRequest = (function() {

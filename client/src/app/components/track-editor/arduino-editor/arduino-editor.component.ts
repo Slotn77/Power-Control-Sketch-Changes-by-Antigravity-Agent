@@ -33,6 +33,12 @@ export class ArduinoEditorComponent implements OnInit, OnDestroy {
   availablePorts: string[] = [];
   interfaceStatus: number = 1; // 0=Connected, 1=Disconnected, 2=NoData
   pinActivity: { [key: string]: boolean } = {};
+  sectionsExpanded = {
+    main: true,
+    digital: true,
+    analog: true,
+    voltage: true
+  };
 
   private interfaceEventsSubscription?: Subscription;
   private pinActivityTimers: { [key: string]: any } = {};
@@ -429,5 +435,43 @@ export class ArduinoEditorComponent implements OnInit, OnDestroy {
       if (b.value === '' || b.value === 'reserved') return 1;
       return a.label.localeCompare(b.label);
     });
+  }
+
+  getVoltageLanes(): number[] {
+    if (!this.config) return [];
+    const lanes = new Set<number>();
+
+    // Check analog pins only for voltage level
+    const isMega = this.config.hardwareType === 1;
+    const analogCount = isMega ? 16 : 6;
+    const analogIds = this.config.analogIds || [];
+    for (let i = 0; i < analogCount; i++) {
+      const behavior = analogIds[i];
+      if (behavior !== undefined &&
+        behavior >= com.antigravity.PinBehavior.BEHAVIOR_VOLTAGE_LEVEL_BASE &&
+        behavior < com.antigravity.PinBehavior.BEHAVIOR_VOLTAGE_LEVEL_BASE + 1000) {
+        lanes.add(behavior - com.antigravity.PinBehavior.BEHAVIOR_VOLTAGE_LEVEL_BASE);
+      }
+    }
+    return Array.from(lanes).sort((a, b) => a - b);
+  }
+
+  getVoltageMax(lane: number): number {
+    if (!this.config || !this.config.voltageConfigs) return 1023;
+    const val = this.config.voltageConfigs[lane];
+    return val !== undefined ? val : 1023;
+  }
+
+  setVoltageMax(lane: number, value: string) {
+    if (!this.config) return;
+    if (!this.config.voltageConfigs) this.config.voltageConfigs = {};
+
+    const val = parseInt(value, 10);
+    this.config.voltageConfigs[lane] = val;
+    this.updateArduinoConfig();
+  }
+
+  toggleSection(section: 'main' | 'digital' | 'analog' | 'voltage') {
+    this.sectionsExpanded[section] = !this.sectionsExpanded[section];
   }
 }

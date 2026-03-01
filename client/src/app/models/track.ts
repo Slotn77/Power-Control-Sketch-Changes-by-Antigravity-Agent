@@ -51,4 +51,5 @@ export interface ArduinoConfig {
 
   ledStrings: any[] | null;
   ledLaneColorOverrides: any[] | null;
+  voltageConfigs?: { [lane: number]: number };
 }

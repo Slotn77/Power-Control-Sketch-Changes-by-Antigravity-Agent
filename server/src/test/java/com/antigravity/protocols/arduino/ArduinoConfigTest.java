@@ -47,4 +47,14 @@ public class ArduinoConfigTest {
     assertFalse(ArduinoConfig.isWritePin(PinBehavior.BEHAVIOR_LAP_BASE.getNumber() + 0));
     assertFalse(ArduinoConfig.isWritePin(PinBehavior.BEHAVIOR_VOLTAGE_LEVEL_BASE.getNumber() + 0));
   }
+
+  @Test
+  public void testVoltageConfigs() {
+    ArduinoConfig config = new ArduinoConfig();
+    config.voltageConfigs.put("1", 512);
+    config.voltageConfigs.put("2", 1023);
+
+    assertEquals(Integer.valueOf(512), config.voltageConfigs.get("1"));
+    assertEquals(Integer.valueOf(1023), config.voltageConfigs.get("2"));
+  }
 }

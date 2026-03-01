@@ -77,6 +77,7 @@ public class ArduinoConfig {
   public List<Integer> analogIds;
   public List<LedString> ledStrings;
   public List<String> ledLaneColorOverrides;
+  public Map<String, Integer> voltageConfigs = new HashMap<>();
 
   public static final int MAX_DIGITAL_PINS = 60;
   public static final int MAX_ANALOG_PINS = 16;
@@ -92,6 +93,7 @@ public class ArduinoConfig {
     }
     this.ledStrings = new java.util.ArrayList<>();
     this.ledLaneColorOverrides = new java.util.ArrayList<>();
+    this.voltageConfigs = new HashMap<>();
 
     this.baudRate = 115200;
 
@@ -120,7 +122,8 @@ public class ArduinoConfig {
       List<Integer> digitalIds,
       List<Integer> analogIds,
       List<LedString> ledStrings,
-      List<String> ledLaneColorOverrides) {
+      List<String> ledLaneColorOverrides,
+      Map<String, Integer> voltageConfigs) {
     this.name = name;
     this.commPort = commPort;
     this.baudRate = baudRate;
@@ -136,5 +139,6 @@ public class ArduinoConfig {
     this.analogIds = analogIds;
     this.ledStrings = ledStrings;
     this.ledLaneColorOverrides = ledLaneColorOverrides;
+    this.voltageConfigs = voltageConfigs;
   }
 }

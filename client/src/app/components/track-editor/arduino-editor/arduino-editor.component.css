@@ -145,30 +145,84 @@
 /* Pins Section */
 .pins-section.scrollable {
   flex: 1;
-  overflow-y: auto;
-  padding-right: 15px;
+  padding-right: 5px;
   border-top: 1px solid rgba(148, 163, 184, 0.1);
   padding-top: 20px;
 }
 
-.pins-section.scrollable::-webkit-scrollbar {
+.sections-wrapper {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.sections-wrapper::-webkit-scrollbar {
   width: 6px;
 }
 
-.pins-section.scrollable::-webkit-scrollbar-track {
+.sections-wrapper::-webkit-scrollbar-track {
   background: rgba(15, 23, 42, 0.3);
 }
 
-.pins-section.scrollable::-webkit-scrollbar-thumb {
+.sections-wrapper::-webkit-scrollbar-thumb {
   background: #475569;
   border-radius: 3px;
 }
 
-.pins-config h4 {
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 10px 0;
+  user-select: none;
+  transition: background-color 0.2s;
+  border-radius: 4px;
+}
+
+.section-header:hover {
+  background: rgba(148, 163, 184, 0.05);
+}
+
+.expander-icon {
+  font-size: 0.8rem;
+  color: #38bdf8;
+  transition: transform 0.2s;
+  width: 14px;
+  text-align: center;
+  display: inline-block;
+}
+
+.expander-icon.collapsed {
+  transform: rotate(-90deg);
+}
+
+.config-section {
+  margin-bottom: 10px;
+}
+
+.section-content {
+  padding: 10px 0 10px 0;
+}
+
+.pins-section::-webkit-scrollbar {
+  width: 6px;
+}
+
+.pins-section::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.3);
+}
+
+.pins-section::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 3px;
+}
+
+.pins-config h4,
+.section-header h4 {
   color: #e2e8f0;
   font-size: 1.1rem;
-  margin-top: 0;
-  margin-bottom: 15px;
+  margin: 0;
   border-left: 3px solid #38bdf8;
   padding-left: 10px;
 }

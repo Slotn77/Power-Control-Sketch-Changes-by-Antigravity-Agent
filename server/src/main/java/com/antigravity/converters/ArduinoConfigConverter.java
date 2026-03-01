@@ -2,9 +2,16 @@ package com.antigravity.converters;
 
 import com.antigravity.protocols.arduino.ArduinoConfig;
 import java.util.ArrayList;
+import java.util.Map;
+import java.util.HashMap;
 
 public class ArduinoConfigConverter {
   public static ArduinoConfig fromProto(com.antigravity.proto.ArduinoConfig proto) {
+    Map<String, Integer> voltageConfigs = new HashMap<>();
+    for (com.antigravity.proto.VoltageConfig vc : proto.getVoltageConfigsList()) {
+      voltageConfigs.put(String.valueOf(vc.getLane()), vc.getMaxVoltage());
+    }
+
     return new ArduinoConfig(
         proto.getName(),
         proto.getCommPort(),
@@ -20,6 +27,7 @@ public class ArduinoConfigConverter {
         new ArrayList<>(proto.getDigitalIdsList()),
         new ArrayList<>(proto.getAnalogIdsList()),
         null, // ledStrings - excluded as per request
-        new ArrayList<>(proto.getLedLaneColorOverridesList()));
+        new ArrayList<>(proto.getLedLaneColorOverridesList()),
+        voltageConfigs);
   }
 }
