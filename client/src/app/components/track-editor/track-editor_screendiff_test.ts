@@ -58,10 +58,10 @@ test.describe('Track Editor Visuals', () => {
     // Scroll to Arduino Config if needed, though it's likely visible in 1600x900
     await expect(page.locator('.pin-grid').first()).toBeVisible();
 
-    // Check if pin 2 is assigned to Lap Lane 1
-    // Note: Behavior for Lap Lane 0 is 1000, 1001 is Lap Lane 1
+    // Check if pin 2 is assigned to Lap L1
+    // Note: Behavior for Lap L0 is 1000, 1001 is Lap L1
     // The selector/text depends on how it's rendered in .pin-assignment
-    await expect(page.locator('.pin-grid').first()).toContainText('Lap Lane 1');
+    await expect(page.locator('.pin-grid').first()).toContainText('Lap L1');
 
     await expect(page).toHaveScreenshot('track-editor-pins-grid.png', { maxDiffPixelRatio: 0.05, threshold: 0.2 });
   });

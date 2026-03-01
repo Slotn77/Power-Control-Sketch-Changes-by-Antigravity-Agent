@@ -30,7 +30,7 @@ test.describe('Arduino Editor Component Visuals', () => {
 
   test('should display reserved and unused pins correctly', async ({ page }) => {
     // We override mocks to have a track with specific pin configs if needed, 
-    // but t1 in standard mocks has [1001, 1002, -1, -1] -> [Lap Lane 1, Lap Lane 2, Unused, Unused]
+    // but t1 in standard mocks has [1001, 1002, -1, -1] -> [Lap L1, Lap L2, Unused, Unused]
     // Let's modify it to include Reserved and Call Button to see properly.
 
     await page.route('**/api/tracks', async (route) => {
@@ -107,7 +107,7 @@ test.describe('Arduino Editor Component Visuals', () => {
 // BEHAVIOR_VOLTAGE_LEVEL_BASE = 7000
 const VOLTAGE_BASE = 7000;
 
-test.describe('Arduino Editor Voltage Config Visuals', () => {
+test.describe('Arduino Editor Voltage Divider Config Visuals', () => {
   const voltageTrack = {
     entity_id: 't-voltage',
     name: 'Voltage Track',
@@ -154,7 +154,7 @@ test.describe('Arduino Editor Voltage Config Visuals', () => {
     });
   });
 
-  test('should display voltage level configuration section with lanes independent', async ({ page }) => {
+  test('should display voltage divider configuration section with lanes independent', async ({ page }) => {
     await TestSetupHelper.waitForLocalization(page, 'en', page.goto('/track-editor?id=t-voltage'));
 
     const editor = page.locator('app-arduino-editor');
