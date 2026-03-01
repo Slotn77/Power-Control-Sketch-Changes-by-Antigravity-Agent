@@ -2363,6 +2363,9 @@ export namespace com {
 
             /** InterfaceEvent callbutton */
             callbutton?: (com.antigravity.ICallbuttonEvent|null);
+
+            /** InterfaceEvent analogData */
+            analogData?: (com.antigravity.IInterfaceAnalogDataEvent|null);
         }
 
         /** Represents an InterfaceEvent. */
@@ -2386,8 +2389,11 @@ export namespace com {
             /** InterfaceEvent callbutton. */
             public callbutton?: (com.antigravity.ICallbuttonEvent|null);
 
+            /** InterfaceEvent analogData. */
+            public analogData?: (com.antigravity.IInterfaceAnalogDataEvent|null);
+
             /** InterfaceEvent event. */
-            public event?: ("lap"|"segment"|"status"|"callbutton");
+            public event?: ("lap"|"segment"|"status"|"callbutton"|"analogData");
 
             /**
              * Creates a new InterfaceEvent instance using the specified properties.
@@ -2873,6 +2879,109 @@ export namespace com {
 
             /**
              * Gets the default type url for CallbuttonEvent
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of an InterfaceAnalogDataEvent. */
+        interface IInterfaceAnalogDataEvent {
+
+            /** InterfaceAnalogDataEvent pin */
+            pin?: (number|null);
+
+            /** InterfaceAnalogDataEvent value */
+            value?: (number|null);
+        }
+
+        /** Represents an InterfaceAnalogDataEvent. */
+        class InterfaceAnalogDataEvent implements IInterfaceAnalogDataEvent {
+
+            /**
+             * Constructs a new InterfaceAnalogDataEvent.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: com.antigravity.IInterfaceAnalogDataEvent);
+
+            /** InterfaceAnalogDataEvent pin. */
+            public pin: number;
+
+            /** InterfaceAnalogDataEvent value. */
+            public value: number;
+
+            /**
+             * Creates a new InterfaceAnalogDataEvent instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns InterfaceAnalogDataEvent instance
+             */
+            public static create(properties?: com.antigravity.IInterfaceAnalogDataEvent): com.antigravity.InterfaceAnalogDataEvent;
+
+            /**
+             * Encodes the specified InterfaceAnalogDataEvent message. Does not implicitly {@link com.antigravity.InterfaceAnalogDataEvent.verify|verify} messages.
+             * @param message InterfaceAnalogDataEvent message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: com.antigravity.IInterfaceAnalogDataEvent, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified InterfaceAnalogDataEvent message, length delimited. Does not implicitly {@link com.antigravity.InterfaceAnalogDataEvent.verify|verify} messages.
+             * @param message InterfaceAnalogDataEvent message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: com.antigravity.IInterfaceAnalogDataEvent, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes an InterfaceAnalogDataEvent message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns InterfaceAnalogDataEvent
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): com.antigravity.InterfaceAnalogDataEvent;
+
+            /**
+             * Decodes an InterfaceAnalogDataEvent message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns InterfaceAnalogDataEvent
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): com.antigravity.InterfaceAnalogDataEvent;
+
+            /**
+             * Verifies an InterfaceAnalogDataEvent message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates an InterfaceAnalogDataEvent message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns InterfaceAnalogDataEvent
+             */
+            public static fromObject(object: { [k: string]: any }): com.antigravity.InterfaceAnalogDataEvent;
+
+            /**
+             * Creates a plain object from an InterfaceAnalogDataEvent message. Also converts values to other types if specified.
+             * @param message InterfaceAnalogDataEvent
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: com.antigravity.InterfaceAnalogDataEvent, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this InterfaceAnalogDataEvent to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for InterfaceAnalogDataEvent
              * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
              * @returns The default type url
              */

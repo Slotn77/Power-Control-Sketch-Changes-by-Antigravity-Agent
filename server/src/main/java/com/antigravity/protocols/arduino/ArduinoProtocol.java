@@ -56,6 +56,7 @@ public class ArduinoProtocol extends DefaultProtocol {
   private static final byte OPCODE_HEARTBEAT = 0x54; // 'T'
   private static final byte OPCODE_VERSION = 0x56; // 'V'
   private static final byte OPCODE_INPUT = 0x49; // 'I'
+  private static final byte OPCODE_ANALOG_DATA = 0x41; // 'A'
   private static final byte TERMINATOR = 0x3B; // ';'
   private static final byte DIGITAL = 0x44; // 'D'
   private static final byte ANALOG = 0x41; // 'A'
@@ -311,6 +312,15 @@ public class ArduinoProtocol extends DefaultProtocol {
         case OPCODE_INPUT:
           messageLength = 5;
           break;
+        case OPCODE_ANALOG_DATA:
+          if (rxBuffer.size() >= 2) {
+            int count = rxBuffer.peek(1) & 0xFF;
+            messageLength = 3 + count * 5;
+          } else {
+            // Not enough data to read the count byte yet, break and wait for more
+            return;
+          }
+          break;
         default:
           // Unknown opcode, skip one byte to resync
           logger.warn("Unknown opcode: {}, skipping one byte to resync", String.format("0x%02X", opcode));
@@ -366,6 +376,18 @@ public class ArduinoProtocol extends DefaultProtocol {
         int pin = message[2] & 0xFF;
         int state = message[3] & 0xFF;
         onInput(isDigital, pin, state);
+        break;
+      case OPCODE_ANALOG_DATA:
+        int count = message[1] & 0xFF;
+        int idx = 2;
+        for (int i = 0; i < count; i++) {
+          int aPin = message[idx++] & 0xFF;
+          int val = ((message[idx++] & 0xFF) << 24) |
+              ((message[idx++] & 0xFF) << 16) |
+              ((message[idx++] & 0xFF) << 8) |
+              (message[idx++] & 0xFF);
+          onAnalogData(aPin, val);
+        }
         break;
       default:
         logger.error("Unknown opcode: {}", opcode);
@@ -557,6 +579,19 @@ public class ArduinoProtocol extends DefaultProtocol {
     } else {
       logger.info("[{}] Received Input - Type: {}, Pin: {}, State: {}", getLogTime(),
           (isDigital ? "Digital" : "Analog"), pin, state);
+    }
+  }
+
+  private void onAnalogData(int pin, int value) {
+    logger.debug("[{}] Received Analog Data - Pin: A{}, Value: {}", getLogTime(), pin, value);
+    if (listener != null) {
+      com.antigravity.proto.InterfaceEvent event = com.antigravity.proto.InterfaceEvent.newBuilder()
+          .setAnalogData(com.antigravity.proto.InterfaceAnalogDataEvent.newBuilder()
+              .setPin(pin)
+              .setValue(value)
+              .build())
+          .build();
+      listener.onInterfaceEvent(event);
     }
   }
 

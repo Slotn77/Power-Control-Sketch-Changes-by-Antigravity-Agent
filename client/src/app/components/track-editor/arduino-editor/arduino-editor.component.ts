@@ -39,9 +39,17 @@ export class ArduinoEditorComponent implements OnInit, OnDestroy {
     analog: true,
     voltage: true
   };
+  liveVoltages: { [key: number]: number | undefined } = {};
+  maxVoltagesSeen: { [key: number]: number | undefined } = {};
+  isVoltageLinked: boolean = false;
 
   private interfaceEventsSubscription?: Subscription;
   private pinActivityTimers: { [key: string]: any } = {};
+
+  resetMaxSeenAll() {
+    this.maxVoltagesSeen = {};
+    this.cdr.detectChanges();
+  }
 
   constructor(
     private dataService: DataService,
@@ -93,6 +101,19 @@ export class ArduinoEditorComponent implements OnInit, OnDestroy {
 
         } else if (event.status) {
           this.interfaceStatus = event.status.status as number;
+          this.cdr.detectChanges();
+        } else if (event.analogData) {
+          const pin = event.analogData.pin ?? -1;
+          const value = event.analogData.value ?? 0;
+          this.liveVoltages[pin] = value;
+
+          const lane = this.getLaneForAnalogPin(pin);
+          if (lane !== -1) {
+            const currentMax = this.maxVoltagesSeen[lane] ?? 0;
+            if (value > currentMax) {
+              this.maxVoltagesSeen[lane] = value;
+            }
+          }
           this.cdr.detectChanges();
         }
       }
@@ -456,18 +477,84 @@ export class ArduinoEditorComponent implements OnInit, OnDestroy {
     return Array.from(lanes).sort((a, b) => a - b);
   }
 
+  getLiveVoltageForLane(lane: number): number {
+    if (!this.config) return 0;
+    const isMega = this.config.hardwareType === 1;
+    const analogCount = isMega ? 16 : 6;
+    const analogIds = this.config.analogIds || [];
+
+    const targetBehavior = com.antigravity.PinBehavior.BEHAVIOR_VOLTAGE_LEVEL_BASE + lane;
+    for (let i = 0; i < analogCount; i++) {
+      if (analogIds[i] === targetBehavior) {
+        return this.liveVoltages[i] ?? 0;
+      }
+    }
+    return 0;
+  }
+
   getVoltageMax(lane: number): number {
     if (!this.config || !this.config.voltageConfigs) return 1023;
     const val = this.config.voltageConfigs[lane];
     return val !== undefined ? val : 1023;
   }
 
-  setVoltageMax(lane: number, value: string) {
+  getLaneForAnalogPin(pin: number): number {
+    if (!this.config) return -1;
+    const isMega = this.config.hardwareType === 1;
+    const analogCount = isMega ? 16 : 6;
+    const analogIds = this.config.analogIds || [];
+    if (pin >= 0 && pin < analogCount) {
+      const behavior = analogIds[pin];
+      if (behavior !== undefined &&
+        behavior >= com.antigravity.PinBehavior.BEHAVIOR_VOLTAGE_LEVEL_BASE &&
+        behavior < com.antigravity.PinBehavior.BEHAVIOR_VOLTAGE_LEVEL_BASE + 1000) {
+        return behavior - com.antigravity.PinBehavior.BEHAVIOR_VOLTAGE_LEVEL_BASE;
+      }
+    }
+    return -1;
+  }
+
+  setVoltageMax(lane: number, value: string | number) {
+    if (!this.config) return;
+
+    let val: number;
+    if (typeof value === 'string') {
+      val = parseInt(value, 10);
+    } else {
+      val = value;
+    }
+
+    if (isNaN(val)) return;
+
+    if (this.isVoltageLinked) {
+      for (const l of this.getVoltageLanes()) {
+        this.setVoltageMaxInternal(l, val);
+      }
+    } else {
+      this.setVoltageMaxInternal(lane, val);
+    }
+    this.updateArduinoConfig();
+  }
+
+  private setVoltageMaxInternal(lane: number, value: number) {
     if (!this.config) return;
     if (!this.config.voltageConfigs) this.config.voltageConfigs = {};
+    this.config.voltageConfigs[lane] = value;
+  }
 
-    const val = parseInt(value, 10);
-    this.config.voltageConfigs[lane] = val;
+  setMaxToSeen(lane: number) {
+    if (this.isVoltageLinked) {
+      let globalMax = 0;
+      for (const l of this.getVoltageLanes()) {
+        globalMax = Math.max(globalMax, this.maxVoltagesSeen[l] ?? 0);
+      }
+      for (const l of this.getVoltageLanes()) {
+        this.setVoltageMaxInternal(l, globalMax);
+      }
+    } else {
+      const maxSeen = this.maxVoltagesSeen[lane] ?? 0;
+      this.setVoltageMaxInternal(lane, maxSeen);
+    }
     this.updateArduinoConfig();
   }
 

@@ -12,12 +12,25 @@ GEN_SRC_DIR="$TARGET_BASE/generated-sources/protobuf/java"
 echo "Using PROTO_SRC_DIR: $PROTO_SRC_DIR"
 echo "Using GEN_SRC_DIR: $GEN_SRC_DIR"
 
-# Ensure output directory exists and is clean
-if [ -d "$GEN_SRC_DIR" ]; then
-    echo "Cleaning existing generated sources..."
-    rm -rf "$GEN_SRC_DIR"/*
+# Use a /tmp staging dir to bypass macOS xattr EPERM on subdirectory creation
+TMP_GEN_DIR="/tmp/racecoordinator_proto_gen"
+rm -rf "$TMP_GEN_DIR"
+mkdir -p "$TMP_GEN_DIR"
+
+# Ensure the real output directory exists (best effort)
+mkdir -p "$GEN_SRC_DIR" 2>/dev/null || true
+
+# If the real output dir is NOT writeable, we will generate to /tmp and copy back
+if [ ! -w "$GEN_SRC_DIR" ] && [ ! -d "$GEN_SRC_DIR" ]; then
+    echo "Warning: $GEN_SRC_DIR is not writeable, using /tmp staging"
+    ACTIVE_GEN_DIR="$TMP_GEN_DIR"
 else
-    mkdir -p "$GEN_SRC_DIR"
+    # If directory exists and is writeable, clean it
+    if [ -d "$GEN_SRC_DIR" ]; then
+        echo "Cleaning existing generated sources..."
+        rm -rf "$GEN_SRC_DIR"/*
+    fi
+    ACTIVE_GEN_DIR="$GEN_SRC_DIR"
 fi
 
     # Find protoc (check hardcoded path from maven plugin first)
@@ -49,14 +62,19 @@ if [ -f "$PROTOC_EXE" ]; then
     # Generate each proto file, searching recursively
     find "$PROTO_SRC_DIR" -name "*.proto" | while read proto_file; do
         echo "Processing $proto_file..."
-        "$PROTOC_EXE" --proto_path="$PROTO_SRC_DIR" --java_out="$GEN_SRC_DIR" "$proto_file"
+        "$PROTOC_EXE" --proto_path="$PROTO_SRC_DIR" --java_out="$ACTIVE_GEN_DIR" "$proto_file"
         if [ $? -ne 0 ]; then
             echo "Error generating $proto_file"
             exit 1
         fi
     done
-    # Ensure generated files are readable
-    chmod -R u+rw "$GEN_SRC_DIR"
+    chmod -R u+rw "$ACTIVE_GEN_DIR"
+
+    # If we staged to /tmp, copy results back to the real destination
+    if [ "$ACTIVE_GEN_DIR" != "$GEN_SRC_DIR" ]; then
+        echo "Copying generated files from $ACTIVE_GEN_DIR to $GEN_SRC_DIR..."
+        cp -R "$ACTIVE_GEN_DIR/" "$GEN_SRC_DIR/"
+    fi
 
     echo "Protobuf generation successful."
 else
@@ -65,12 +83,16 @@ else
         echo "Using system protoc..."
         find "$PROTO_SRC_DIR" -name "*.proto" | while read proto_file; do
             echo "Processing $proto_file..."
-            protoc --proto_path="$PROTO_SRC_DIR" --java_out="$GEN_SRC_DIR" "$proto_file"
+            protoc --proto_path="$PROTO_SRC_DIR" --java_out="$ACTIVE_GEN_DIR" "$proto_file"
             if [ $? -ne 0 ]; then
                 echo "Error generating $proto_file"
                 exit 1
             fi
         done
+        if [ "$ACTIVE_GEN_DIR" != "$GEN_SRC_DIR" ]; then
+            echo "Copying generated files from $ACTIVE_GEN_DIR to $GEN_SRC_DIR..."
+            cp -R "$ACTIVE_GEN_DIR/" "$GEN_SRC_DIR/"
+        fi
         echo "Protobuf generation successful (via system protoc)."
     else
         echo "Error: protoc not found. Please ensure it is installed or run mvn protobuf:compile manually."

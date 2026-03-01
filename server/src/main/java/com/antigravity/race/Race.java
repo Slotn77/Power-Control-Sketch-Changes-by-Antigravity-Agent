@@ -324,6 +324,11 @@ public class Race implements ProtocolListener {
     state.onCarData(carData);
   }
 
+  @Override
+  public void onInterfaceEvent(com.antigravity.proto.InterfaceEvent event) {
+    ClientSubscriptionManager.getInstance().broadcastInterfaceEvent(event);
+  }
+
   public boolean isLastHeat() {
     return heats.indexOf(currentHeat) == heats.size() - 1;
   }

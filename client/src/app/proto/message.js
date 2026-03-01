@@ -5686,6 +5686,7 @@ export const com = $root.com = (() => {
              * @property {com.antigravity.ISegmentEvent|null} [segment] InterfaceEvent segment
              * @property {com.antigravity.IInterfaceStatusEvent|null} [status] InterfaceEvent status
              * @property {com.antigravity.ICallbuttonEvent|null} [callbutton] InterfaceEvent callbutton
+             * @property {com.antigravity.IInterfaceAnalogDataEvent|null} [analogData] InterfaceEvent analogData
              */
 
             /**
@@ -5735,17 +5736,25 @@ export const com = $root.com = (() => {
              */
             InterfaceEvent.prototype.callbutton = null;
 
+            /**
+             * InterfaceEvent analogData.
+             * @member {com.antigravity.IInterfaceAnalogDataEvent|null|undefined} analogData
+             * @memberof com.antigravity.InterfaceEvent
+             * @instance
+             */
+            InterfaceEvent.prototype.analogData = null;
+
             // OneOf field names bound to virtual getters and setters
             let $oneOfFields;
 
             /**
              * InterfaceEvent event.
-             * @member {"lap"|"segment"|"status"|"callbutton"|undefined} event
+             * @member {"lap"|"segment"|"status"|"callbutton"|"analogData"|undefined} event
              * @memberof com.antigravity.InterfaceEvent
              * @instance
              */
             Object.defineProperty(InterfaceEvent.prototype, "event", {
-                get: $util.oneOfGetter($oneOfFields = ["lap", "segment", "status", "callbutton"]),
+                get: $util.oneOfGetter($oneOfFields = ["lap", "segment", "status", "callbutton", "analogData"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -5781,6 +5790,8 @@ export const com = $root.com = (() => {
                     $root.com.antigravity.InterfaceStatusEvent.encode(message.status, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
                 if (message.callbutton != null && Object.hasOwnProperty.call(message, "callbutton"))
                     $root.com.antigravity.CallbuttonEvent.encode(message.callbutton, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+                if (message.analogData != null && Object.hasOwnProperty.call(message, "analogData"))
+                    $root.com.antigravity.InterfaceAnalogDataEvent.encode(message.analogData, writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
                 return writer;
             };
 
@@ -5831,6 +5842,10 @@ export const com = $root.com = (() => {
                         }
                     case 4: {
                             message.callbutton = $root.com.antigravity.CallbuttonEvent.decode(reader, reader.uint32());
+                            break;
+                        }
+                    case 5: {
+                            message.analogData = $root.com.antigravity.InterfaceAnalogDataEvent.decode(reader, reader.uint32());
                             break;
                         }
                     default:
@@ -5907,6 +5922,16 @@ export const com = $root.com = (() => {
                             return "callbutton." + error;
                     }
                 }
+                if (message.analogData != null && message.hasOwnProperty("analogData")) {
+                    if (properties.event === 1)
+                        return "event: multiple values";
+                    properties.event = 1;
+                    {
+                        let error = $root.com.antigravity.InterfaceAnalogDataEvent.verify(message.analogData);
+                        if (error)
+                            return "analogData." + error;
+                    }
+                }
                 return null;
             };
 
@@ -5941,6 +5966,11 @@ export const com = $root.com = (() => {
                     if (typeof object.callbutton !== "object")
                         throw TypeError(".com.antigravity.InterfaceEvent.callbutton: object expected");
                     message.callbutton = $root.com.antigravity.CallbuttonEvent.fromObject(object.callbutton);
+                }
+                if (object.analogData != null) {
+                    if (typeof object.analogData !== "object")
+                        throw TypeError(".com.antigravity.InterfaceEvent.analogData: object expected");
+                    message.analogData = $root.com.antigravity.InterfaceAnalogDataEvent.fromObject(object.analogData);
                 }
                 return message;
             };
@@ -5977,6 +6007,11 @@ export const com = $root.com = (() => {
                     object.callbutton = $root.com.antigravity.CallbuttonEvent.toObject(message.callbutton, options);
                     if (options.oneofs)
                         object.event = "callbutton";
+                }
+                if (message.analogData != null && message.hasOwnProperty("analogData")) {
+                    object.analogData = $root.com.antigravity.InterfaceAnalogDataEvent.toObject(message.analogData, options);
+                    if (options.oneofs)
+                        object.event = "analogData";
                 }
                 return object;
             };
@@ -6946,6 +6981,235 @@ export const com = $root.com = (() => {
             };
 
             return CallbuttonEvent;
+        })();
+
+        antigravity.InterfaceAnalogDataEvent = (function() {
+
+            /**
+             * Properties of an InterfaceAnalogDataEvent.
+             * @memberof com.antigravity
+             * @interface IInterfaceAnalogDataEvent
+             * @property {number|null} [pin] InterfaceAnalogDataEvent pin
+             * @property {number|null} [value] InterfaceAnalogDataEvent value
+             */
+
+            /**
+             * Constructs a new InterfaceAnalogDataEvent.
+             * @memberof com.antigravity
+             * @classdesc Represents an InterfaceAnalogDataEvent.
+             * @implements IInterfaceAnalogDataEvent
+             * @constructor
+             * @param {com.antigravity.IInterfaceAnalogDataEvent=} [properties] Properties to set
+             */
+            function InterfaceAnalogDataEvent(properties) {
+                if (properties)
+                    for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null)
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            /**
+             * InterfaceAnalogDataEvent pin.
+             * @member {number} pin
+             * @memberof com.antigravity.InterfaceAnalogDataEvent
+             * @instance
+             */
+            InterfaceAnalogDataEvent.prototype.pin = 0;
+
+            /**
+             * InterfaceAnalogDataEvent value.
+             * @member {number} value
+             * @memberof com.antigravity.InterfaceAnalogDataEvent
+             * @instance
+             */
+            InterfaceAnalogDataEvent.prototype.value = 0;
+
+            /**
+             * Creates a new InterfaceAnalogDataEvent instance using the specified properties.
+             * @function create
+             * @memberof com.antigravity.InterfaceAnalogDataEvent
+             * @static
+             * @param {com.antigravity.IInterfaceAnalogDataEvent=} [properties] Properties to set
+             * @returns {com.antigravity.InterfaceAnalogDataEvent} InterfaceAnalogDataEvent instance
+             */
+            InterfaceAnalogDataEvent.create = function create(properties) {
+                return new InterfaceAnalogDataEvent(properties);
+            };
+
+            /**
+             * Encodes the specified InterfaceAnalogDataEvent message. Does not implicitly {@link com.antigravity.InterfaceAnalogDataEvent.verify|verify} messages.
+             * @function encode
+             * @memberof com.antigravity.InterfaceAnalogDataEvent
+             * @static
+             * @param {com.antigravity.IInterfaceAnalogDataEvent} message InterfaceAnalogDataEvent message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            InterfaceAnalogDataEvent.encode = function encode(message, writer) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (message.pin != null && Object.hasOwnProperty.call(message, "pin"))
+                    writer.uint32(/* id 1, wireType 0 =*/8).int32(message.pin);
+                if (message.value != null && Object.hasOwnProperty.call(message, "value"))
+                    writer.uint32(/* id 2, wireType 0 =*/16).int32(message.value);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified InterfaceAnalogDataEvent message, length delimited. Does not implicitly {@link com.antigravity.InterfaceAnalogDataEvent.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof com.antigravity.InterfaceAnalogDataEvent
+             * @static
+             * @param {com.antigravity.IInterfaceAnalogDataEvent} message InterfaceAnalogDataEvent message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            InterfaceAnalogDataEvent.encodeDelimited = function encodeDelimited(message, writer) {
+                return this.encode(message, writer).ldelim();
+            };
+
+            /**
+             * Decodes an InterfaceAnalogDataEvent message from the specified reader or buffer.
+             * @function decode
+             * @memberof com.antigravity.InterfaceAnalogDataEvent
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {com.antigravity.InterfaceAnalogDataEvent} InterfaceAnalogDataEvent
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            InterfaceAnalogDataEvent.decode = function decode(reader, length, error) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                let end = length === undefined ? reader.len : reader.pos + length, message = new $root.com.antigravity.InterfaceAnalogDataEvent();
+                while (reader.pos < end) {
+                    let tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.pin = reader.int32();
+                            break;
+                        }
+                    case 2: {
+                            message.value = reader.int32();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7);
+                        break;
+                    }
+                }
+                return message;
+            };
+
+            /**
+             * Decodes an InterfaceAnalogDataEvent message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof com.antigravity.InterfaceAnalogDataEvent
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {com.antigravity.InterfaceAnalogDataEvent} InterfaceAnalogDataEvent
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            InterfaceAnalogDataEvent.decodeDelimited = function decodeDelimited(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.uint32());
+            };
+
+            /**
+             * Verifies an InterfaceAnalogDataEvent message.
+             * @function verify
+             * @memberof com.antigravity.InterfaceAnalogDataEvent
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            InterfaceAnalogDataEvent.verify = function verify(message) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (message.pin != null && message.hasOwnProperty("pin"))
+                    if (!$util.isInteger(message.pin))
+                        return "pin: integer expected";
+                if (message.value != null && message.hasOwnProperty("value"))
+                    if (!$util.isInteger(message.value))
+                        return "value: integer expected";
+                return null;
+            };
+
+            /**
+             * Creates an InterfaceAnalogDataEvent message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof com.antigravity.InterfaceAnalogDataEvent
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {com.antigravity.InterfaceAnalogDataEvent} InterfaceAnalogDataEvent
+             */
+            InterfaceAnalogDataEvent.fromObject = function fromObject(object) {
+                if (object instanceof $root.com.antigravity.InterfaceAnalogDataEvent)
+                    return object;
+                let message = new $root.com.antigravity.InterfaceAnalogDataEvent();
+                if (object.pin != null)
+                    message.pin = object.pin | 0;
+                if (object.value != null)
+                    message.value = object.value | 0;
+                return message;
+            };
+
+            /**
+             * Creates a plain object from an InterfaceAnalogDataEvent message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof com.antigravity.InterfaceAnalogDataEvent
+             * @static
+             * @param {com.antigravity.InterfaceAnalogDataEvent} message InterfaceAnalogDataEvent
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            InterfaceAnalogDataEvent.toObject = function toObject(message, options) {
+                if (!options)
+                    options = {};
+                let object = {};
+                if (options.defaults) {
+                    object.pin = 0;
+                    object.value = 0;
+                }
+                if (message.pin != null && message.hasOwnProperty("pin"))
+                    object.pin = message.pin;
+                if (message.value != null && message.hasOwnProperty("value"))
+                    object.value = message.value;
+                return object;
+            };
+
+            /**
+             * Converts this InterfaceAnalogDataEvent to JSON.
+             * @function toJSON
+             * @memberof com.antigravity.InterfaceAnalogDataEvent
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            InterfaceAnalogDataEvent.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the default type url for InterfaceAnalogDataEvent
+             * @function getTypeUrl
+             * @memberof com.antigravity.InterfaceAnalogDataEvent
+             * @static
+             * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns {string} The default type url
+             */
+            InterfaceAnalogDataEvent.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/com.antigravity.InterfaceAnalogDataEvent";
+            };
+
+            return InterfaceAnalogDataEvent;
         })();
 
         antigravity.StartRaceRequest = (function() {
