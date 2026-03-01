@@ -24,6 +24,7 @@
   "AE_PIN_RELAY_LANE": "Relais Baan {{lane}}",
   "AE_PIN_RESERVED": "Gereserveerd",
   "AE_PIN_SEGMENT_LANE": "Segment Baan {{lane}}",
+  "AE_PIN_VOLTAGE_LANE": "Spanningsniveau Baan {{lane}}",
   "AE_PIN_UNUSED": "Ongebruikt",
   "AE_SELECT_PORT": "Selecteer Poort",
   "AM_ASSETS_TOTAL_COUNT": "{{count}} Assets Totaal",

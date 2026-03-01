@@ -22,6 +22,7 @@
     "AE_PIN_MASTER_CALL": "Bouton d'appel",
     "AE_PIN_RELAY": "Relais",
     "AE_PIN_RELAY_LANE": "Voie de relais {{lane}}",
+    "AE_PIN_VOLTAGE_LANE": "Niveau de tension Voie {{lane}}",
     "AE_PIN_RESERVED": "Réservé",
     "AE_PIN_SEGMENT_LANE": "Voie de segments {{lane}}",
     "AE_PIN_UNUSED": "Inutilisé",

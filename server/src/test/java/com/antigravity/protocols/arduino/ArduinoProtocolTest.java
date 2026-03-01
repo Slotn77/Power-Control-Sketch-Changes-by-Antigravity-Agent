@@ -1,6 +1,6 @@
 package com.antigravity.protocols.arduino;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.*;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -49,9 +49,11 @@ public class ArduinoProtocolTest {
     @Override
     public void writeData(byte[] data) throws IOException {
       lastWrittenData = data;
+      allWrittenData.add(data);
     }
 
     public byte[] lastWrittenData;
+    public java.util.List<byte[]> allWrittenData = new java.util.ArrayList<>();
 
     public void injectData(byte[] data) {
       if (listener != null) {
@@ -574,5 +576,39 @@ public class ArduinoProtocolTest {
     // Inverted: Trigger D3 HIGH (state 1) -> Segment should NOT trigger
     serialConnection.injectData(segmentHigh);
     assertEquals(1, listener.segmentCount);
+  }
+
+  @Test
+  public void testSendPinModeAnalogRead() {
+    // Configure A1 as Voltage Level for Lane 0 (Base + 0)
+    config.analogIds = new ArrayList<>(
+        Collections.nCopies(6, com.antigravity.proto.PinBehavior.BEHAVIOR_UNUSED.getNumber()));
+    config.analogIds.set(1, com.antigravity.proto.PinBehavior.BEHAVIOR_VOLTAGE_LEVEL_BASE.getNumber() + 0);
+
+    protocol = new TestableArduinoProtocol(config, 2, scheduler, serialConnection);
+    protocol.setListener(listener);
+    protocol.open();
+
+    // Trigger Version to send pin modes
+    byte[] versionMsg = { 0x56, 1, 0, 0, 0, 0x3B };
+    serialConnection.injectData(versionMsg);
+
+    // After version, sendPinModeAnalogRead should be called
+    // Opcode 0x70
+    // Binary format: P opcode totalPins (Type Pin)* Terminator
+    // totalPins = 1
+    // Type = ANALOG (1)
+    // PinIndex = 1 (A1)
+    // Expected: 0x50 0x70 0x01 0x41 0x01 0x3B
+    byte[] expected = { 0x50, 0x70, 0x01, 0x41, 0x01, 0x3B };
+
+    boolean found = false;
+    for (byte[] data : serialConnection.allWrittenData) {
+      if (java.util.Arrays.equals(expected, data)) {
+        found = true;
+        break;
+      }
+    }
+    assertTrue("Should have sent PIN_MODE READ_ANALOG command", found);
   }
 }

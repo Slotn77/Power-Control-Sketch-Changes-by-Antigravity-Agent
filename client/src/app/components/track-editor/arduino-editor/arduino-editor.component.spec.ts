@@ -95,4 +95,29 @@ describe('ArduinoEditorComponent', () => {
     component.updateArduinoConfig();
     expect(component.configChange.emit).toHaveBeenCalled();
   });
+
+  it('should include Voltage Level Lane 1 only in analog actions', () => {
+    const voltageAction = component.analogPinActions.find(a => a.value === 'voltage_0');
+    expect(voltageAction).toBeTruthy();
+    expect(voltageAction!.label).toBe('AE_PIN_VOLTAGE_LANE');
+
+    const digitalVoltageAction = component.digitalPinActions.find(a => a.value === 'voltage_0');
+    expect(digitalVoltageAction).toBeUndefined();
+  });
+
+  it('should regenerate actions when lanes change', () => {
+    component.lanes = [
+      new Lane('l1', '#fff', '#000', 10),
+      new Lane('l2', '#fff', '#000', 10),
+      new Lane('l3', '#fff', '#000', 10)
+    ];
+
+    const voltage0 = component.analogPinActions.find(a => a.value === 'voltage_0');
+    const voltage1 = component.analogPinActions.find(a => a.value === 'voltage_1');
+    const voltage2 = component.analogPinActions.find(a => a.value === 'voltage_2');
+
+    expect(voltage0).toBeTruthy();
+    expect(voltage1).toBeTruthy();
+    expect(voltage2).toBeTruthy();
+  });
 });

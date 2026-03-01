@@ -20,7 +20,14 @@ interface PinAction {
 })
 export class ArduinoEditorComponent implements OnInit, OnDestroy {
   @Input() config?: ArduinoConfig;
-  @Input() lanes: Lane[] = [];
+  private _lanes: Lane[] = [];
+  @Input() set lanes(value: Lane[]) {
+    this._lanes = value;
+    this.updatePinActions();
+  }
+  get lanes(): Lane[] {
+    return this._lanes;
+  }
   @Output() configChange = new EventEmitter<void>();
 
   availablePorts: string[] = [];
@@ -276,7 +283,8 @@ export class ArduinoEditorComponent implements OnInit, OnDestroy {
   }
 
   // Pin Action Logic
-  pinActions: PinAction[] = [];
+  digitalPinActions: PinAction[] = [];
+  analogPinActions: PinAction[] = [];
 
   getPinAction(isDigital: boolean, pinIndex: number): string {
     const val = this.getPinBehavior(isDigital, pinIndex);
@@ -297,6 +305,9 @@ export class ArduinoEditorComponent implements OnInit, OnDestroy {
       return `relay_${val - com.antigravity.PinBehavior.BEHAVIOR_RELAY_BASE}`;
 
     if (val === com.antigravity.PinBehavior.BEHAVIOR_RESERVED) return 'reserved';
+
+    if (val >= com.antigravity.PinBehavior.BEHAVIOR_VOLTAGE_LEVEL_BASE && val < com.antigravity.PinBehavior.BEHAVIOR_VOLTAGE_LEVEL_BASE + 1000)
+      return `voltage_${val - com.antigravity.PinBehavior.BEHAVIOR_VOLTAGE_LEVEL_BASE}`;
 
     return '';
   }
@@ -321,6 +332,9 @@ export class ArduinoEditorComponent implements OnInit, OnDestroy {
       val = com.antigravity.PinBehavior.BEHAVIOR_RELAY_BASE + laneIndex;
     } else if (action === 'reserved') {
       val = com.antigravity.PinBehavior.BEHAVIOR_RESERVED;
+    } else if (action.startsWith('voltage_')) {
+      const laneIndex = parseInt(action.split('_')[1], 10);
+      val = com.antigravity.PinBehavior.BEHAVIOR_VOLTAGE_LEVEL_BASE + laneIndex;
     }
 
     this.setPinBehavior(isDigital, pinIndex, val.toString());
@@ -367,6 +381,11 @@ export class ArduinoEditorComponent implements OnInit, OnDestroy {
         label: this.translationService.translate('AE_PIN_SEGMENT_LANE', { lane: i + 1 }),
         value: `segment_${i}`
       });
+      // Relay
+      otherActions.push({
+        label: this.translationService.translate('AE_PIN_RELAY_LANE', { lane: i + 1 }),
+        value: `relay_${i}`
+      });
     });
 
     // Sort other actions alphabetically by label
@@ -378,18 +397,37 @@ export class ArduinoEditorComponent implements OnInit, OnDestroy {
       value: 'master_relay'
     });
 
-    // Relay Lane X
-    this.lanes.forEach((_, i) => {
-      otherActions.push({
-        label: this.translationService.translate('AE_PIN_RELAY_LANE', { lane: i + 1 }),
-        value: `relay_${i}`
-      });
-    });
-
     // Re-sort after adding relays
     otherActions.sort((a, b) => a.label.localeCompare(b.label));
 
-    // Combine
-    this.pinActions = [...actions, ...otherActions];
+    // Combine for digital
+    this.digitalPinActions = [...actions, ...otherActions];
+
+    // Add Voltage Level for analog only
+    const analogOnlyActions: PinAction[] = [];
+    this.lanes.forEach((_, i) => {
+      analogOnlyActions.push({
+        label: this.translationService.translate('AE_PIN_VOLTAGE_LANE', { lane: i + 1 }),
+        value: `voltage_${i}`
+      });
+    });
+    analogOnlyActions.sort((a, b) => a.label.localeCompare(b.label));
+
+    // Combine for analog
+    this.analogPinActions = [...actions, ...otherActions, ...analogOnlyActions];
+    // Re-sort analog if needed, but usually we want voltage at the end or intermixed? 
+    // Let's re-sort the whole thing to keep it clean.
+    this.analogPinActions.sort((a, b) => {
+      if (a.value === '' || a.value === 'reserved') return -1;
+      if (b.value === '' || b.value === 'reserved') return 1;
+      return a.label.localeCompare(b.label);
+    });
+
+    // Also re-sort digital for consistency
+    this.digitalPinActions.sort((a, b) => {
+      if (a.value === '' || a.value === 'reserved') return -1;
+      if (b.value === '' || b.value === 'reserved') return 1;
+      return a.label.localeCompare(b.label);
+    });
   }
 }

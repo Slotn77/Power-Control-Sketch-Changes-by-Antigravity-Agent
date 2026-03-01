@@ -1628,7 +1628,8 @@ export namespace com {
             BEHAVIOR_CALL_BUTTON_BASE = 3000,
             BEHAVIOR_RELAY_BASE = 4000,
             BEHAVIOR_PIT_IN_BASE = 5000,
-            BEHAVIOR_PIT_OUT_BASE = 6000
+            BEHAVIOR_PIT_OUT_BASE = 6000,
+            BEHAVIOR_VOLTAGE_LEVEL_BASE = 7000
         }
 
         /** LapPinPitBehavior enum. */

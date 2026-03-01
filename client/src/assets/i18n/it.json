@@ -24,6 +24,7 @@
     "AE_PIN_RELAY_LANE": "Corsia relè {{lane}}",
     "AE_PIN_RESERVED": "Riservato",
     "AE_PIN_SEGMENT_LANE": "Corsia segmenti {{lane}}",
+    "AE_PIN_VOLTAGE_LANE": "Livello di tensione Corsia {{lane}}",
     "AE_PIN_UNUSED": "Inutilizzato",
     "AE_SELECT_PORT": "Seleziona porta",
     "AM_ASSETS_TOTAL_COUNT": "{{count}} Asset Totali",

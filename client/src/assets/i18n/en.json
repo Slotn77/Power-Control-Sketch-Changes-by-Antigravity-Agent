@@ -24,6 +24,7 @@
     "AE_PIN_RELAY_LANE": "Relay Lane {{lane}}",
     "AE_PIN_RESERVED": "Reserved",
     "AE_PIN_SEGMENT_LANE": "Segment Lane {{lane}}",
+    "AE_PIN_VOLTAGE_LANE": "Voltage Level Lane {{lane}}",
     "AE_PIN_UNUSED": "Unused",
     "AE_SELECT_PORT": "Select Port",
     "AM_ASSETS_TOTAL_COUNT": "{{count}} Assets Total",

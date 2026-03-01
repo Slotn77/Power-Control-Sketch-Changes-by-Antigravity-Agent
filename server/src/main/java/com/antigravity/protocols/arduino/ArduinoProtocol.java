@@ -405,6 +405,7 @@ public class ArduinoProtocol extends DefaultProtocol {
         logger.info("Version verified - {}.{}.{}.{}", major, minor, patch, build);
         sendPinModeRead();
         sendPinModeWrite();
+        sendPinModeAnalogRead();
         sendDebounce();
         sendTimeReset();
       } else {
@@ -414,14 +415,18 @@ public class ArduinoProtocol extends DefaultProtocol {
   }
 
   private void sendPinModeRead() {
-    sendPinMode((byte) 0x49, true);
+    sendPinMode((byte) 0x49, ArduinoConfig.PinMode.READ);
   }
 
   private void sendPinModeWrite() {
-    sendPinMode((byte) 0x4F, false);
+    sendPinMode((byte) 0x4F, ArduinoConfig.PinMode.WRITE);
   }
 
-  private void sendPinMode(byte opcode, boolean isRead) {
+  private void sendPinModeAnalogRead() {
+    sendPinMode((byte) 0x70, ArduinoConfig.PinMode.READ_ANALOG);
+  }
+
+  private void sendPinMode(byte opcode, ArduinoConfig.PinMode mode) {
     int digitalCount = 0;
     if (config.digitalIds != null) {
       for (int id : config.digitalIds) {
@@ -429,7 +434,7 @@ public class ArduinoProtocol extends DefaultProtocol {
           throw new IllegalArgumentException("Invalid pin ID: " + id);
         }
 
-        if (isRead ? ArduinoConfig.isReadPin(id) : ArduinoConfig.isWritePin(id)) {
+        if (ArduinoConfig.getPinMode(id) == mode) {
           digitalCount++;
         }
       }
@@ -441,7 +446,7 @@ public class ArduinoProtocol extends DefaultProtocol {
         if (id < 0) {
           throw new IllegalArgumentException("Invalid pin ID: " + id);
         }
-        if (isRead ? ArduinoConfig.isReadPin(id) : ArduinoConfig.isWritePin(id)) {
+        if (ArduinoConfig.getPinMode(id) == mode) {
           analogCount++;
         }
       }
@@ -459,7 +464,7 @@ public class ArduinoProtocol extends DefaultProtocol {
     if (config.digitalIds != null) {
       for (int i = 0; i < config.digitalIds.size(); i++) {
         int id = config.digitalIds.get(i);
-        if (isRead ? ArduinoConfig.isReadPin(id) : ArduinoConfig.isWritePin(id)) {
+        if (ArduinoConfig.getPinMode(id) == mode) {
           message[idx++] = DIGITAL;
           message[idx++] = (byte) i;
         }
@@ -469,7 +474,7 @@ public class ArduinoProtocol extends DefaultProtocol {
     if (config.analogIds != null) {
       for (int i = 0; i < config.analogIds.size(); i++) {
         int id = config.analogIds.get(i);
-        if (isRead ? ArduinoConfig.isReadPin(id) : ArduinoConfig.isWritePin(id)) {
+        if (ArduinoConfig.getPinMode(id) == mode) {
           message[idx++] = ANALOG;
           message[idx++] = (byte) i;
         }
@@ -480,9 +485,9 @@ public class ArduinoProtocol extends DefaultProtocol {
 
     try {
       serialConnection.writeData(message);
-      logger.info("[{}] Sent PIN_MODE {}", getLogTime(), (isRead ? "READ" : "WRITE"));
+      logger.info("[{}] Sent PIN_MODE {} (opcode: 0x{})", getLogTime(), mode, String.format("%02X", opcode));
     } catch (IOException e) {
-      logger.error("Failed to send PIN_MODE {}", (isRead ? "READ" : "WRITE"), e);
+      logger.error("Failed to send PIN_MODE {} (opcode: 0x{})", mode, String.format("%02X", opcode), e);
     }
   }
 
@@ -743,6 +748,10 @@ public class ArduinoProtocol extends DefaultProtocol {
           code < PinBehavior.BEHAVIOR_PIT_OUT_BASE.getNumber() + numLanes) {
         behavior = InputBehavior.PIT_OUT;
         laneIndex = code - PinBehavior.BEHAVIOR_PIT_OUT_BASE.getNumber();
+      } else if (code >= PinBehavior.BEHAVIOR_VOLTAGE_LEVEL_BASE.getNumber() &&
+          code < PinBehavior.BEHAVIOR_VOLTAGE_LEVEL_BASE.getNumber() + numLanes) {
+        behavior = InputBehavior.VOLTAGE_LEVEL;
+        laneIndex = code - PinBehavior.BEHAVIOR_VOLTAGE_LEVEL_BASE.getNumber();
       }
 
       if (behavior != null) {
@@ -759,6 +768,7 @@ public class ArduinoProtocol extends DefaultProtocol {
     LANE_RELAY,
     PIT_IN,
     PIT_OUT,
+    VOLTAGE_LEVEL,
     RESERVED
   }
 

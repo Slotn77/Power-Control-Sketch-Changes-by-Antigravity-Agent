@@ -7,9 +7,10 @@ import java.util.Map;
 import java.util.HashMap;
 
 public class ArduinoConfig {
-  public enum PinDirection {
+  public enum PinMode {
     READ,
-    WRITE
+    WRITE,
+    READ_ANALOG
   }
 
   public enum LapPinPitBehavior {
@@ -28,29 +29,34 @@ public class ArduinoConfig {
     }
   }
 
-  private static final Map<Integer, PinDirection> PIN_BEHAVIOR_MAP = new HashMap<>();
+  private static final Map<Integer, PinMode> PIN_MODE_MAP = new HashMap<>();
   public static final int MAX_LANES = 64;
 
   static {
-    PIN_BEHAVIOR_MAP.put(PinBehavior.BEHAVIOR_CALL_BUTTON.getNumber(), PinDirection.READ);
-    PIN_BEHAVIOR_MAP.put(PinBehavior.BEHAVIOR_RELAY.getNumber(), PinDirection.WRITE);
+    PIN_MODE_MAP.put(PinBehavior.BEHAVIOR_CALL_BUTTON.getNumber(), PinMode.READ);
+    PIN_MODE_MAP.put(PinBehavior.BEHAVIOR_RELAY.getNumber(), PinMode.WRITE);
 
     for (int i = 0; i < MAX_LANES; i++) {
-      PIN_BEHAVIOR_MAP.put(PinBehavior.BEHAVIOR_LAP_BASE.getNumber() + i, PinDirection.READ);
-      PIN_BEHAVIOR_MAP.put(PinBehavior.BEHAVIOR_SEGMENT_BASE.getNumber() + i, PinDirection.READ);
-      PIN_BEHAVIOR_MAP.put(PinBehavior.BEHAVIOR_CALL_BUTTON_BASE.getNumber() + i, PinDirection.READ);
-      PIN_BEHAVIOR_MAP.put(PinBehavior.BEHAVIOR_RELAY_BASE.getNumber() + i, PinDirection.WRITE);
-      PIN_BEHAVIOR_MAP.put(PinBehavior.BEHAVIOR_PIT_IN_BASE.getNumber() + i, PinDirection.READ);
-      PIN_BEHAVIOR_MAP.put(PinBehavior.BEHAVIOR_PIT_OUT_BASE.getNumber() + i, PinDirection.READ);
+      PIN_MODE_MAP.put(PinBehavior.BEHAVIOR_LAP_BASE.getNumber() + i, PinMode.READ);
+      PIN_MODE_MAP.put(PinBehavior.BEHAVIOR_SEGMENT_BASE.getNumber() + i, PinMode.READ);
+      PIN_MODE_MAP.put(PinBehavior.BEHAVIOR_CALL_BUTTON_BASE.getNumber() + i, PinMode.READ);
+      PIN_MODE_MAP.put(PinBehavior.BEHAVIOR_RELAY_BASE.getNumber() + i, PinMode.WRITE);
+      PIN_MODE_MAP.put(PinBehavior.BEHAVIOR_PIT_IN_BASE.getNumber() + i, PinMode.READ);
+      PIN_MODE_MAP.put(PinBehavior.BEHAVIOR_PIT_OUT_BASE.getNumber() + i, PinMode.READ);
+      PIN_MODE_MAP.put(PinBehavior.BEHAVIOR_VOLTAGE_LEVEL_BASE.getNumber() + i, PinMode.READ_ANALOG);
     }
   }
 
+  public static PinMode getPinMode(int id) {
+    return PIN_MODE_MAP.get(id);
+  }
+
   public static boolean isReadPin(int id) {
-    return PIN_BEHAVIOR_MAP.get(id) == PinDirection.READ;
+    return getPinMode(id) == PinMode.READ;
   }
 
   public static boolean isWritePin(int id) {
-    return PIN_BEHAVIOR_MAP.get(id) == PinDirection.WRITE;
+    return getPinMode(id) == PinMode.WRITE;
   }
 
   public String name;

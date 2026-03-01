@@ -24,6 +24,7 @@
     "AE_PIN_RELAY_LANE": "Relais-Spur {{lane}}",
     "AE_PIN_RESERVED": "Reserviert",
     "AE_PIN_SEGMENT_LANE": "Segment-Spur {{lane}}",
+    "AE_PIN_VOLTAGE_LANE": "Spannungspegel Spur {{lane}}",
     "AE_PIN_UNUSED": "Unbenutzt",
     "AE_SELECT_PORT": "Anschluss auswählen",
     "AM_ASSETS_TOTAL_COUNT": "{{count}} Assets Gesamt",

@@ -24,6 +24,7 @@
     "AE_PIN_RELAY_LANE": "Pista de relé {{lane}}",
     "AE_PIN_RESERVED": "Reservado",
     "AE_PIN_SEGMENT_LANE": "Pista de segmentos {{lane}}",
+    "AE_PIN_VOLTAGE_LANE": "Nível de voltagem Faixa {{lane}}",
     "AE_PIN_UNUSED": "Não utilizado",
     "AE_SELECT_PORT": "Selecionar porta",
     "AM_ASSETS_TOTAL_COUNT": "{{count}} Ativos Totais",

@@ -3822,6 +3822,7 @@ export const com = $root.com = (() => {
          * @property {number} BEHAVIOR_RELAY_BASE=4000 BEHAVIOR_RELAY_BASE value
          * @property {number} BEHAVIOR_PIT_IN_BASE=5000 BEHAVIOR_PIT_IN_BASE value
          * @property {number} BEHAVIOR_PIT_OUT_BASE=6000 BEHAVIOR_PIT_OUT_BASE value
+         * @property {number} BEHAVIOR_VOLTAGE_LEVEL_BASE=7000 BEHAVIOR_VOLTAGE_LEVEL_BASE value
          */
         antigravity.PinBehavior = (function() {
             const valuesById = {}, values = Object.create(valuesById);
@@ -3835,6 +3836,7 @@ export const com = $root.com = (() => {
             values[valuesById[4000] = "BEHAVIOR_RELAY_BASE"] = 4000;
             values[valuesById[5000] = "BEHAVIOR_PIT_IN_BASE"] = 5000;
             values[valuesById[6000] = "BEHAVIOR_PIT_OUT_BASE"] = 6000;
+            values[valuesById[7000] = "BEHAVIOR_VOLTAGE_LEVEL_BASE"] = 7000;
             return values;
         })();
 
