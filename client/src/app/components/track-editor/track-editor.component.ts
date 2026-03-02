@@ -374,7 +374,7 @@ export class TrackEditorComponent implements OnInit, OnDestroy {
       name: `Arduino ${this.arduinoConfigs.length + 1}`,
       commPort: '',
       baudRate: 9600,
-      debounceUs: 1000,
+      debounceUs: 200,
       globalInvertLanes: 0,
       normallyClosedRelays: true,
       globalInvertLights: 0,
