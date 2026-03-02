@@ -127,12 +127,17 @@ export class TestSetupHelper {
 
     // Try to locate the assets folder relative to CWD
     console.log('DEBUG: CWD:', process.cwd());
-    const i18nPath = path.resolve(process.cwd(), 'client/src/assets/i18n'); // Adjusted based on common structure
+    const i18nPath = path.resolve(process.cwd(), 'client/src/assets/i18n');
     const altPath = path.resolve(process.cwd(), 'src/assets/i18n');
+    const rootPath = path.resolve(process.cwd(), 'assets/i18n');
 
     let finalPath = i18nPath;
-    if (!fs.existsSync(finalPath) && fs.existsSync(altPath)) {
-      finalPath = altPath;
+    if (!fs.existsSync(finalPath)) {
+      if (fs.existsSync(altPath)) {
+        finalPath = altPath;
+      } else if (fs.existsSync(rootPath)) {
+        finalPath = rootPath;
+      }
     }
     console.log('DEBUG: Using i18nPath:', finalPath);
 
@@ -171,8 +176,20 @@ export class TestSetupHelper {
       if (!match) return route.continue();
 
       const fileName = match[1];
-      const imagesPath = path.resolve(process.cwd(), 'client/src/assets/images');
-      const filePath = path.join(imagesPath, fileName);
+      const imagesPath1 = path.resolve(process.cwd(), 'client/src/assets/images');
+      const imagesPath2 = path.resolve(process.cwd(), 'src/assets/images');
+      const imagesPath3 = path.resolve(process.cwd(), 'assets/images');
+
+      let finalImagesPath = imagesPath1;
+      if (!fs.existsSync(finalImagesPath)) {
+        if (fs.existsSync(imagesPath2)) {
+          finalImagesPath = imagesPath2;
+        } else if (fs.existsSync(imagesPath3)) {
+          finalImagesPath = imagesPath3;
+        }
+      }
+
+      const filePath = path.join(finalImagesPath, fileName);
 
       if (fs.existsSync(filePath)) {
         const content = fs.readFileSync(filePath);

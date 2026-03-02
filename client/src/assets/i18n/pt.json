@@ -18,6 +18,7 @@
   "AE_HEADER": "Configuração do Arduino",
   "AE_LANES_INDEPENDENT": "Pistas independentes",
   "AE_LANES_LINKED": "Pistas vinculadas",
+  "AE_LIVE_VOLTAGE_LABEL": "Ao vivo",
   "AE_MAIN_HEADER": "Configuração principal",
   "AE_NORMALLY_CLOSED_RELAYS": "Relés normalmente fechados",
   "AE_PIN_CALL_BUTTON_LANE": "Chamada P{{lane}}",
