@@ -39,6 +39,20 @@ public class Track extends Model {
     return name;
   }
 
+  @com.fasterxml.jackson.annotation.JsonProperty("has_digital_fuel")
+  public boolean hasDigitalFuel() {
+    if (this.arduinoConfig != null && this.arduinoConfig.analogIds != null) {
+      int base = com.antigravity.proto.PinBehavior.BEHAVIOR_VOLTAGE_LEVEL_BASE.getNumber();
+      int max = base + Math.max(1, this.lanes.size());
+      for (Integer code : this.arduinoConfig.analogIds) {
+        if (code != null && code >= base && code < max) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
   public List<Lane> getLanes() {
     return lanes;
   }

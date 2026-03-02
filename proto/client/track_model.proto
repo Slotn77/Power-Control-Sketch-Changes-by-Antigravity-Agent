@@ -12,4 +12,5 @@ message TrackModel {
   Model model = 1;
   string name = 2;
   repeated LaneModel lanes = 3;
+  bool has_digital_fuel = 4;
 }

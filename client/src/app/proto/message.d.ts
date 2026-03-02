@@ -5582,6 +5582,9 @@ export namespace com {
 
             /** RaceModel fuelOptions */
             fuelOptions?: (com.antigravity.IAnalogFuelOptions|null);
+
+            /** RaceModel digitalFuelOptions */
+            digitalFuelOptions?: (com.antigravity.IDigitalFuelOptions|null);
         }
 
         /** Represents a RaceModel. */
@@ -5613,6 +5616,9 @@ export namespace com {
 
             /** RaceModel fuelOptions. */
             public fuelOptions?: (com.antigravity.IAnalogFuelOptions|null);
+
+            /** RaceModel digitalFuelOptions. */
+            public digitalFuelOptions?: (com.antigravity.IDigitalFuelOptions|null);
 
             /**
              * Creates a new RaceModel instance using the specified properties.
@@ -5850,6 +5856,151 @@ export namespace com {
             public static getTypeUrl(typeUrlPrefix?: string): string;
         }
 
+        /** Properties of a DigitalFuelOptions. */
+        interface IDigitalFuelOptions {
+
+            /** DigitalFuelOptions enabled */
+            enabled?: (boolean|null);
+
+            /** DigitalFuelOptions resetFuelAtHeatStart */
+            resetFuelAtHeatStart?: (boolean|null);
+
+            /** DigitalFuelOptions endHeatOnOutOfFuel */
+            endHeatOnOutOfFuel?: (boolean|null);
+
+            /** DigitalFuelOptions capacity */
+            capacity?: (number|null);
+
+            /** DigitalFuelOptions usageType */
+            usageType?: (com.antigravity.FuelUsageType|null);
+
+            /** DigitalFuelOptions usageRate */
+            usageRate?: (number|null);
+
+            /** DigitalFuelOptions startLevel */
+            startLevel?: (number|null);
+
+            /** DigitalFuelOptions refuelRate */
+            refuelRate?: (number|null);
+
+            /** DigitalFuelOptions pitStopDelay */
+            pitStopDelay?: (number|null);
+        }
+
+        /** Represents a DigitalFuelOptions. */
+        class DigitalFuelOptions implements IDigitalFuelOptions {
+
+            /**
+             * Constructs a new DigitalFuelOptions.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: com.antigravity.IDigitalFuelOptions);
+
+            /** DigitalFuelOptions enabled. */
+            public enabled: boolean;
+
+            /** DigitalFuelOptions resetFuelAtHeatStart. */
+            public resetFuelAtHeatStart: boolean;
+
+            /** DigitalFuelOptions endHeatOnOutOfFuel. */
+            public endHeatOnOutOfFuel: boolean;
+
+            /** DigitalFuelOptions capacity. */
+            public capacity: number;
+
+            /** DigitalFuelOptions usageType. */
+            public usageType: com.antigravity.FuelUsageType;
+
+            /** DigitalFuelOptions usageRate. */
+            public usageRate: number;
+
+            /** DigitalFuelOptions startLevel. */
+            public startLevel: number;
+
+            /** DigitalFuelOptions refuelRate. */
+            public refuelRate: number;
+
+            /** DigitalFuelOptions pitStopDelay. */
+            public pitStopDelay: number;
+
+            /**
+             * Creates a new DigitalFuelOptions instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns DigitalFuelOptions instance
+             */
+            public static create(properties?: com.antigravity.IDigitalFuelOptions): com.antigravity.DigitalFuelOptions;
+
+            /**
+             * Encodes the specified DigitalFuelOptions message. Does not implicitly {@link com.antigravity.DigitalFuelOptions.verify|verify} messages.
+             * @param message DigitalFuelOptions message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: com.antigravity.IDigitalFuelOptions, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified DigitalFuelOptions message, length delimited. Does not implicitly {@link com.antigravity.DigitalFuelOptions.verify|verify} messages.
+             * @param message DigitalFuelOptions message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: com.antigravity.IDigitalFuelOptions, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a DigitalFuelOptions message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns DigitalFuelOptions
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): com.antigravity.DigitalFuelOptions;
+
+            /**
+             * Decodes a DigitalFuelOptions message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns DigitalFuelOptions
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): com.antigravity.DigitalFuelOptions;
+
+            /**
+             * Verifies a DigitalFuelOptions message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a DigitalFuelOptions message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns DigitalFuelOptions
+             */
+            public static fromObject(object: { [k: string]: any }): com.antigravity.DigitalFuelOptions;
+
+            /**
+             * Creates a plain object from a DigitalFuelOptions message. Also converts values to other types if specified.
+             * @param message DigitalFuelOptions
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: com.antigravity.DigitalFuelOptions, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this DigitalFuelOptions to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for DigitalFuelOptions
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
         /** Properties of a TrackModel. */
         interface ITrackModel {
 
@@ -5861,6 +6012,9 @@ export namespace com {
 
             /** TrackModel lanes */
             lanes?: (com.antigravity.ILaneModel[]|null);
+
+            /** TrackModel hasDigitalFuel */
+            hasDigitalFuel?: (boolean|null);
         }
 
         /** Represents a TrackModel. */
@@ -5880,6 +6034,9 @@ export namespace com {
 
             /** TrackModel lanes. */
             public lanes: com.antigravity.ILaneModel[];
+
+            /** TrackModel hasDigitalFuel. */
+            public hasDigitalFuel: boolean;
 
             /**
              * Creates a new TrackModel instance using the specified properties.

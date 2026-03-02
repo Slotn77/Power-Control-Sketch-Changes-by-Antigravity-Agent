@@ -174,7 +174,7 @@
       </div>
 
       <!-- Analog Fuel Section -->
-      <div class="config-section-group fuel-config-section">
+      <div class="config-section-group fuel-config-section" *ngIf="!hasDigitalFuel">
         <h2 class="config-header">{{ 'RE_ANALOG_FUEL_HEADER' | translate }}</h2>
         <div class="config-row fuel-enabled-row">
           <div class="config-section checkbox-section">
@@ -352,6 +352,87 @@
             </div>
           </div>
 
+        </div>
+      </div>
+
+      <!-- Digital Fuel Section -->
+      <div class="config-section-group fuel-config-section" *ngIf="hasDigitalFuel">
+        <h2 class="config-header">{{ 'RE_DIGITAL_FUEL_HEADER' | translate }}</h2>
+        <div class="config-row fuel-enabled-row">
+          <div class="config-section checkbox-section">
+            <label class="checkbox-container">
+              <input type="checkbox" [(ngModel)]="editingRace.digital_fuel_options.enabled"
+                (ngModelChange)="captureState()">
+              <span class="checkmark"></span>
+              <span class="checkbox-label">{{ 'RE_DIGITAL_FUEL_ENABLED' | translate }}</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="fuel-options-grid" [class.options-disabled]="!editingRace.digital_fuel_options.enabled">
+          <div class="config-row">
+            <div class="config-section">
+              <label>{{ 'RE_FUEL_USAGE_TYPE' | translate }}</label>
+              <select [(ngModel)]="editingRace.digital_fuel_options.usage_type" (ngModelChange)="captureState()"
+                [disabled]="!editingRace.digital_fuel_options.enabled">
+                <option value="LINEAR">{{ 'RE_FUEL_USAGE_LINEAR' | translate }}</option>
+                <option value="QUADRATIC">{{ 'RE_FUEL_USAGE_QUADRATIC' | translate }}</option>
+                <option value="CUBIC">{{ 'RE_FUEL_USAGE_CUBIC' | translate }}</option>
+              </select>
+            </div>
+            <div class="config-section">
+              <label>{{ 'RE_FUEL_USAGE_RATE' | translate }}</label>
+              <input type="number" [(ngModel)]="editingRace.digital_fuel_options.usage_rate"
+                (ngModelChange)="captureState()" min="0" step="0.1"
+                [disabled]="!editingRace.digital_fuel_options.enabled">
+            </div>
+          </div>
+
+          <div class="config-row">
+            <div class="config-section">
+              <label>{{ 'RE_FUEL_CAPACITY' | translate }}</label>
+              <input type="number" [(ngModel)]="editingRace.digital_fuel_options.capacity"
+                (ngModelChange)="captureState()" min="0" step="1"
+                [disabled]="!editingRace.digital_fuel_options.enabled">
+            </div>
+            <div class="config-section">
+              <label>{{ 'RE_FUEL_START_LEVEL' | translate }}</label>
+              <input type="number" [(ngModel)]="editingRace.digital_fuel_options.start_level"
+                (ngModelChange)="captureState()" min="0" max="100" step="1"
+                [disabled]="!editingRace.digital_fuel_options.enabled">
+            </div>
+            <div class="config-section">
+              <label>{{ 'RE_FUEL_REFUEL_RATE' | translate }}</label>
+              <input type="number" [(ngModel)]="editingRace.digital_fuel_options.refuel_rate"
+                (ngModelChange)="captureState()" min="0" step="1"
+                [disabled]="!editingRace.digital_fuel_options.enabled">
+            </div>
+            <div class="config-section">
+              <label>{{ 'RE_FUEL_PIT_DELAY' | translate }}</label>
+              <input type="number" [(ngModel)]="editingRace.digital_fuel_options.pit_stop_delay"
+                (ngModelChange)="captureState()" min="0" step="0.1"
+                [disabled]="!editingRace.digital_fuel_options.enabled">
+            </div>
+          </div>
+
+          <div class="config-row">
+            <div class="config-section checkbox-section">
+              <label class="checkbox-container" [class.disabled]="!editingRace.digital_fuel_options.enabled">
+                <input type="checkbox" [(ngModel)]="editingRace.digital_fuel_options.reset_fuel_at_heat_start"
+                  (ngModelChange)="captureState()" [disabled]="!editingRace.digital_fuel_options.enabled">
+                <span class="checkmark"></span>
+                <span class="checkbox-label">{{ 'RE_RESET_FUEL_AT_START' | translate }}</span>
+              </label>
+            </div>
+            <div class="config-section checkbox-section">
+              <label class="checkbox-container" [class.disabled]="!editingRace.digital_fuel_options.enabled">
+                <input type="checkbox" [(ngModel)]="editingRace.digital_fuel_options.end_heat_on_out_of_fuel"
+                  (ngModelChange)="captureState()" [disabled]="!editingRace.digital_fuel_options.enabled">
+                <span class="checkmark"></span>
+                <span class="checkbox-label">{{ 'RE_END_HEAT_ON_OUT_OF_FUEL' | translate }}</span>
+              </label>
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -13378,6 +13378,7 @@ export const com = $root.com = (() => {
              * @property {com.antigravity.IOverallScoring|null} [overallScoring] RaceModel overallScoring
              * @property {number|null} [minLapTime] RaceModel minLapTime
              * @property {com.antigravity.IAnalogFuelOptions|null} [fuelOptions] RaceModel fuelOptions
+             * @property {com.antigravity.IDigitalFuelOptions|null} [digitalFuelOptions] RaceModel digitalFuelOptions
              */
 
             /**
@@ -13452,6 +13453,14 @@ export const com = $root.com = (() => {
             RaceModel.prototype.fuelOptions = null;
 
             /**
+             * RaceModel digitalFuelOptions.
+             * @member {com.antigravity.IDigitalFuelOptions|null|undefined} digitalFuelOptions
+             * @memberof com.antigravity.RaceModel
+             * @instance
+             */
+            RaceModel.prototype.digitalFuelOptions = null;
+
+            /**
              * Creates a new RaceModel instance using the specified properties.
              * @function create
              * @memberof com.antigravity.RaceModel
@@ -13489,6 +13498,8 @@ export const com = $root.com = (() => {
                     writer.uint32(/* id 6, wireType 1 =*/49).double(message.minLapTime);
                 if (message.fuelOptions != null && Object.hasOwnProperty.call(message, "fuelOptions"))
                     $root.com.antigravity.AnalogFuelOptions.encode(message.fuelOptions, writer.uint32(/* id 7, wireType 2 =*/58).fork()).ldelim();
+                if (message.digitalFuelOptions != null && Object.hasOwnProperty.call(message, "digitalFuelOptions"))
+                    $root.com.antigravity.DigitalFuelOptions.encode(message.digitalFuelOptions, writer.uint32(/* id 8, wireType 2 =*/66).fork()).ldelim();
                 return writer;
             };
 
@@ -13551,6 +13562,10 @@ export const com = $root.com = (() => {
                         }
                     case 7: {
                             message.fuelOptions = $root.com.antigravity.AnalogFuelOptions.decode(reader, reader.uint32());
+                            break;
+                        }
+                    case 8: {
+                            message.digitalFuelOptions = $root.com.antigravity.DigitalFuelOptions.decode(reader, reader.uint32());
                             break;
                         }
                     default:
@@ -13619,6 +13634,11 @@ export const com = $root.com = (() => {
                     if (error)
                         return "fuelOptions." + error;
                 }
+                if (message.digitalFuelOptions != null && message.hasOwnProperty("digitalFuelOptions")) {
+                    let error = $root.com.antigravity.DigitalFuelOptions.verify(message.digitalFuelOptions);
+                    if (error)
+                        return "digitalFuelOptions." + error;
+                }
                 return null;
             };
 
@@ -13663,6 +13683,11 @@ export const com = $root.com = (() => {
                         throw TypeError(".com.antigravity.RaceModel.fuelOptions: object expected");
                     message.fuelOptions = $root.com.antigravity.AnalogFuelOptions.fromObject(object.fuelOptions);
                 }
+                if (object.digitalFuelOptions != null) {
+                    if (typeof object.digitalFuelOptions !== "object")
+                        throw TypeError(".com.antigravity.RaceModel.digitalFuelOptions: object expected");
+                    message.digitalFuelOptions = $root.com.antigravity.DigitalFuelOptions.fromObject(object.digitalFuelOptions);
+                }
                 return message;
             };
 
@@ -13687,6 +13712,7 @@ export const com = $root.com = (() => {
                     object.overallScoring = null;
                     object.minLapTime = 0;
                     object.fuelOptions = null;
+                    object.digitalFuelOptions = null;
                 }
                 if (message.model != null && message.hasOwnProperty("model"))
                     object.model = $root.com.antigravity.Model.toObject(message.model, options);
@@ -13702,6 +13728,8 @@ export const com = $root.com = (() => {
                     object.minLapTime = options.json && !isFinite(message.minLapTime) ? String(message.minLapTime) : message.minLapTime;
                 if (message.fuelOptions != null && message.hasOwnProperty("fuelOptions"))
                     object.fuelOptions = $root.com.antigravity.AnalogFuelOptions.toObject(message.fuelOptions, options);
+                if (message.digitalFuelOptions != null && message.hasOwnProperty("digitalFuelOptions"))
+                    object.digitalFuelOptions = $root.com.antigravity.DigitalFuelOptions.toObject(message.digitalFuelOptions, options);
                 return object;
             };
 
@@ -14187,6 +14215,420 @@ export const com = $root.com = (() => {
             return AnalogFuelOptions;
         })();
 
+        antigravity.DigitalFuelOptions = (function() {
+
+            /**
+             * Properties of a DigitalFuelOptions.
+             * @memberof com.antigravity
+             * @interface IDigitalFuelOptions
+             * @property {boolean|null} [enabled] DigitalFuelOptions enabled
+             * @property {boolean|null} [resetFuelAtHeatStart] DigitalFuelOptions resetFuelAtHeatStart
+             * @property {boolean|null} [endHeatOnOutOfFuel] DigitalFuelOptions endHeatOnOutOfFuel
+             * @property {number|null} [capacity] DigitalFuelOptions capacity
+             * @property {com.antigravity.FuelUsageType|null} [usageType] DigitalFuelOptions usageType
+             * @property {number|null} [usageRate] DigitalFuelOptions usageRate
+             * @property {number|null} [startLevel] DigitalFuelOptions startLevel
+             * @property {number|null} [refuelRate] DigitalFuelOptions refuelRate
+             * @property {number|null} [pitStopDelay] DigitalFuelOptions pitStopDelay
+             */
+
+            /**
+             * Constructs a new DigitalFuelOptions.
+             * @memberof com.antigravity
+             * @classdesc Represents a DigitalFuelOptions.
+             * @implements IDigitalFuelOptions
+             * @constructor
+             * @param {com.antigravity.IDigitalFuelOptions=} [properties] Properties to set
+             */
+            function DigitalFuelOptions(properties) {
+                if (properties)
+                    for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null)
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            /**
+             * DigitalFuelOptions enabled.
+             * @member {boolean} enabled
+             * @memberof com.antigravity.DigitalFuelOptions
+             * @instance
+             */
+            DigitalFuelOptions.prototype.enabled = false;
+
+            /**
+             * DigitalFuelOptions resetFuelAtHeatStart.
+             * @member {boolean} resetFuelAtHeatStart
+             * @memberof com.antigravity.DigitalFuelOptions
+             * @instance
+             */
+            DigitalFuelOptions.prototype.resetFuelAtHeatStart = false;
+
+            /**
+             * DigitalFuelOptions endHeatOnOutOfFuel.
+             * @member {boolean} endHeatOnOutOfFuel
+             * @memberof com.antigravity.DigitalFuelOptions
+             * @instance
+             */
+            DigitalFuelOptions.prototype.endHeatOnOutOfFuel = false;
+
+            /**
+             * DigitalFuelOptions capacity.
+             * @member {number} capacity
+             * @memberof com.antigravity.DigitalFuelOptions
+             * @instance
+             */
+            DigitalFuelOptions.prototype.capacity = 0;
+
+            /**
+             * DigitalFuelOptions usageType.
+             * @member {com.antigravity.FuelUsageType} usageType
+             * @memberof com.antigravity.DigitalFuelOptions
+             * @instance
+             */
+            DigitalFuelOptions.prototype.usageType = 0;
+
+            /**
+             * DigitalFuelOptions usageRate.
+             * @member {number} usageRate
+             * @memberof com.antigravity.DigitalFuelOptions
+             * @instance
+             */
+            DigitalFuelOptions.prototype.usageRate = 0;
+
+            /**
+             * DigitalFuelOptions startLevel.
+             * @member {number} startLevel
+             * @memberof com.antigravity.DigitalFuelOptions
+             * @instance
+             */
+            DigitalFuelOptions.prototype.startLevel = 0;
+
+            /**
+             * DigitalFuelOptions refuelRate.
+             * @member {number} refuelRate
+             * @memberof com.antigravity.DigitalFuelOptions
+             * @instance
+             */
+            DigitalFuelOptions.prototype.refuelRate = 0;
+
+            /**
+             * DigitalFuelOptions pitStopDelay.
+             * @member {number} pitStopDelay
+             * @memberof com.antigravity.DigitalFuelOptions
+             * @instance
+             */
+            DigitalFuelOptions.prototype.pitStopDelay = 0;
+
+            /**
+             * Creates a new DigitalFuelOptions instance using the specified properties.
+             * @function create
+             * @memberof com.antigravity.DigitalFuelOptions
+             * @static
+             * @param {com.antigravity.IDigitalFuelOptions=} [properties] Properties to set
+             * @returns {com.antigravity.DigitalFuelOptions} DigitalFuelOptions instance
+             */
+            DigitalFuelOptions.create = function create(properties) {
+                return new DigitalFuelOptions(properties);
+            };
+
+            /**
+             * Encodes the specified DigitalFuelOptions message. Does not implicitly {@link com.antigravity.DigitalFuelOptions.verify|verify} messages.
+             * @function encode
+             * @memberof com.antigravity.DigitalFuelOptions
+             * @static
+             * @param {com.antigravity.IDigitalFuelOptions} message DigitalFuelOptions message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            DigitalFuelOptions.encode = function encode(message, writer) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (message.enabled != null && Object.hasOwnProperty.call(message, "enabled"))
+                    writer.uint32(/* id 1, wireType 0 =*/8).bool(message.enabled);
+                if (message.resetFuelAtHeatStart != null && Object.hasOwnProperty.call(message, "resetFuelAtHeatStart"))
+                    writer.uint32(/* id 2, wireType 0 =*/16).bool(message.resetFuelAtHeatStart);
+                if (message.endHeatOnOutOfFuel != null && Object.hasOwnProperty.call(message, "endHeatOnOutOfFuel"))
+                    writer.uint32(/* id 3, wireType 0 =*/24).bool(message.endHeatOnOutOfFuel);
+                if (message.capacity != null && Object.hasOwnProperty.call(message, "capacity"))
+                    writer.uint32(/* id 4, wireType 1 =*/33).double(message.capacity);
+                if (message.usageType != null && Object.hasOwnProperty.call(message, "usageType"))
+                    writer.uint32(/* id 5, wireType 0 =*/40).int32(message.usageType);
+                if (message.usageRate != null && Object.hasOwnProperty.call(message, "usageRate"))
+                    writer.uint32(/* id 6, wireType 1 =*/49).double(message.usageRate);
+                if (message.startLevel != null && Object.hasOwnProperty.call(message, "startLevel"))
+                    writer.uint32(/* id 7, wireType 1 =*/57).double(message.startLevel);
+                if (message.refuelRate != null && Object.hasOwnProperty.call(message, "refuelRate"))
+                    writer.uint32(/* id 8, wireType 1 =*/65).double(message.refuelRate);
+                if (message.pitStopDelay != null && Object.hasOwnProperty.call(message, "pitStopDelay"))
+                    writer.uint32(/* id 9, wireType 1 =*/73).double(message.pitStopDelay);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified DigitalFuelOptions message, length delimited. Does not implicitly {@link com.antigravity.DigitalFuelOptions.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof com.antigravity.DigitalFuelOptions
+             * @static
+             * @param {com.antigravity.IDigitalFuelOptions} message DigitalFuelOptions message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            DigitalFuelOptions.encodeDelimited = function encodeDelimited(message, writer) {
+                return this.encode(message, writer).ldelim();
+            };
+
+            /**
+             * Decodes a DigitalFuelOptions message from the specified reader or buffer.
+             * @function decode
+             * @memberof com.antigravity.DigitalFuelOptions
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {com.antigravity.DigitalFuelOptions} DigitalFuelOptions
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            DigitalFuelOptions.decode = function decode(reader, length, error) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                let end = length === undefined ? reader.len : reader.pos + length, message = new $root.com.antigravity.DigitalFuelOptions();
+                while (reader.pos < end) {
+                    let tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.enabled = reader.bool();
+                            break;
+                        }
+                    case 2: {
+                            message.resetFuelAtHeatStart = reader.bool();
+                            break;
+                        }
+                    case 3: {
+                            message.endHeatOnOutOfFuel = reader.bool();
+                            break;
+                        }
+                    case 4: {
+                            message.capacity = reader.double();
+                            break;
+                        }
+                    case 5: {
+                            message.usageType = reader.int32();
+                            break;
+                        }
+                    case 6: {
+                            message.usageRate = reader.double();
+                            break;
+                        }
+                    case 7: {
+                            message.startLevel = reader.double();
+                            break;
+                        }
+                    case 8: {
+                            message.refuelRate = reader.double();
+                            break;
+                        }
+                    case 9: {
+                            message.pitStopDelay = reader.double();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7);
+                        break;
+                    }
+                }
+                return message;
+            };
+
+            /**
+             * Decodes a DigitalFuelOptions message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof com.antigravity.DigitalFuelOptions
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {com.antigravity.DigitalFuelOptions} DigitalFuelOptions
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            DigitalFuelOptions.decodeDelimited = function decodeDelimited(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.uint32());
+            };
+
+            /**
+             * Verifies a DigitalFuelOptions message.
+             * @function verify
+             * @memberof com.antigravity.DigitalFuelOptions
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            DigitalFuelOptions.verify = function verify(message) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (message.enabled != null && message.hasOwnProperty("enabled"))
+                    if (typeof message.enabled !== "boolean")
+                        return "enabled: boolean expected";
+                if (message.resetFuelAtHeatStart != null && message.hasOwnProperty("resetFuelAtHeatStart"))
+                    if (typeof message.resetFuelAtHeatStart !== "boolean")
+                        return "resetFuelAtHeatStart: boolean expected";
+                if (message.endHeatOnOutOfFuel != null && message.hasOwnProperty("endHeatOnOutOfFuel"))
+                    if (typeof message.endHeatOnOutOfFuel !== "boolean")
+                        return "endHeatOnOutOfFuel: boolean expected";
+                if (message.capacity != null && message.hasOwnProperty("capacity"))
+                    if (typeof message.capacity !== "number")
+                        return "capacity: number expected";
+                if (message.usageType != null && message.hasOwnProperty("usageType"))
+                    switch (message.usageType) {
+                    default:
+                        return "usageType: enum value expected";
+                    case 0:
+                    case 1:
+                    case 2:
+                        break;
+                    }
+                if (message.usageRate != null && message.hasOwnProperty("usageRate"))
+                    if (typeof message.usageRate !== "number")
+                        return "usageRate: number expected";
+                if (message.startLevel != null && message.hasOwnProperty("startLevel"))
+                    if (typeof message.startLevel !== "number")
+                        return "startLevel: number expected";
+                if (message.refuelRate != null && message.hasOwnProperty("refuelRate"))
+                    if (typeof message.refuelRate !== "number")
+                        return "refuelRate: number expected";
+                if (message.pitStopDelay != null && message.hasOwnProperty("pitStopDelay"))
+                    if (typeof message.pitStopDelay !== "number")
+                        return "pitStopDelay: number expected";
+                return null;
+            };
+
+            /**
+             * Creates a DigitalFuelOptions message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof com.antigravity.DigitalFuelOptions
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {com.antigravity.DigitalFuelOptions} DigitalFuelOptions
+             */
+            DigitalFuelOptions.fromObject = function fromObject(object) {
+                if (object instanceof $root.com.antigravity.DigitalFuelOptions)
+                    return object;
+                let message = new $root.com.antigravity.DigitalFuelOptions();
+                if (object.enabled != null)
+                    message.enabled = Boolean(object.enabled);
+                if (object.resetFuelAtHeatStart != null)
+                    message.resetFuelAtHeatStart = Boolean(object.resetFuelAtHeatStart);
+                if (object.endHeatOnOutOfFuel != null)
+                    message.endHeatOnOutOfFuel = Boolean(object.endHeatOnOutOfFuel);
+                if (object.capacity != null)
+                    message.capacity = Number(object.capacity);
+                switch (object.usageType) {
+                default:
+                    if (typeof object.usageType === "number") {
+                        message.usageType = object.usageType;
+                        break;
+                    }
+                    break;
+                case "LINEAR":
+                case 0:
+                    message.usageType = 0;
+                    break;
+                case "QUADRATIC":
+                case 1:
+                    message.usageType = 1;
+                    break;
+                case "CUBIC":
+                case 2:
+                    message.usageType = 2;
+                    break;
+                }
+                if (object.usageRate != null)
+                    message.usageRate = Number(object.usageRate);
+                if (object.startLevel != null)
+                    message.startLevel = Number(object.startLevel);
+                if (object.refuelRate != null)
+                    message.refuelRate = Number(object.refuelRate);
+                if (object.pitStopDelay != null)
+                    message.pitStopDelay = Number(object.pitStopDelay);
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a DigitalFuelOptions message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof com.antigravity.DigitalFuelOptions
+             * @static
+             * @param {com.antigravity.DigitalFuelOptions} message DigitalFuelOptions
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            DigitalFuelOptions.toObject = function toObject(message, options) {
+                if (!options)
+                    options = {};
+                let object = {};
+                if (options.defaults) {
+                    object.enabled = false;
+                    object.resetFuelAtHeatStart = false;
+                    object.endHeatOnOutOfFuel = false;
+                    object.capacity = 0;
+                    object.usageType = options.enums === String ? "LINEAR" : 0;
+                    object.usageRate = 0;
+                    object.startLevel = 0;
+                    object.refuelRate = 0;
+                    object.pitStopDelay = 0;
+                }
+                if (message.enabled != null && message.hasOwnProperty("enabled"))
+                    object.enabled = message.enabled;
+                if (message.resetFuelAtHeatStart != null && message.hasOwnProperty("resetFuelAtHeatStart"))
+                    object.resetFuelAtHeatStart = message.resetFuelAtHeatStart;
+                if (message.endHeatOnOutOfFuel != null && message.hasOwnProperty("endHeatOnOutOfFuel"))
+                    object.endHeatOnOutOfFuel = message.endHeatOnOutOfFuel;
+                if (message.capacity != null && message.hasOwnProperty("capacity"))
+                    object.capacity = options.json && !isFinite(message.capacity) ? String(message.capacity) : message.capacity;
+                if (message.usageType != null && message.hasOwnProperty("usageType"))
+                    object.usageType = options.enums === String ? $root.com.antigravity.FuelUsageType[message.usageType] === undefined ? message.usageType : $root.com.antigravity.FuelUsageType[message.usageType] : message.usageType;
+                if (message.usageRate != null && message.hasOwnProperty("usageRate"))
+                    object.usageRate = options.json && !isFinite(message.usageRate) ? String(message.usageRate) : message.usageRate;
+                if (message.startLevel != null && message.hasOwnProperty("startLevel"))
+                    object.startLevel = options.json && !isFinite(message.startLevel) ? String(message.startLevel) : message.startLevel;
+                if (message.refuelRate != null && message.hasOwnProperty("refuelRate"))
+                    object.refuelRate = options.json && !isFinite(message.refuelRate) ? String(message.refuelRate) : message.refuelRate;
+                if (message.pitStopDelay != null && message.hasOwnProperty("pitStopDelay"))
+                    object.pitStopDelay = options.json && !isFinite(message.pitStopDelay) ? String(message.pitStopDelay) : message.pitStopDelay;
+                return object;
+            };
+
+            /**
+             * Converts this DigitalFuelOptions to JSON.
+             * @function toJSON
+             * @memberof com.antigravity.DigitalFuelOptions
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            DigitalFuelOptions.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the default type url for DigitalFuelOptions
+             * @function getTypeUrl
+             * @memberof com.antigravity.DigitalFuelOptions
+             * @static
+             * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns {string} The default type url
+             */
+            DigitalFuelOptions.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/com.antigravity.DigitalFuelOptions";
+            };
+
+            return DigitalFuelOptions;
+        })();
+
         antigravity.TrackModel = (function() {
 
             /**
@@ -14196,6 +14638,7 @@ export const com = $root.com = (() => {
              * @property {com.antigravity.IModel|null} [model] TrackModel model
              * @property {string|null} [name] TrackModel name
              * @property {Array.<com.antigravity.ILaneModel>|null} [lanes] TrackModel lanes
+             * @property {boolean|null} [hasDigitalFuel] TrackModel hasDigitalFuel
              */
 
             /**
@@ -14239,6 +14682,14 @@ export const com = $root.com = (() => {
             TrackModel.prototype.lanes = $util.emptyArray;
 
             /**
+             * TrackModel hasDigitalFuel.
+             * @member {boolean} hasDigitalFuel
+             * @memberof com.antigravity.TrackModel
+             * @instance
+             */
+            TrackModel.prototype.hasDigitalFuel = false;
+
+            /**
              * Creates a new TrackModel instance using the specified properties.
              * @function create
              * @memberof com.antigravity.TrackModel
@@ -14269,6 +14720,8 @@ export const com = $root.com = (() => {
                 if (message.lanes != null && message.lanes.length)
                     for (let i = 0; i < message.lanes.length; ++i)
                         $root.com.antigravity.LaneModel.encode(message.lanes[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+                if (message.hasDigitalFuel != null && Object.hasOwnProperty.call(message, "hasDigitalFuel"))
+                    writer.uint32(/* id 4, wireType 0 =*/32).bool(message.hasDigitalFuel);
                 return writer;
             };
 
@@ -14317,6 +14770,10 @@ export const com = $root.com = (() => {
                             if (!(message.lanes && message.lanes.length))
                                 message.lanes = [];
                             message.lanes.push($root.com.antigravity.LaneModel.decode(reader, reader.uint32()));
+                            break;
+                        }
+                    case 4: {
+                            message.hasDigitalFuel = reader.bool();
                             break;
                         }
                     default:
@@ -14371,6 +14828,9 @@ export const com = $root.com = (() => {
                             return "lanes." + error;
                     }
                 }
+                if (message.hasDigitalFuel != null && message.hasOwnProperty("hasDigitalFuel"))
+                    if (typeof message.hasDigitalFuel !== "boolean")
+                        return "hasDigitalFuel: boolean expected";
                 return null;
             };
 
@@ -14403,6 +14863,8 @@ export const com = $root.com = (() => {
                         message.lanes[i] = $root.com.antigravity.LaneModel.fromObject(object.lanes[i]);
                     }
                 }
+                if (object.hasDigitalFuel != null)
+                    message.hasDigitalFuel = Boolean(object.hasDigitalFuel);
                 return message;
             };
 
@@ -14424,6 +14886,7 @@ export const com = $root.com = (() => {
                 if (options.defaults) {
                     object.model = null;
                     object.name = "";
+                    object.hasDigitalFuel = false;
                 }
                 if (message.model != null && message.hasOwnProperty("model"))
                     object.model = $root.com.antigravity.Model.toObject(message.model, options);
@@ -14434,6 +14897,8 @@ export const com = $root.com = (() => {
                     for (let j = 0; j < message.lanes.length; ++j)
                         object.lanes[j] = $root.com.antigravity.LaneModel.toObject(message.lanes[j], options);
                 }
+                if (message.hasDigitalFuel != null && message.hasOwnProperty("hasDigitalFuel"))
+                    object.hasDigitalFuel = message.hasDigitalFuel;
                 return object;
             };
 

@@ -52,7 +52,7 @@ public class FuelResetTest {
 
     com.antigravity.models.Race raceModel = new com.antigravity.models.Race(
         "Fuel Test Race", "track1", HeatRotationType.RoundRobin, heatScoring, null,
-        new OverallScoring(), 0.0, fuelOptions, "race1", new ObjectId());
+        new OverallScoring(), 0.0, fuelOptions, null, "race1", new ObjectId());
 
     participants = new ArrayList<>();
 

@@ -810,6 +810,7 @@ public class ArduinoProtocol extends DefaultProtocol {
     LANE_RELAY,
     PIT_IN,
     PIT_OUT,
+    // TODO(aufderheide): Rename this to VOLTAGE_DIVIDER
     VOLTAGE_LEVEL,
     RESERVED
   }
@@ -877,6 +878,18 @@ public class ArduinoProtocol extends DefaultProtocol {
         setPinState(pinConfig.isDigital, pinConfig.pin, on);
       }
     }
+  }
+
+  @Override
+  public boolean hasDigitalFuel() {
+    if (pinLookup == null)
+      return false;
+    for (PinConfig pc : pinLookup.values()) {
+      if (pc.behavior == InputBehavior.VOLTAGE_LEVEL) {
+        return true;
+      }
+    }
+    return false;
   }
 
   @Override

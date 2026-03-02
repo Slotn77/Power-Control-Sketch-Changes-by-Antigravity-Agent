@@ -129,18 +129,32 @@ export class RaceEditorComponent implements OnInit, OnDestroy {
               reference_time: 6.0
             };
           }
-          this.originalRace = this.deepCopy(this.editingRace);
-          this.undoManager.initialize(this.editingRace);
-          // Load heats if we have a valid race
-          if (this.driverCount > 0) {
-            this.loadHeats();
-          }
+        }
+        if (!this.editingRace.digital_fuel_options) {
+          this.editingRace.digital_fuel_options = {
+            enabled: false,
+            reset_fuel_at_heat_start: false,
+            end_heat_on_out_of_fuel: false,
+            capacity: 100,
+            usage_type: 'LINEAR',
+            usage_rate: 4.0,
+            start_level: 100,
+            refuel_rate: 10,
+            pit_stop_delay: 2.0
+          };
+        }
+        this.enforceFuelRules();
+        this.originalRace = this.deepCopy(this.editingRace);
+        this.undoManager.initialize(this.editingRace);
+        // Load heats if we have a valid race
+        if (this.driverCount > 0) {
+          this.loadHeats();
         }
         this.isLoading = false;
         // Safe to call here - triggered by async data load, not user input
         setTimeout(() => this.cdr.detectChanges(), 0);
       },
-      error: (err) => {
+      error: (err: any) => {
         console.error('Failed to load race', err);
         this.isLoading = false;
       }
@@ -190,6 +204,17 @@ export class RaceEditorComponent implements OnInit, OnDestroy {
         pit_stop_delay: 2.0,
         reference_time: 6.0
       },
+      digital_fuel_options: {
+        enabled: false,
+        reset_fuel_at_heat_start: false,
+        end_heat_on_out_of_fuel: false,
+        capacity: 100,
+        usage_type: 'LINEAR',
+        usage_rate: 4.0,
+        start_level: 100,
+        refuel_rate: 10,
+        pit_stop_delay: 2.0
+      },
       min_lap_time: 0
     };
     this.originalRace = this.deepCopy(this.editingRace);
@@ -204,11 +229,32 @@ export class RaceEditorComponent implements OnInit, OnDestroy {
   }
 
   captureState() {
+    this.enforceFuelRules();
     this.undoManager.captureState();
     // Regenerate heats when rotation type changes (even for new races)
     if (this.driverCount > 0) {
       this.loadHeats();
     }
+  }
+
+  enforceFuelRules() {
+    if (!this.editingRace) return;
+
+    if (this.hasDigitalFuel) {
+      if (this.editingRace.fuel_options?.enabled) {
+        this.editingRace.fuel_options.enabled = false;
+      }
+    } else {
+      if (this.editingRace.digital_fuel_options?.enabled) {
+        this.editingRace.digital_fuel_options.enabled = false;
+      }
+    }
+  }
+
+  get hasDigitalFuel(): boolean {
+    if (!this.editingRace?.track_entity_id || !this.tracks) return false;
+    const track = this.tracks.find(t => t.entity_id === this.editingRace.track_entity_id);
+    return track?.has_digital_fuel === true;
   }
 
   onRotationTypeChange() {
@@ -296,6 +342,17 @@ export class RaceEditorComponent implements OnInit, OnDestroy {
         pit_stop_delay: this.editingRace.fuel_options.pit_stop_delay,
         reference_time: this.editingRace.fuel_options.reference_time
       } : undefined,
+      digital_fuel_options: this.editingRace.digital_fuel_options ? {
+        enabled: this.editingRace.digital_fuel_options.enabled,
+        reset_fuel_at_heat_start: this.editingRace.digital_fuel_options.reset_fuel_at_heat_start,
+        end_heat_on_out_of_fuel: this.editingRace.digital_fuel_options.end_heat_on_out_of_fuel,
+        capacity: this.editingRace.digital_fuel_options.capacity,
+        usage_type: this.editingRace.digital_fuel_options.usage_type,
+        usage_rate: this.editingRace.digital_fuel_options.usage_rate,
+        start_level: this.editingRace.digital_fuel_options.start_level,
+        refuel_rate: this.editingRace.digital_fuel_options.refuel_rate,
+        pit_stop_delay: this.editingRace.digital_fuel_options.pit_stop_delay
+      } : undefined,
       min_lap_time: this.editingRace.min_lap_time
     };
 
@@ -368,6 +425,17 @@ export class RaceEditorComponent implements OnInit, OnDestroy {
         start_level: this.editingRace.fuel_options.start_level,
         refuel_rate: this.editingRace.fuel_options.refuel_rate,
         pit_stop_delay: this.editingRace.fuel_options.pit_stop_delay
+      } : undefined,
+      digital_fuel_options: this.editingRace.digital_fuel_options ? {
+        enabled: this.editingRace.digital_fuel_options.enabled,
+        reset_fuel_at_heat_start: this.editingRace.digital_fuel_options.reset_fuel_at_heat_start,
+        end_heat_on_out_of_fuel: this.editingRace.digital_fuel_options.end_heat_on_out_of_fuel,
+        capacity: this.editingRace.digital_fuel_options.capacity,
+        usage_type: this.editingRace.digital_fuel_options.usage_type,
+        usage_rate: this.editingRace.digital_fuel_options.usage_rate,
+        start_level: this.editingRace.digital_fuel_options.start_level,
+        refuel_rate: this.editingRace.digital_fuel_options.refuel_rate,
+        pit_stop_delay: this.editingRace.digital_fuel_options.pit_stop_delay
       } : undefined,
       min_lap_time: this.editingRace.min_lap_time
     };

@@ -528,6 +528,7 @@ public class DatabaseTaskHandler {
                     race.getOverallScoring(),
                     race.getMinLapTime(),
                     race.getFuelOptions(),
+                    race.getDigitalFuelOptions(),
                     nextId,
                     null);
         }
@@ -575,6 +576,7 @@ public class DatabaseTaskHandler {
                 race.getOverallScoring(),
                 race.getMinLapTime(),
                 race.getFuelOptions(),
+                race.getDigitalFuelOptions(),
                 id,
                 race.getId());
 
@@ -647,6 +649,7 @@ public class DatabaseTaskHandler {
             raceMap.put("overall_scoring", race.getOverallScoring());
             raceMap.put("min_lap_time", race.getMinLapTime());
             raceMap.put("fuel_options", race.getFuelOptions());
+            raceMap.put("digital_fuel_options", race.getDigitalFuelOptions());
             response.add(raceMap);
         }
         ctx.json(response);
