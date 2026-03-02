@@ -4373,8 +4373,8 @@ export namespace com {
             /** TrackModel hasDigitalFuel */
             hasDigitalFuel?: (boolean|null);
 
-            /** TrackModel arduinoConfig */
-            arduinoConfig?: (com.antigravity.IArduinoConfig|null);
+            /** TrackModel arduinoConfigs */
+            arduinoConfigs?: (com.antigravity.IArduinoConfig[]|null);
         }
 
         /** Represents a TrackModel. */
@@ -4398,8 +4398,8 @@ export namespace com {
             /** TrackModel hasDigitalFuel. */
             public hasDigitalFuel: boolean;
 
-            /** TrackModel arduinoConfig. */
-            public arduinoConfig?: (com.antigravity.IArduinoConfig|null);
+            /** TrackModel arduinoConfigs. */
+            public arduinoConfigs: com.antigravity.IArduinoConfig[];
 
             /**
              * Creates a new TrackModel instance using the specified properties.

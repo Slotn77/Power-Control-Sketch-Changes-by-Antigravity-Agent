@@ -39,7 +39,7 @@ test.describe('Arduino Editor Component Visuals', () => {
           entity_id: 't-mix',
           name: 'Mixed Pins',
           lanes: [{ entity_id: 'l1', length: 10, backgroundColor: '#fff', foregroundColor: '#000' }],
-          arduino_config: {
+          arduino_configs: [{
             name: 'Arduino Mix',
             commPort: 'COM1',
             baudRate: 115200,
@@ -56,7 +56,7 @@ test.describe('Arduino Editor Component Visuals', () => {
             useLapsForSegments: 0,
             ledStrings: null,
             ledLaneColorOverrides: null
-          }
+          }]
         }
       ];
 
@@ -116,7 +116,7 @@ test.describe('Arduino Editor Voltage Divider Config Visuals', () => {
       { entity_id: 'l2', length: 12.5, backgroundColor: '#0000ff', foregroundColor: '#ffffff' },
       { entity_id: 'l3', length: 12.5, backgroundColor: '#00ff00', foregroundColor: '#ffffff' },
     ],
-    arduino_config: {
+    arduino_configs: [{
       name: 'Voltage Arduino',
       commPort: 'COM5',
       baudRate: 115200,
@@ -139,7 +139,7 @@ test.describe('Arduino Editor Voltage Divider Config Visuals', () => {
       ledStrings: null,
       ledLaneColorOverrides: null,
       voltageConfigs: { 0: 900, 1: 1023, 2: 1023 }
-    }
+    }]
   };
 
   test.beforeEach(async ({ page }) => {

@@ -249,7 +249,7 @@ export class TestSetupHelper {
             { entity_id: 'l1', length: 12.5, backgroundColor: '#ff0000', foregroundColor: '#ffffff' },
             { entity_id: 'l2', length: 12.5, backgroundColor: '#0000ff', foregroundColor: '#ffffff' }
           ],
-          arduino_config: {
+          arduino_configs: [{
             name: 'Arduino 1',
             commPort: 'COM3',
             baudRate: 115200,
@@ -266,7 +266,7 @@ export class TestSetupHelper {
             useLapsForSegments: 0,
             ledStrings: null,
             ledLaneColorOverrides: null
-          }
+          }]
         },
         {
           entity_id: 't2',
@@ -277,7 +277,7 @@ export class TestSetupHelper {
             { entity_id: 'l3', length: 15.0, backgroundColor: '#ff00ff', foregroundColor: '#ffffff' },
             { entity_id: 'l4', length: 15.0, backgroundColor: '#00ffff', foregroundColor: '#000000' }
           ],
-          arduino_config: {
+          arduino_configs: [{
             name: 'Arduino 2',
             commPort: 'COM4',
             baudRate: 115200,
@@ -294,7 +294,7 @@ export class TestSetupHelper {
             useLapsForSegments: 0,
             ledStrings: null,
             ledLaneColorOverrides: null
-          }
+          }]
         }
       ];
 
@@ -324,7 +324,7 @@ export class TestSetupHelper {
           lanes: [
             { entity_id: 'l1', length: 15.0, backgroundColor: '#ffff00', foregroundColor: '#000000' }
           ],
-          arduino_config: {
+          arduino_configs: [{
             name: 'Arduino Digital',
             commPort: 'COM5',
             baudRate: 115200,
@@ -342,7 +342,7 @@ export class TestSetupHelper {
             useLapsForSegments: 0,
             ledStrings: null,
             ledLaneColorOverrides: null
-          }
+          }]
         }
       ];
 

@@ -76,6 +76,23 @@
             </div>
           </div>
         </div>
+
+        <div class="config-section">
+          <div class="section-header" (click)="toggleSection('interfaces')">
+            <span class="expander-icon" [class.collapsed]="!sectionsExpanded.interfaces">▼</span>
+            <h1>{{ 'TE_INTERFACES' | translate }}</h1>
+          </div>
+
+          <div class="section-content" *ngIf="sectionsExpanded.interfaces">
+            <div class="editor-section">
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 8px;">
+                <span>Arduino</span>
+                <button class="action-btn small" (click)="addArduinoConfig(); $event.stopPropagation()">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <div class="editor-actions">
@@ -90,16 +107,21 @@
           {{ 'TE_UPDATE' | translate }}
         </button>
       </div>
-
-
     </div>
 
-    <!-- Track Interface Visualization (Placeholder) -->
-    <div class="preview-panel">
-      <!-- Always show config, assume on -->
-      <app-arduino-editor *ngIf="arduinoConfig" [config]="arduinoConfig" [lanes]="lanes"
-        (configChange)="captureState()">
-      </app-arduino-editor>
+    <!-- Track Interface Visualization -->
+    <div class="preview-panel" [style.overflow-y]="arduinoConfigs.length > 0 ? 'auto' : 'hidden'">
+      <div *ngIf="arduinoConfigs.length === 0" class="empty-state">
+        <h3>{{ 'TE_NO_INTERFACES_ADDED' | translate }}</h3>
+        <p>{{ 'TE_NO_INTERFACES_DESC' | translate }}</p>
+      </div>
+
+      <div class="interface-container"
+        *ngFor="let config of arduinoConfigs; let i = index; trackBy: trackByArduinoConfig">
+        <h1 class="interface-header">Arduino Configuration #{{ i + 1 }}</h1>
+        <app-arduino-editor [config]="config" [lanes]="lanes" (configChange)="captureState()">
+        </app-arduino-editor>
+      </div>
     </div>
   </div>
 </div>

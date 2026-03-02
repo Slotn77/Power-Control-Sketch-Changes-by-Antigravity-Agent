@@ -170,7 +170,7 @@ export class RaceEditorComponent implements OnInit, OnDestroy {
   loadTracks() {
     this.dataService.getTracks().subscribe({
       next: (tracks) => {
-        this.tracks = tracks.map(t => new Track(t.entity_id, t.name, t.lanes || [], t.has_digital_fuel ?? false, t.arduino_config));
+        this.tracks = tracks.map(t => new Track(t.entity_id, t.name, t.lanes || [], t.has_digital_fuel ?? false, t.arduino_configs));
         // Safe to call here - triggered by async data load, not user input
         setTimeout(() => this.cdr.detectChanges(), 0);
       },

@@ -507,5 +507,7 @@
   "RE_DIGITAL_FUEL_USAGE_PER_SEC": "Carburante / Sec",
   "RE_DIGITAL_FUEL_TIME_TO_EMPTY": "Tempo fino a vuoto (s)",
   "RE_DIGITAL_FUEL_PIT_IN": "Ingresso ai Pit",
-  "TE_GENERAL_HEADER": "Generale"
+  "TE_GENERAL_HEADER": "Generale",
+  "TE_NO_INTERFACES_ADDED": "No Interfaces Configured",
+  "TE_NO_INTERFACES_DESC": "Add an Arduino interface from the General section on the left."
 }

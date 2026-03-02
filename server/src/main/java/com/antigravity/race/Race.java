@@ -101,10 +101,12 @@ public class Race implements ProtocolListener {
       Demo protocol = new Demo(this.track.getLanes().size(), isFuelRace);
       protocols.add(protocol);
     } else {
-      com.antigravity.protocols.arduino.ArduinoConfig config = this.track.getArduinoConfig();
-      if (config != null) {
-        ArduinoProtocol protocol = new ArduinoProtocol(config, this.track.getLanes().size());
-        protocols.add(protocol);
+      List<com.antigravity.protocols.arduino.ArduinoConfig> configs = this.track.getArduinoConfigs();
+      if (configs != null && !configs.isEmpty()) {
+        for (com.antigravity.protocols.arduino.ArduinoConfig config : configs) {
+          ArduinoProtocol protocol = new ArduinoProtocol(config, this.track.getLanes().size());
+          protocols.add(protocol);
+        }
       } else {
         throw new IllegalArgumentException(
             "Race created in Real Mode, but no ArduinoConfig found for track: " + this.track.getName());

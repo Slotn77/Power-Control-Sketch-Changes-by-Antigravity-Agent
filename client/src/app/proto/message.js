@@ -10114,7 +10114,7 @@ export const com = $root.com = (() => {
              * @property {string|null} [name] TrackModel name
              * @property {Array.<com.antigravity.ILaneModel>|null} [lanes] TrackModel lanes
              * @property {boolean|null} [hasDigitalFuel] TrackModel hasDigitalFuel
-             * @property {com.antigravity.IArduinoConfig|null} [arduinoConfig] TrackModel arduinoConfig
+             * @property {Array.<com.antigravity.IArduinoConfig>|null} [arduinoConfigs] TrackModel arduinoConfigs
              */
 
             /**
@@ -10127,6 +10127,7 @@ export const com = $root.com = (() => {
              */
             function TrackModel(properties) {
                 this.lanes = [];
+                this.arduinoConfigs = [];
                 if (properties)
                     for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                         if (properties[keys[i]] != null)
@@ -10166,12 +10167,12 @@ export const com = $root.com = (() => {
             TrackModel.prototype.hasDigitalFuel = false;
 
             /**
-             * TrackModel arduinoConfig.
-             * @member {com.antigravity.IArduinoConfig|null|undefined} arduinoConfig
+             * TrackModel arduinoConfigs.
+             * @member {Array.<com.antigravity.IArduinoConfig>} arduinoConfigs
              * @memberof com.antigravity.TrackModel
              * @instance
              */
-            TrackModel.prototype.arduinoConfig = null;
+            TrackModel.prototype.arduinoConfigs = $util.emptyArray;
 
             /**
              * Creates a new TrackModel instance using the specified properties.
@@ -10206,8 +10207,9 @@ export const com = $root.com = (() => {
                         $root.com.antigravity.LaneModel.encode(message.lanes[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
                 if (message.hasDigitalFuel != null && Object.hasOwnProperty.call(message, "hasDigitalFuel"))
                     writer.uint32(/* id 4, wireType 0 =*/32).bool(message.hasDigitalFuel);
-                if (message.arduinoConfig != null && Object.hasOwnProperty.call(message, "arduinoConfig"))
-                    $root.com.antigravity.ArduinoConfig.encode(message.arduinoConfig, writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
+                if (message.arduinoConfigs != null && message.arduinoConfigs.length)
+                    for (let i = 0; i < message.arduinoConfigs.length; ++i)
+                        $root.com.antigravity.ArduinoConfig.encode(message.arduinoConfigs[i], writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
                 return writer;
             };
 
@@ -10263,7 +10265,9 @@ export const com = $root.com = (() => {
                             break;
                         }
                     case 5: {
-                            message.arduinoConfig = $root.com.antigravity.ArduinoConfig.decode(reader, reader.uint32());
+                            if (!(message.arduinoConfigs && message.arduinoConfigs.length))
+                                message.arduinoConfigs = [];
+                            message.arduinoConfigs.push($root.com.antigravity.ArduinoConfig.decode(reader, reader.uint32()));
                             break;
                         }
                     default:
@@ -10321,10 +10325,14 @@ export const com = $root.com = (() => {
                 if (message.hasDigitalFuel != null && message.hasOwnProperty("hasDigitalFuel"))
                     if (typeof message.hasDigitalFuel !== "boolean")
                         return "hasDigitalFuel: boolean expected";
-                if (message.arduinoConfig != null && message.hasOwnProperty("arduinoConfig")) {
-                    let error = $root.com.antigravity.ArduinoConfig.verify(message.arduinoConfig);
-                    if (error)
-                        return "arduinoConfig." + error;
+                if (message.arduinoConfigs != null && message.hasOwnProperty("arduinoConfigs")) {
+                    if (!Array.isArray(message.arduinoConfigs))
+                        return "arduinoConfigs: array expected";
+                    for (let i = 0; i < message.arduinoConfigs.length; ++i) {
+                        let error = $root.com.antigravity.ArduinoConfig.verify(message.arduinoConfigs[i]);
+                        if (error)
+                            return "arduinoConfigs." + error;
+                    }
                 }
                 return null;
             };
@@ -10360,10 +10368,15 @@ export const com = $root.com = (() => {
                 }
                 if (object.hasDigitalFuel != null)
                     message.hasDigitalFuel = Boolean(object.hasDigitalFuel);
-                if (object.arduinoConfig != null) {
-                    if (typeof object.arduinoConfig !== "object")
-                        throw TypeError(".com.antigravity.TrackModel.arduinoConfig: object expected");
-                    message.arduinoConfig = $root.com.antigravity.ArduinoConfig.fromObject(object.arduinoConfig);
+                if (object.arduinoConfigs) {
+                    if (!Array.isArray(object.arduinoConfigs))
+                        throw TypeError(".com.antigravity.TrackModel.arduinoConfigs: array expected");
+                    message.arduinoConfigs = [];
+                    for (let i = 0; i < object.arduinoConfigs.length; ++i) {
+                        if (typeof object.arduinoConfigs[i] !== "object")
+                            throw TypeError(".com.antigravity.TrackModel.arduinoConfigs: object expected");
+                        message.arduinoConfigs[i] = $root.com.antigravity.ArduinoConfig.fromObject(object.arduinoConfigs[i]);
+                    }
                 }
                 return message;
             };
@@ -10381,13 +10394,14 @@ export const com = $root.com = (() => {
                 if (!options)
                     options = {};
                 let object = {};
-                if (options.arrays || options.defaults)
+                if (options.arrays || options.defaults) {
                     object.lanes = [];
+                    object.arduinoConfigs = [];
+                }
                 if (options.defaults) {
                     object.model = null;
                     object.name = "";
                     object.hasDigitalFuel = false;
-                    object.arduinoConfig = null;
                 }
                 if (message.model != null && message.hasOwnProperty("model"))
                     object.model = $root.com.antigravity.Model.toObject(message.model, options);
@@ -10400,8 +10414,11 @@ export const com = $root.com = (() => {
                 }
                 if (message.hasDigitalFuel != null && message.hasOwnProperty("hasDigitalFuel"))
                     object.hasDigitalFuel = message.hasDigitalFuel;
-                if (message.arduinoConfig != null && message.hasOwnProperty("arduinoConfig"))
-                    object.arduinoConfig = $root.com.antigravity.ArduinoConfig.toObject(message.arduinoConfig, options);
+                if (message.arduinoConfigs && message.arduinoConfigs.length) {
+                    object.arduinoConfigs = [];
+                    for (let j = 0; j < message.arduinoConfigs.length; ++j)
+                        object.arduinoConfigs[j] = $root.com.antigravity.ArduinoConfig.toObject(message.arduinoConfigs[j], options);
+                }
                 return object;
             };
 

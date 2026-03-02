@@ -28,7 +28,7 @@
         <h2>{{ selectedTrack.name }}</h2>
       </div>
       <div class="detail-content">
-        <div class="arduino-summary-container" *ngIf="selectedTrack.arduino_config" style="padding: 0; border: none;">
+        <div class="arduino-summary-container" *ngIf="selectedTrack.arduino_configs" style="padding: 0; border: none;">
           <app-arduino-summary [track]="selectedTrack"></app-arduino-summary>
         </div>
         <div class="lane-viz-container">

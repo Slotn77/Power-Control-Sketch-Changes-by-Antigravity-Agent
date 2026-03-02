@@ -5,7 +5,9 @@ import java.util.List;
 import com.antigravity.proto.PinBehavior;
 import java.util.Map;
 import java.util.HashMap;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class ArduinoConfig {
   public enum PinMode {
     READ,
@@ -69,6 +71,8 @@ public class ArduinoConfig {
   public int globalInvertLights;
   public int usePitsAsLaps;
   public int useLapsForSegments;
+  public int useLapsForPits;
+  public int useLapsForPitEnd;
   public LapPinPitBehavior lapPinPitBehavior;
 
   public int hardwareType;
@@ -105,6 +109,8 @@ public class ArduinoConfig {
     this.globalInvertLights = 0;
     this.usePitsAsLaps = 0;
     this.useLapsForSegments = 0;
+    this.useLapsForPits = 0;
+    this.useLapsForPitEnd = 0;
     this.lapPinPitBehavior = LapPinPitBehavior.PIT_OUT;
   }
 

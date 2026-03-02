@@ -14,5 +14,5 @@ message TrackModel {
   string name = 2;
   repeated LaneModel lanes = 3;
   bool has_digital_fuel = 4;
-  ArduinoConfig arduino_config = 5;
+  repeated ArduinoConfig arduino_configs = 5;
 }
