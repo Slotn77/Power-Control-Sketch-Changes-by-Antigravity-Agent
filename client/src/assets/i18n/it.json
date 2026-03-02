@@ -431,7 +431,7 @@
   "TE_ERROR_NAME_REQUIRED": "Il nome della pista è obbligatorio",
   "TE_ERROR_SAVE_FAILED": "Impossibile salvare la pista",
   "TE_FOREGROUND_COLOR": "Colore del testo",
-  "TE_LANE_EDITOR": "EDITOR CORSIA",
+  "TE_LANE_EDITOR": "Editor di corsie",
   "TE_LENGTH": "Lunghezza",
   "TE_SAVE_AS_NEW": "SALVA COME NUOVO",
   "TE_TITLE": "EDITOR PISTA",
@@ -506,5 +506,6 @@
   "RE_DIGITAL_FUEL_THROTTLE": "Acceleratore %",
   "RE_DIGITAL_FUEL_USAGE_PER_SEC": "Carburante / Sec",
   "RE_DIGITAL_FUEL_TIME_TO_EMPTY": "Tempo fino a vuoto (s)",
-  "RE_DIGITAL_FUEL_PIT_IN": "Ingresso ai Pit"
+  "RE_DIGITAL_FUEL_PIT_IN": "Ingresso ai Pit",
+  "TE_GENERAL_HEADER": "Generale"
 }

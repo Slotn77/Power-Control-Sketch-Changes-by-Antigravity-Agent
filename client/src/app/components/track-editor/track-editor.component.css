@@ -69,7 +69,8 @@
   padding: 30px;
   display: flex;
   flex-direction: column;
-  overflow-y: auto;
+  overflow-y: hidden;
+  overflow-x: hidden;
   backdrop-filter: blur(4px);
 }
 
@@ -81,9 +82,10 @@
 }
 
 .editor-section label {
-  font-size: 1.2rem;
   color: #94a3b8;
-  font-weight: 500;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
 }
 
 .editor-section input[type="text"] {
@@ -118,9 +120,6 @@
 }
 
 .lanes-list {
-  flex: 1;
-  overflow-y: auto;
-  margin-bottom: 20px;
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -130,10 +129,10 @@
   background: rgba(15, 23, 42, 0.4);
   border: 1px solid rgba(148, 163, 184, 0.1);
   border-radius: 6px;
-  padding: 15px;
+  padding: 10px;
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 10px;
 }
 
 .lane-number {
@@ -146,7 +145,7 @@
 .lane-controls {
   flex: 1;
   display: flex;
-  gap: 20px;
+  gap: 10px;
 }
 
 .control-group {
@@ -156,8 +155,10 @@
 }
 
 .control-group label {
-  font-size: 0.9rem;
   color: #94a3b8;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
 }
 
 .control-group input[type="color"] {
@@ -242,6 +243,11 @@
   background: rgba(239, 68, 68, 0.4);
 }
 
+.lane-item .danger.small {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
 .action-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -255,8 +261,8 @@
   background: radial-gradient(circle at center, rgba(30, 41, 59, 0.4) 0%, rgba(15, 23, 42, 0.8) 100%);
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding: 40px;
+  align-items: flex-start;
+  padding: 0;
   position: relative;
   overflow: hidden;
 }
@@ -297,8 +303,8 @@
 
 /* Lane Preview Badge */
 .lane-preview-badge {
-  min-width: 80px;
-  height: 50px;
+  min-width: 60px;
+  height: 45px;
   border-radius: 6px;
   display: flex;
   flex-direction: column;
@@ -307,7 +313,6 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.1);
   padding: 0 10px;
-  margin-right: 15px;
   transition: all 0.2s ease;
 }
 
@@ -321,4 +326,78 @@
   font-size: 1.4rem;
   font-weight: 700;
   line-height: 1;
+}
+
+/* Expander Sections added for General Section */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 10px 0;
+  user-select: none;
+  transition: background-color 0.2s;
+  border-radius: 4px;
+}
+
+.section-header:hover {
+  background: rgba(148, 163, 184, 0.05);
+}
+
+.expander-icon {
+  font-size: 0.8rem;
+  color: #38bdf8;
+  transition: transform 0.2s;
+  width: 14px;
+  text-align: center;
+  display: inline-block;
+}
+
+.expander-icon.collapsed {
+  transform: rotate(-90deg);
+}
+
+.config-section {
+  margin-bottom: 10px;
+}
+
+.sections-wrapper {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 15px;
+  margin-right: -20px;
+}
+
+.sections-wrapper::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sections-wrapper::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.3);
+}
+
+.sections-wrapper::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 3px;
+}
+
+.section-content {
+  padding: 10px 0 10px 0;
+}
+
+.section-header h4 {
+  color: #e2e8f0;
+  font-size: 1.1rem;
+  margin: 0;
+  border-left: 3px solid #38bdf8;
+  padding-left: 10px;
+}
+
+.section-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #38bdf8;
+  font-weight: 300;
+  letter-spacing: 1px;
 }

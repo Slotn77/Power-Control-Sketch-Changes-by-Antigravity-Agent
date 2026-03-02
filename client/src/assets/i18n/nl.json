@@ -431,7 +431,7 @@
   "TE_ERROR_NAME_REQUIRED": "Baan naam is vereist",
   "TE_ERROR_SAVE_FAILED": "Opslaan van baan mislukt",
   "TE_FOREGROUND_COLOR": "Tekstkleur",
-  "TE_LANE_EDITOR": "BAAN EDITOR",
+  "TE_LANE_EDITOR": "Baan-editor",
   "TE_LENGTH": "Lengte",
   "TE_SAVE_AS_NEW": "OPSLAAN ALS NIEUW",
   "TE_TITLE": "BAAN EDITOR",
@@ -506,5 +506,6 @@
   "RE_DIGITAL_FUEL_THROTTLE": "Gaspedaal %",
   "RE_DIGITAL_FUEL_USAGE_PER_SEC": "Brandstof / Sec",
   "RE_DIGITAL_FUEL_TIME_TO_EMPTY": "Tijd tot leeg (s)",
-  "RE_DIGITAL_FUEL_PIT_IN": "Pitstop"
+  "RE_DIGITAL_FUEL_PIT_IN": "Pitstop",
+  "TE_GENERAL_HEADER": "Algemeen"
 }

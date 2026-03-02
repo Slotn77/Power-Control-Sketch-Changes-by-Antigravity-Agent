@@ -431,7 +431,7 @@
   "TE_ERROR_NAME_REQUIRED": "Track name is required",
   "TE_ERROR_SAVE_FAILED": "Failed to save track",
   "TE_FOREGROUND_COLOR": "Foreground Color",
-  "TE_LANE_EDITOR": "LANE EDITOR",
+  "TE_LANE_EDITOR": "Lane editor",
   "TE_LENGTH": "Length",
   "TE_SAVE_AS_NEW": "SAVE AS NEW",
   "TE_TITLE": "TRACK EDITOR",
@@ -506,5 +506,6 @@
   "RE_DIGITAL_FUEL_THROTTLE": "Throttle %",
   "RE_DIGITAL_FUEL_USAGE_PER_SEC": "Fuel / Sec",
   "RE_DIGITAL_FUEL_TIME_TO_EMPTY": "Time to Empty (s)",
-  "RE_DIGITAL_FUEL_PIT_IN": "Pit In"
+  "RE_DIGITAL_FUEL_PIT_IN": "Pit In",
+  "TE_GENERAL_HEADER": "General"
 }

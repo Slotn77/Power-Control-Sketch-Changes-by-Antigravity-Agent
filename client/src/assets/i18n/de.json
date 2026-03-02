@@ -431,7 +431,7 @@
   "TE_ERROR_NAME_REQUIRED": "Streckenname ist erforderlich",
   "TE_ERROR_SAVE_FAILED": "Fehler beim Speichern der Strecke",
   "TE_FOREGROUND_COLOR": "Vordergrundfarbe",
-  "TE_LANE_EDITOR": "SPUR-EDITOR",
+  "TE_LANE_EDITOR": "Spur-editor",
   "TE_LENGTH": "Länge",
   "TE_SAVE_AS_NEW": "ALS NEU SPEICHERN",
   "TE_TITLE": "STRECKEN-EDITOR",
@@ -506,5 +506,6 @@
   "RE_DIGITAL_FUEL_THROTTLE": "Gaspedal %",
   "RE_DIGITAL_FUEL_USAGE_PER_SEC": "Kraftstoff / Sek",
   "RE_DIGITAL_FUEL_TIME_TO_EMPTY": "Zeit bis Leer (s)",
-  "RE_DIGITAL_FUEL_PIT_IN": "Boxenstopp"
+  "RE_DIGITAL_FUEL_PIT_IN": "Boxenstopp",
+  "TE_GENERAL_HEADER": "Allgemein"
 }

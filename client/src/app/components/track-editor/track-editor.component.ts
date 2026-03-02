@@ -29,6 +29,15 @@ export class TrackEditorComponent implements OnInit, OnDestroy {
   undoManager!: UndoManager<Track>;
   allTracks: Track[] = [];
 
+  sectionsExpanded = {
+    general: true,
+    lanes: true
+  };
+
+  toggleSection(section: keyof typeof this.sectionsExpanded) {
+    this.sectionsExpanded[section] = !this.sectionsExpanded[section];
+  }
+
   constructor(
     private dataService: DataService,
     private cdr: ChangeDetectorRef,
@@ -304,6 +313,7 @@ export class TrackEditorComponent implements OnInit, OnDestroy {
   // Lane Management
   addLane() {
     this.lanes.push(new Lane(this.generateId(), '#ffffff', 'black', 100)); // Default white lane
+    this.sectionsExpanded.lanes = true;
     this.captureState();
   }
 

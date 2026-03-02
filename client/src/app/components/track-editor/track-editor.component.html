@@ -14,47 +14,67 @@
   <div class="content-split">
     <!-- Editor Panel -->
     <div class="editor-panel">
-      <div class="editor-section">
-        <label>{{ 'TE_TRACK_NAME' | translate }}</label>
-        <input type="text" [(ngModel)]="trackName" (focus)="onInputFocus()" (blur)="onInputBlur()"
-          (ngModelChange)="onInputChange()" autocomplete="off" data-lpignore="true" data-form-type="other"
-          name="trackNameInput">
-      </div>
-
-      <div class="lanes-header">
-        <h3>{{ 'TE_LANE_EDITOR' | translate }}</h3>
-        <button class="action-btn small" (click)="addLane()">+</button>
-      </div>
-
-      <div class="lanes-list">
-        <div *ngFor="let lane of lanes; let i = index; trackBy: trackByLane" class="lane-item">
-          <div class="lane-preview-badge" [style.background-color]="lane.background_color"
-            [style.color]="lane.foreground_color">
-            <span class="preview-number">#{{ i + 1 }}</span>
-            <span class="preview-length">{{ lane.length }}</span>
+      <div class="sections-wrapper">
+        <div class="config-section">
+          <div class="section-header" (click)="toggleSection('general')">
+            <span class="expander-icon" [class.collapsed]="!sectionsExpanded.general">▼</span>
+            <h1>{{ 'TE_GENERAL_HEADER' | translate }}</h1>
           </div>
 
-          <div class="lane-controls">
-            <div class="control-group">
-              <label>{{ 'TE_BACKGROUND_COLOR' | translate }}</label>
-              <input type="color" [ngModel]="lane.background_color"
-                (ngModelChange)="updateLaneBackgroundColor(i, $event)" (focus)="onInputFocus()" (blur)="onInputBlur()">
+          <div class="section-content" *ngIf="sectionsExpanded.general">
+            <div class="editor-section">
+              <label>{{ 'TE_TRACK_NAME' | translate }}</label>
+              <input type="text" [(ngModel)]="trackName" (focus)="onInputFocus()" (blur)="onInputBlur()"
+                (ngModelChange)="onInputChange()" autocomplete="off" data-lpignore="true" data-form-type="other"
+                name="trackNameInput">
             </div>
 
-            <div class="control-group">
-              <label>{{ 'TE_FOREGROUND_COLOR' | translate }}</label>
-              <input type="color" [ngModel]="lane.foreground_color"
-                (ngModelChange)="updateLaneForegroundColor(i, $event)" (focus)="onInputFocus()" (blur)="onInputBlur()">
-            </div>
+            <div class="config-section">
+              <div class="section-header" (click)="toggleSection('lanes')">
+                <span class="expander-icon" [class.collapsed]="!sectionsExpanded.lanes">▼</span>
+                <h4>{{ 'TE_LANE_EDITOR' | translate }}</h4>
+                <div class="spacer"></div>
+                <button class="action-btn small" (click)="addLane(); $event.stopPropagation()">+</button>
+              </div>
 
-            <div class="control-group">
-              <label>{{ 'TE_LENGTH' | translate }}</label>
-              <input type="number" [ngModel]="lane.length" (change)="updateLaneLength(i, $any($event.target).value)"
-                (focus)="onInputFocus()" (blur)="onInputBlur()">
+              <div class="section-content" *ngIf="sectionsExpanded.lanes">
+                <div class="lanes-list">
+                  <div *ngFor="let lane of lanes; let i = index; trackBy: trackByLane" class="lane-item">
+                    <div class="lane-preview-badge" [style.background-color]="lane.background_color"
+                      [style.color]="lane.foreground_color">
+                      <span class="preview-number">#{{ i + 1 }}</span>
+                      <span class="preview-length">{{ lane.length }}</span>
+                    </div>
+
+                    <div class="lane-controls">
+                      <div class="control-group">
+                        <label>{{ 'TE_BACKGROUND_COLOR' | translate }}</label>
+                        <input type="color" [ngModel]="lane.background_color"
+                          (ngModelChange)="updateLaneBackgroundColor(i, $event)" (focus)="onInputFocus()"
+                          (blur)="onInputBlur()">
+                      </div>
+
+                      <div class="control-group">
+                        <label>{{ 'TE_FOREGROUND_COLOR' | translate }}</label>
+                        <input type="color" [ngModel]="lane.foreground_color"
+                          (ngModelChange)="updateLaneForegroundColor(i, $event)" (focus)="onInputFocus()"
+                          (blur)="onInputBlur()">
+                      </div>
+
+                      <div class="control-group">
+                        <label>{{ 'TE_LENGTH' | translate }}</label>
+                        <input type="number" [ngModel]="lane.length"
+                          (change)="updateLaneLength(i, $any($event.target).value)" (focus)="onInputFocus()"
+                          (blur)="onInputBlur()">
+                      </div>
+                    </div>
+
+                    <button class="action-btn danger small" (click)="removeLane(i)">X</button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-
-          <button class="action-btn danger small" (click)="removeLane(i)">X</button>
         </div>
       </div>
 

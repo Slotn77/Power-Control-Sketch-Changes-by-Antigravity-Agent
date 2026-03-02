@@ -34,6 +34,7 @@ export class ArduinoEditorComponent implements OnInit, OnDestroy {
   interfaceStatus: number = 1; // 0=Connected, 1=Disconnected, 2=NoData
   pinActivity: { [key: string]: boolean } = {};
   sectionsExpanded = {
+    arduino: true,
     main: true,
     digital: true,
     analog: true,
@@ -558,7 +559,7 @@ export class ArduinoEditorComponent implements OnInit, OnDestroy {
     this.updateArduinoConfig();
   }
 
-  toggleSection(section: 'main' | 'digital' | 'analog' | 'voltage') {
+  toggleSection(section: keyof typeof this.sectionsExpanded) {
     this.sectionsExpanded[section] = !this.sectionsExpanded[section];
   }
 }
