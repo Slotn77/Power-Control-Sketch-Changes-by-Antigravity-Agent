@@ -499,6 +499,12 @@
   "UI_EDITOR_COL_GAP_POSITION": "DIFERENCIA CON LA POSICIÓN",
   "UI_EDITOR_COL_REACTION_TIME": "TIEMPO DE REACCIÓN",
   "UI_EDITOR_COL_TEAM": "NOMBRE DEL EQUIPO",
-  "RE_DIGITAL_FUEL_HEADER": "Configuración de Combustible Digital",
-  "RE_DIGITAL_FUEL_ENABLED": "Habilitar Combustible Digital"
+  "RE_DIGITAL_FUEL_HEADER": "Configuración de combustible digital",
+  "RE_DIGITAL_FUEL_ENABLED": "Habilitar combustible digital",
+  "RE_DIGITAL_FUEL_GRAPH_USAGE_TITLE": "Uso de combustible digital",
+  "RE_DIGITAL_FUEL_GRAPH_PIT_TITLE": "Tiempo hasta vacío",
+  "RE_DIGITAL_FUEL_THROTTLE": "Acelerador %",
+  "RE_DIGITAL_FUEL_USAGE_PER_SEC": "Combustible / Seg",
+  "RE_DIGITAL_FUEL_TIME_TO_EMPTY": "Tiempo hasta vacío (s)",
+  "RE_DIGITAL_FUEL_PIT_IN": "Entrada en Pit"
 }

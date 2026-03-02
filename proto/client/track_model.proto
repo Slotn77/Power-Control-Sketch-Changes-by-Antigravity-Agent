@@ -3,6 +3,7 @@ package com.antigravity;
 
 import "client/lane_model.proto";
 import "client/model.proto";
+import "client/arduino_config.proto";
 
 option java_package = "com.antigravity.proto";
 option java_multiple_files = true;
@@ -13,4 +14,5 @@ message TrackModel {
   string name = 2;
   repeated LaneModel lanes = 3;
   bool has_digital_fuel = 4;
+  ArduinoConfig arduino_config = 5;
 }

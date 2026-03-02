@@ -499,6 +499,12 @@
   "UI_EDITOR_COL_GAP_POSITION": "ÉCART À LA POSITION",
   "UI_EDITOR_COL_REACTION_TIME": "TEMPS DE RÉACTION",
   "UI_EDITOR_COL_TEAM": "NOM DE L'ÉQUIPE",
-  "RE_DIGITAL_FUEL_HEADER": "Configuration du Carburant Numérique",
-  "RE_DIGITAL_FUEL_ENABLED": "Activer le Carburant Numérique"
+  "RE_DIGITAL_FUEL_HEADER": "Configuration du carburant numérique",
+  "RE_DIGITAL_FUEL_ENABLED": "Activer le carburant numérique",
+  "RE_DIGITAL_FUEL_GRAPH_USAGE_TITLE": "Utilisation de carburant numérique",
+  "RE_DIGITAL_FUEL_GRAPH_PIT_TITLE": "Temps avant la panne",
+  "RE_DIGITAL_FUEL_THROTTLE": "Accélérateur %",
+  "RE_DIGITAL_FUEL_USAGE_PER_SEC": "Carburant / Sec",
+  "RE_DIGITAL_FUEL_TIME_TO_EMPTY": "Temps avant la panne (s)",
+  "RE_DIGITAL_FUEL_PIT_IN": "Entrée aux Pits"
 }

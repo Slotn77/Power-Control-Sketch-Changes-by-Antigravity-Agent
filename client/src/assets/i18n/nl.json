@@ -499,6 +499,12 @@
   "UI_EDITOR_COL_GAP_POSITION": "GAT NAAR POSITIE",
   "UI_EDITOR_COL_REACTION_TIME": "REACTIETIJD",
   "UI_EDITOR_COL_TEAM": "TEAM NAAM",
-  "RE_DIGITAL_FUEL_HEADER": "Digitale Brandstofconfiguratie",
-  "RE_DIGITAL_FUEL_ENABLED": "Digitale Brandstof Inschakelen"
+  "RE_DIGITAL_FUEL_HEADER": "Digitale brandstofconfiguratie",
+  "RE_DIGITAL_FUEL_ENABLED": "Digitale brandstof inschakelen",
+  "RE_DIGITAL_FUEL_GRAPH_USAGE_TITLE": "Digitaal brandstofverbruik",
+  "RE_DIGITAL_FUEL_GRAPH_PIT_TITLE": "Tijd tot leeg",
+  "RE_DIGITAL_FUEL_THROTTLE": "Gaspedaal %",
+  "RE_DIGITAL_FUEL_USAGE_PER_SEC": "Brandstof / Sec",
+  "RE_DIGITAL_FUEL_TIME_TO_EMPTY": "Tijd tot leeg (s)",
+  "RE_DIGITAL_FUEL_PIT_IN": "Pitstop"
 }

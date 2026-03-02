@@ -132,7 +132,7 @@ export class TrackEditorComponent implements OnInit, OnDestroy {
           this.editingTrack = new Track('new', '', [
             new Lane(this.generateId(), '#ef4444', 'black', 100),
             new Lane(this.generateId(), '#ffffff', 'black', 100)
-          ]);
+          ], false);
         } else {
           const found = tracks.find(t => t.entity_id === idParam);
           if (found) {
@@ -190,7 +190,7 @@ export class TrackEditorComponent implements OnInit, OnDestroy {
   private cloneTrack(track: Track): Track {
     const lanesCopy = track.lanes.map(l => new Lane(l.entity_id, l.foreground_color, l.background_color, l.length));
     const arduinoCopy = track.arduino_config ? JSON.parse(JSON.stringify(track.arduino_config)) : undefined;
-    return new Track(track.entity_id, track.name, lanesCopy, arduinoCopy);
+    return new Track(track.entity_id, track.name, lanesCopy, track.has_digital_fuel, arduinoCopy);
   }
 
   get isDirty(): boolean {
@@ -200,13 +200,14 @@ export class TrackEditorComponent implements OnInit, OnDestroy {
 
   private createSnapshot(): Track {
     if (!this.editingTrack) {
-      return new Track('new', '', []);
+      return new Track('new', '', [], false);
     }
     const config = this.arduinoConfig ? JSON.parse(JSON.stringify(this.arduinoConfig)) : undefined;
     return new Track(
       this.editingTrack.entity_id,
       this.trackName,
       this.lanes.map(l => new Lane(l.entity_id, l.foreground_color, l.background_color, l.length)),
+      this.editingTrack.has_digital_fuel,
       config
     );
   }
@@ -401,7 +402,7 @@ export class TrackEditorComponent implements OnInit, OnDestroy {
       next: (result) => {
         this.isSaving = false;
         // Update local state with result (especially ID)
-        this.editingTrack = new Track(result.entity_id, result.name, result.lanes, result.arduino_config);
+        this.editingTrack = new Track(result.entity_id, result.name, result.lanes, result.has_digital_fuel ?? false, result.arduino_config);
 
         // Update allTracks cache to ensure name uniqueness checks stay in sync
         const idx = this.allTracks.findIndex(t => t.entity_id === result.entity_id);

@@ -78,7 +78,13 @@ public class Race implements ProtocolListener {
   }
 
   private void initializeFuelLevels() {
-    com.antigravity.models.AnalogFuelOptions fuelOptions = model.getFuelOptions();
+    com.antigravity.models.FuelOptions fuelOptions = null;
+    if (track != null && track.hasDigitalFuel()) {
+      fuelOptions = model.getDigitalFuelOptions();
+    } else {
+      fuelOptions = model.getFuelOptions();
+    }
+
     if (fuelOptions != null && fuelOptions.isEnabled()) {
       double initialLevel = (fuelOptions.getCapacity() * fuelOptions.getStartLevel()) / 100.0;
       for (RaceParticipant driver : drivers) {
@@ -227,7 +233,13 @@ public class Race implements ProtocolListener {
   }
 
   public void prepareHeat() {
-    com.antigravity.models.AnalogFuelOptions fuelOptions = model.getFuelOptions();
+    com.antigravity.models.FuelOptions fuelOptions = null;
+    if (track != null && track.hasDigitalFuel()) {
+      fuelOptions = model.getDigitalFuelOptions();
+    } else {
+      fuelOptions = model.getFuelOptions();
+    }
+
     if (fuelOptions == null || !fuelOptions.isEnabled()) {
       return;
     }
@@ -251,7 +263,13 @@ public class Race implements ProtocolListener {
   }
 
   public void restoreHeatFuel() {
-    com.antigravity.models.AnalogFuelOptions fuelOptions = model.getFuelOptions();
+    com.antigravity.models.FuelOptions fuelOptions = null;
+    if (track != null && track.hasDigitalFuel()) {
+      fuelOptions = model.getDigitalFuelOptions();
+    } else {
+      fuelOptions = model.getFuelOptions();
+    }
+
     if (fuelOptions == null || !fuelOptions.isEnabled()) {
       return;
     }

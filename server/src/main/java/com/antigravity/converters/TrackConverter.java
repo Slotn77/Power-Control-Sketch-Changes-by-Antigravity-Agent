@@ -17,6 +17,7 @@ public class TrackConverter {
           .setModel(com.antigravity.proto.Model.newBuilder().setEntityId(track.getObjectId()).build())
           .setName(track.getName())
           .setHasDigitalFuel(hasDigitalFuel(track))
+          .setArduinoConfig(ArduinoConfigConverter.toProto(track.getArduinoConfig()))
           .addAllLanes(track.getLanes().stream()
               .map(l -> LaneConverter.toProto(l, sentObjectIds))
               .collect(Collectors.toList()))

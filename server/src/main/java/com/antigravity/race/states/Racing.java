@@ -73,7 +73,7 @@ public class Racing implements IRaceState {
           }
 
           // Handle refueling
-          handleAnalogRefueling(delta);
+          handleRefueling(delta);
 
           // Check finish conditions
           boolean allFinished = false;
@@ -146,8 +146,15 @@ public class Racing implements IRaceState {
     timerHandle = scheduler.scheduleAtFixedRate(ticker, 0, 100, java.util.concurrent.TimeUnit.MILLISECONDS);
   }
 
-  private void handleAnalogRefueling(float delta) {
-    if (!isAnalogFuelEnabled()) {
+  private void handleRefueling(float delta) {
+    com.antigravity.models.FuelOptions fuelOptions = null;
+    if (isAnalogFuelEnabled()) {
+      fuelOptions = this.race.getRaceModel().getFuelOptions();
+    } else if (isDigitalFuelEnabled()) {
+      fuelOptions = this.race.getRaceModel().getDigitalFuelOptions();
+    }
+
+    if (fuelOptions == null) {
       return;
     }
 
@@ -170,8 +177,6 @@ public class Racing implements IRaceState {
       }
 
       if (isRefueling[i]) {
-        com.antigravity.models.AnalogFuelOptions fuelOptions = this.race.getRaceModel().getFuelOptions();
-
         accumulatedRefuelTime[i] += delta;
         double currentFuel = participant.getFuelLevel();
         double capacity = fuelOptions.getCapacity();
@@ -213,6 +218,21 @@ public class Racing implements IRaceState {
     com.antigravity.models.AnalogFuelOptions fuelOptions = this.race.getRaceModel().getFuelOptions();
     if (fuelOptions == null || !fuelOptions.isEnabled()) {
       // Analog fuel is not enabled.
+      return false;
+    }
+
+    return true;
+  }
+
+  private boolean isDigitalFuelEnabled() {
+    if (race.getTrack() == null || !race.getTrack().hasDigitalFuel()) {
+      // No track or the track does not use digital fuel.
+      return false;
+    }
+
+    com.antigravity.models.DigitalFuelOptions fuelOptions = this.race.getRaceModel().getDigitalFuelOptions();
+    if (fuelOptions == null || !fuelOptions.isEnabled()) {
+      // Digital fuel is not enabled.
       return false;
     }
 
@@ -406,7 +426,9 @@ public class Racing implements IRaceState {
 
     driverData.addLap(effectiveLapTime);
 
-    handleAnalogFuelLapTime(driverData, effectiveLapTime, lane);
+    // Handle analog fuel usage, but exclude reaction time as it could be extremely
+    // high if the driver has technical issues at the start of the heat.
+    handleAnalogFuelLapTime(driverData, effectiveLapTime - driverData.getReactionTime(), lane);
 
     com.antigravity.proto.Lap lapMsg = com.antigravity.proto.Lap.newBuilder()
         .setObjectId(driverData.getObjectId())
@@ -501,7 +523,8 @@ public class Racing implements IRaceState {
           + " to " + carData.getLocation());
     }
 
-    handleAnalogFuelCarData(carData);
+    handlePitDetection(carData);
+    handleDigitalFuelCarData(carData);
 
     int lane = carData.getLane();
     // Broadcast the CarData to clients
@@ -532,8 +555,15 @@ public class Racing implements IRaceState {
     System.out.println("Race: Received onCarData for lane " + carData.getLane() + " time " + carData.getTime());
   }
 
-  private void handleAnalogFuelCarData(com.antigravity.protocols.CarData carData) {
-    if (!isAnalogFuelEnabled()) {
+  private void handlePitDetection(com.antigravity.protocols.CarData carData) {
+    com.antigravity.models.FuelOptions fuelOptions = null;
+    if (isAnalogFuelEnabled()) {
+      fuelOptions = this.race.getRaceModel().getFuelOptions();
+    } else if (isDigitalFuelEnabled()) {
+      fuelOptions = this.race.getRaceModel().getDigitalFuelOptions();
+    }
+
+    if (fuelOptions == null) {
       return;
     }
 
@@ -553,7 +583,6 @@ public class Racing implements IRaceState {
     if (inPit && canRefuel) {
       if (!isRefueling[lane] && refuelDelayRemaining[lane] < 0) {
         // Check if already at full fuel
-        com.antigravity.models.AnalogFuelOptions fuelOptions = this.race.getRaceModel().getFuelOptions();
         com.antigravity.race.DriverHeatData driverData = race.getCurrentHeat().getDrivers().get(lane);
         if (driverData.getDriver().getFuelLevel() < fuelOptions.getCapacity()) {
           refuelDelayRemaining[lane] = fuelOptions.getPitStopDelay();
@@ -568,6 +597,52 @@ public class Racing implements IRaceState {
         refuelDelayRemaining[lane] = -1.0;
         System.out.println("Racing: Lane " + lane + " refueling stopped (left pit or canRefuel=false).");
       }
+    }
+  }
+
+  private void handleDigitalFuelCarData(com.antigravity.protocols.CarData carData) {
+    if (!isDigitalFuelEnabled()) {
+      return;
+    }
+
+    int lane = carData.getLane();
+    if (lane < 0 || lane >= race.getCurrentHeat().getDrivers().size()) {
+      return;
+    }
+
+    if (finishedLanes.contains(lane)) {
+      return;
+    }
+
+    com.antigravity.race.DriverHeatData driverData = race.getCurrentHeat().getDrivers().get(lane);
+    com.antigravity.models.DigitalFuelOptions fuelOptions = this.race.getRaceModel().getDigitalFuelOptions();
+
+    double throttle = carData.getCarThrottlePCT() * 100.0;
+    double tRatio = throttle / 100.0;
+    double usageRate = fuelOptions.getUsageRate();
+    double val = usageRate * tRatio;
+
+    switch (fuelOptions.getUsageType()) {
+      case QUADRATIC:
+        val *= (1.0 + (1.0 - tRatio));
+        break;
+      case CUBIC:
+        val *= (1.0 + (1.0 - tRatio) * (1.0 + (1.0 - tRatio)));
+        break;
+      default:
+        break;
+    }
+
+    double finalUsagePerSec = Double.isNaN(val) || Double.isInfinite(val) ? 0.0 : Math.max(0.0, Math.min(val, 100.0));
+    double consumed = finalUsagePerSec * carData.getTime();
+
+    double currentFuel = driverData.getDriver().getFuelLevel();
+    double newFuel = Math.max(0.0, currentFuel - consumed);
+    driverData.getDriver().setFuelLevel(newFuel);
+
+    if (newFuel <= 0 && fuelOptions.isEndHeatOnOutOfFuel()) {
+      System.out.println("Race: Lane " + lane + " (digital) out of fuel. Turning off power.");
+      this.race.setLanePower(false, lane);
     }
   }
 

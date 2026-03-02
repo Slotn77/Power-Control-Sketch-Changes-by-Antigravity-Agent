@@ -500,5 +500,11 @@
   "UI_EDITOR_COL_REACTION_TIME": "REAKTIONSZEIT",
   "UI_EDITOR_COL_TEAM": "TEAMNAME",
   "RE_DIGITAL_FUEL_HEADER": "Digitale Kraftstoffkonfiguration",
-  "RE_DIGITAL_FUEL_ENABLED": "Digitalen Kraftstoff aktivieren"
+  "RE_DIGITAL_FUEL_ENABLED": "Digitalen Kraftstoff aktivieren",
+  "RE_DIGITAL_FUEL_GRAPH_USAGE_TITLE": "Digitaler Kraftstoffverbrauch",
+  "RE_DIGITAL_FUEL_GRAPH_PIT_TITLE": "Zeit bis Leer",
+  "RE_DIGITAL_FUEL_THROTTLE": "Gaspedal %",
+  "RE_DIGITAL_FUEL_USAGE_PER_SEC": "Kraftstoff / Sek",
+  "RE_DIGITAL_FUEL_TIME_TO_EMPTY": "Zeit bis Leer (s)",
+  "RE_DIGITAL_FUEL_PIT_IN": "Boxenstopp"
 }

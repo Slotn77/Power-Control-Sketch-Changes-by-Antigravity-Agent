@@ -51,7 +51,7 @@ export class TrackManagerComponent implements OnInit {
     this.isLoading = true;
     this.dataService.getTracks().subscribe({
       next: (data) => {
-        this.tracks = data.map(t => new Track(t.entity_id, t.name, t.lanes || [], t.arduino_config));
+        this.tracks = data.map(t => new Track(t.entity_id, t.name, t.lanes || [], t.has_digital_fuel ?? false, t.arduino_config));
         if (this.tracks.length > 0) {
           const queryId = this.route.snapshot.queryParamMap.get('selectedId');
           if (queryId) {

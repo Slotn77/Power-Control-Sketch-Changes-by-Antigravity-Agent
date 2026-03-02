@@ -10,6 +10,8 @@ import org.slf4j.LoggerFactory;
 
 import com.antigravity.proto.PinBehavior;
 import com.antigravity.proto.PinId;
+import com.antigravity.proto.InterfaceEvent;
+import com.antigravity.proto.InterfaceAnalogDataEvent;
 import com.antigravity.protocols.CarData;
 import com.antigravity.protocols.CarLocation;
 import com.antigravity.protocols.DefaultProtocol;
@@ -46,6 +48,7 @@ public class ArduinoProtocol extends DefaultProtocol {
   // Lane specific
   private boolean[] laneInPits;
   private long[] lastRefuelTimeMs;
+  private long[] lastAnalogTimeMs;
   private Map<Integer, Integer> lastCallButtonState = new HashMap<>();
 
   // Data sent from PC to Arduino
@@ -91,8 +94,10 @@ public class ArduinoProtocol extends DefaultProtocol {
     hwReset = 1;
     laneInPits = new boolean[numLanes];
     lastRefuelTimeMs = new long[numLanes];
+    lastAnalogTimeMs = new long[numLanes];
     for (int i = 0; i < numLanes; i++) {
       lastRefuelTimeMs[i] = 0;
+      lastAnalogTimeMs[i] = 0;
     }
   }
 
@@ -591,14 +596,46 @@ public class ArduinoProtocol extends DefaultProtocol {
 
   private void onAnalogData(int pin, int value) {
     logger.debug("[{}] Received Analog Data - Pin: A{}, Value: {}", getLogTime(), pin, value);
+
     if (listener != null) {
-      com.antigravity.proto.InterfaceEvent event = com.antigravity.proto.InterfaceEvent.newBuilder()
-          .setAnalogData(com.antigravity.proto.InterfaceAnalogDataEvent.newBuilder()
+      // Send the raw interface event
+      InterfaceEvent event = InterfaceEvent.newBuilder()
+          .setAnalogData(InterfaceAnalogDataEvent.newBuilder()
               .setPin(pin)
               .setValue(value)
               .build())
           .build();
       listener.onInterfaceEvent(event);
+
+      // Handle CarData if this is a voltage level pin
+      PinConfig pinConfig = pinLookup.get("A" + pin);
+      if (pinConfig != null && pinConfig.behavior == InputBehavior.VOLTAGE_LEVEL) {
+        int laneIndex = pinConfig.laneIndex;
+        if (laneIndex >= 0 && laneIndex < numLanes) {
+          long currentTime = now();
+          double deltaTimeSeconds = 0.0;
+          if (lastAnalogTimeMs[laneIndex] > 0) {
+            deltaTimeSeconds = (currentTime - lastAnalogTimeMs[laneIndex]) / 1000.0;
+          }
+          lastAnalogTimeMs[laneIndex] = currentTime;
+
+          // Calculate throttle percentages
+          // Key for voltageConfigs is 1-based lane number string
+          String key = String.valueOf(laneIndex + 1);
+          Integer maxVoltage = config.voltageConfigs != null ? config.voltageConfigs.get(key) : null;
+          double pct = 0.0;
+          if (maxVoltage != null && maxVoltage > 0) {
+            pct = Math.min(1.0, Math.max(0.0, (double) value / maxVoltage));
+          }
+
+          CarLocation location = laneInPits[laneIndex] ? CarLocation.PitRow : CarLocation.Main;
+          // For now, simplify and set lastLocation same as current, as Racing.java tracks
+          // it separately
+          // canRefuel is true if in pits
+          listener.onCarData(new CarData(laneIndex, deltaTimeSeconds, pct, pct, laneInPits[laneIndex],
+              location, location, -1));
+        }
+      }
     }
   }
 

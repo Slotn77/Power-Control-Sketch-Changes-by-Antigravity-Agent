@@ -15,17 +15,33 @@ export class Track implements Model {
   readonly entity_id: string;
   readonly name: string;
   readonly lanes: Lane[];
+  readonly has_digital_fuel: boolean;
   readonly arduino_config?: ArduinoConfig;
 
-  constructor(entity_id: string, name: string, lanes: Lane[], arduino_config?: ArduinoConfig) {
+  constructor(entity_id: string, name: string, lanes: Lane[], has_digital_fuel: boolean = false, arduino_config?: ArduinoConfig) {
     this.entity_id = entity_id;
     this.name = name;
     this.lanes = lanes;
+    this.has_digital_fuel = has_digital_fuel;
     this.arduino_config = arduino_config;
   }
 
   get objectId(): string {
     return this.entity_id;
+  }
+
+  hasDigitalFuel(): boolean {
+    if (this.has_digital_fuel) {
+      return true;
+    }
+    if (!this.arduino_config) {
+      return false;
+    }
+    return this.arduino_config.voltageConfigs != null && Object.keys(this.arduino_config.voltageConfigs).length > 0;
+  }
+
+  hasAnalogFuel(): boolean {
+    return !this.hasDigitalFuel();
   }
 }
 

@@ -500,5 +500,11 @@
   "UI_EDITOR_COL_REACTION_TIME": "REACTION TIME",
   "UI_EDITOR_COL_TEAM": "TEAM NAME",
   "RE_DIGITAL_FUEL_HEADER": "Digital Fuel Configuration",
-  "RE_DIGITAL_FUEL_ENABLED": "Enable Digital Fuel"
+  "RE_DIGITAL_FUEL_ENABLED": "Enable Digital Fuel",
+  "RE_DIGITAL_FUEL_GRAPH_USAGE_TITLE": "Digital Fuel Usage",
+  "RE_DIGITAL_FUEL_GRAPH_PIT_TITLE": "Time to Empty",
+  "RE_DIGITAL_FUEL_THROTTLE": "Throttle %",
+  "RE_DIGITAL_FUEL_USAGE_PER_SEC": "Fuel / Sec",
+  "RE_DIGITAL_FUEL_TIME_TO_EMPTY": "Time to Empty (s)",
+  "RE_DIGITAL_FUEL_PIT_IN": "Pit In"
 }
