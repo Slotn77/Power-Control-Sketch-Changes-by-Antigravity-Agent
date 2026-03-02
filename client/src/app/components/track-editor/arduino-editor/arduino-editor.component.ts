@@ -20,6 +20,9 @@ interface PinAction {
 })
 export class ArduinoEditorComponent implements OnInit, OnDestroy {
   @Input() config?: ArduinoConfig;
+  @Input() index: number = 0;
+  @Input() count: number = 1;
+
   private _lanes: Lane[] = [];
   @Input() set lanes(value: Lane[]) {
     this._lanes = value;
@@ -29,6 +32,7 @@ export class ArduinoEditorComponent implements OnInit, OnDestroy {
     return this._lanes;
   }
   @Output() configChange = new EventEmitter<void>();
+  @Output() remove = new EventEmitter<void>();
 
   availablePorts: string[] = [];
   interfaceStatus: number = 1; // 0=Connected, 1=Disconnected, 2=NoData
@@ -561,5 +565,10 @@ export class ArduinoEditorComponent implements OnInit, OnDestroy {
 
   toggleSection(section: keyof typeof this.sectionsExpanded) {
     this.sectionsExpanded[section] = !this.sectionsExpanded[section];
+  }
+
+  removeInterface(event: Event) {
+    event.stopPropagation();
+    this.remove.emit();
   }
 }

@@ -508,6 +508,7 @@
   "RE_DIGITAL_FUEL_TIME_TO_EMPTY": "Temps avant la panne (s)",
   "RE_DIGITAL_FUEL_PIT_IN": "Entrée aux Pits",
   "TE_GENERAL_HEADER": "Général",
-  "TE_NO_INTERFACES_ADDED": "No Interfaces Configured",
-  "TE_NO_INTERFACES_DESC": "Add an Arduino interface from the General section on the left."
+  "TE_NO_INTERFACES_ADDED": "Aucune interface configurée",
+  "TE_NO_INTERFACES_DESC": "Ajoutez une interface depuis la section Général à gauche.",
+  "TE_INTERFACES": "Interfaces"
 }

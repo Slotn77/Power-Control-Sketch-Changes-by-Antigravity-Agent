@@ -508,6 +508,7 @@
   "RE_DIGITAL_FUEL_TIME_TO_EMPTY": "Zeit bis Leer (s)",
   "RE_DIGITAL_FUEL_PIT_IN": "Boxenstopp",
   "TE_GENERAL_HEADER": "Allgemein",
-  "TE_NO_INTERFACES_ADDED": "No Interfaces Configured",
-  "TE_NO_INTERFACES_DESC": "Add an Arduino interface from the General section on the left."
+  "TE_NO_INTERFACES_ADDED": "Keine Schnittstellen konfiguriert",
+  "TE_NO_INTERFACES_DESC": "Fügen Sie eine Schnittstelle im Abschnitt Allgemein auf der linken Seite hinzu.",
+  "TE_INTERFACES": "Schnittstellen"
 }

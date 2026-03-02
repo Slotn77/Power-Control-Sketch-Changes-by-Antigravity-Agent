@@ -399,6 +399,15 @@ export class TrackEditorComponent implements OnInit, OnDestroy {
     return index;
   }
 
+  removeArduinoConfig(index: number) {
+    this.arduinoConfigs.splice(index, 1);
+    this.arduinoConfigs = [...this.arduinoConfigs];
+    this.captureState();
+    if (!this.isDestroyed) {
+      this.cdr.detectChanges();
+    }
+  }
+
   saveAsNew() {
     this.updateTrack(true);
   }

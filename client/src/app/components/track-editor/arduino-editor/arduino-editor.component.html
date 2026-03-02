@@ -3,7 +3,9 @@
   <div class="config-section">
     <div class="section-header" (click)="toggleSection('arduino')">
       <span class="expander-icon" [class.collapsed]="!sectionsExpanded.arduino">▼</span>
-      <h1>{{ 'AE_HEADER' | translate }}</h1>
+      <h1>{{ 'AE_HEADER' | translate }}{{ count > 1 ? ' #' + (index + 1) : '' }}</h1>
+      <div class="spacer"></div>
+      <button class="action-btn danger small" (click)="removeInterface($event)">X</button>
     </div>
 
     <div class="section-content" *ngIf="sectionsExpanded.arduino">

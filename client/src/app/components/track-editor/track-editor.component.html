@@ -80,7 +80,7 @@
         <div class="config-section">
           <div class="section-header" (click)="toggleSection('interfaces')">
             <span class="expander-icon" [class.collapsed]="!sectionsExpanded.interfaces">▼</span>
-            <h1>{{ 'TE_INTERFACES' | translate }}</h1>
+            <h4>{{ 'TE_INTERFACES' | translate }}</h4>
           </div>
 
           <div class="section-content" *ngIf="sectionsExpanded.interfaces">
@@ -118,8 +118,8 @@
 
       <div class="interface-container"
         *ngFor="let config of arduinoConfigs; let i = index; trackBy: trackByArduinoConfig">
-        <h1 class="interface-header">Arduino Configuration #{{ i + 1 }}</h1>
-        <app-arduino-editor [config]="config" [lanes]="lanes" (configChange)="captureState()">
+        <app-arduino-editor [config]="config" [lanes]="lanes" (configChange)="captureState()" [index]="i"
+          [count]="arduinoConfigs.length" (remove)="removeArduinoConfig(i)">
         </app-arduino-editor>
       </div>
     </div>
