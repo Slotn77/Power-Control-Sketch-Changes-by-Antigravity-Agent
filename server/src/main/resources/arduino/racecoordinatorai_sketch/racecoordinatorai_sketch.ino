@@ -1170,7 +1170,7 @@ void sendTime(unsigned long ulCurTimeMs) {
   }
 
   if (g_curTimeMs != ulCurTimeMs) {
-    g_curTimeMs = g_curTimeMs;
+    g_curTimeMs = ulCurTimeMs;
 
     unsigned long ulCurTimeUs = micros();
     unsigned long ulDeltaUs = ulCurTimeUs - ulPrevHwTimeUs;

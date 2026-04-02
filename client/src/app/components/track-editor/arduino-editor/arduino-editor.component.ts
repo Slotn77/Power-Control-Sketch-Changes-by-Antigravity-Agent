@@ -319,7 +319,13 @@ export class ArduinoEditorComponent implements OnInit, OnDestroy {
       const newState = !currentState;
 
       this.pinState[key] = newState;
-      this.dataService.setInterfacePinState(pin, isDigital, newState).subscribe({
+
+      let isHigh = newState;
+      if (this.config && this.config.normallyClosedRelays) {
+        isHigh = !newState;
+      }
+
+      this.dataService.setInterfacePinState(pin, isDigital, isHigh).subscribe({
         next: (response) => {
           if (!response.success) {
             console.warn('Failed to set pin state', response.message);

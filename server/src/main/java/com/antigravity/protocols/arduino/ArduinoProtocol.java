@@ -442,6 +442,13 @@ public class ArduinoProtocol extends DefaultProtocol {
         sendPinModeAnalogRead();
         sendDebounce();
         sendTimeReset();
+
+        // Initialize power to OFF to match normallyClosedRelays logic.
+        // Otherwise, Arduino pinMode defaults to LOW, which incorrectly turns ON active-low relays!
+        setMainPower(false);
+        for (int i = 0; i < numLanes; i++) {
+          setLanePower(false, i);
+        }
       } else {
         logger.error("Invalid firmware version: {}.{}.{}", major, minor, patch);
       }

@@ -13,30 +13,6 @@ if (-not (Test-Path $JAVA_OUT)) {
     New-Item -ItemType Directory -Path $JAVA_OUT -Force | Out-Null
 }
 
-# Find protoc in .m2 repository
-$M2Repo = Join-Path $env:USERPROFILE ".m2\repository"
-$ProtocExe = Get-ChildItem -Path "$M2Repo\com\google\protobuf\protoc" -Recurse -Filter "protoc-*.exe" | Select-Object -First 1 -ExpandProperty FullName
-
-if ($null -eq $ProtocExe) {
-    Write-Host "Protoc not found in .m2. Attempting to download via maven..." -ForegroundColor Yellow
-    Set-Location $SERVER_DIR
-    mvn protobuf:compile
-    $ProtocExe = Get-ChildItem -Path "$M2Repo\com\google\protobuf\protoc" -Recurse -Filter "protoc-*.exe" | Select-Object -First 1 -ExpandProperty FullName
-}
-
-if ($null -eq $ProtocExe) {
-    throw "Protoc could not be found or downloaded."
-}
-
-Write-Host "Generating Protobuf files using $ProtocExe..." -ForegroundColor Cyan
-Push-Location $PROTO_ROOT
-$RelativeFiles = Get-ChildItem -Recurse -Filter "*.proto" | Resolve-Path -Relative
-& $ProtocExe --proto_path=. --java_out="$JAVA_OUT" $RelativeFiles
-Pop-Location
-
-Write-Host "Starting Server..." -ForegroundColor Green
-Set-Location $SERVER_DIR
-
 # Find mvn.cmd
 $MvnCmd = Get-Command mvn.cmd -ErrorAction SilentlyContinue
 if ($null -eq $MvnCmd) {
@@ -53,8 +29,33 @@ if ($null -eq $MvnCmd) {
     Write-Warning "mvn.cmd not found in PATH or common locations. Falling back to 'mvn'."
     $MvnExecutable = "mvn"
 } else {
-    $MvnExecutable = "mvn.cmd"
+    $MvnExecutable = $MvnCmd.FullName
 }
+
+# Find protoc in .m2 repository
+$M2Repo = Join-Path $env:USERPROFILE ".m2\repository"
+$ProtocExe = Get-ChildItem -Path "$M2Repo\com\google\protobuf\protoc" -Recurse -Filter "protoc-*.exe" -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName
+
+if ($null -eq $ProtocExe) {
+    Write-Host "Protoc not found in .m2. Attempting to download via maven..." -ForegroundColor Yellow
+    Set-Location $SERVER_DIR
+    & $MvnExecutable protobuf:compile
+    $ProtocExe = Get-ChildItem -Path "$M2Repo\com\google\protobuf\protoc" -Recurse -Filter "protoc-*.exe" -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName
+}
+
+if ($null -eq $ProtocExe) {
+    throw "Protoc could not be found or downloaded."
+}
+
+Write-Host "Generating Protobuf files using $ProtocExe..." -ForegroundColor Cyan
+Push-Location $PROTO_ROOT
+$RelativeFiles = Get-ChildItem -Recurse -Filter "*.proto" | Resolve-Path -Relative
+& $ProtocExe --proto_path=. --java_out="$JAVA_OUT" $RelativeFiles
+Pop-Location
+
+Write-Host "Starting Server..." -ForegroundColor Green
+Set-Location $SERVER_DIR
+
 
 $DATA_DIR = Join-Path $PSScriptRoot "data"
 $MvnArgs = @("clean", "compile", "exec:java", "-Dexec.mainClass=com.antigravity.App", "-Dapp.data.dir=$DATA_DIR")

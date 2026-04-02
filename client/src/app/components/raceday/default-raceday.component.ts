@@ -1045,10 +1045,7 @@ export class DefaultRacedayComponent implements OnInit, OnDestroy {
 
       if (assetExists) {
         const finalUrl = this.getFullUrl(url);
-        console.log(`Flag resolution for ${flagType}: Using custom URL: ${finalUrl}`);
         return finalUrl;
-      } else {
-        console.log(`Flag resolution for ${flagType}: Custom URL ${url} is a dead asset reference, falling back to defaults.`);
       }
     }
 
@@ -1072,13 +1069,11 @@ export class DefaultRacedayComponent implements OnInit, OnDestroy {
 
     if (defaultAsset) {
       const finalUrl = this.getFullUrl(defaultAsset.url);
-      console.log(`Flag resolution for ${flagType}: Using default asset: ${defaultAsset.name} -> ${finalUrl}`);
       return finalUrl;
     }
 
     // Ultimate fallback
     // TODO(aufderheide): Remove this fallback and just and throw an error and/or do nothing
-    console.warn(`Flag resolution for ${flagType}: No asset found, using ultimate fallback.`);
     return 'assets/images/crossed_racing_flags.png';
   }
 
